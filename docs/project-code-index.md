@@ -2,9 +2,9 @@
 
 Sinh từ mã nguồn bằng node scripts/project-index.cjs trong backend. Đọc [project-guide.md](project-guide.md) trước, rồi tìm đúng đường dẫn hoặc symbol trong file này. Chỉ mục ghi cấu trúc tĩnh; kiểu trả về suy luận và nghiệp vụ cần đọc hướng dẫn hoặc method đích.
 
-Mốc sinh chỉ mục: 2026-10-09 (Việt Nam). Backend: 97727f445dd39a5138c095182cce139e9d5edd49. Frontend: 2fb55318a89a7c3ce404db4aa37179b3934173fe.
+Mốc sinh chỉ mục: 2026-11-26 (Việt Nam). Backend: 7bcd3a80a0859c042b2c7a51fc0450ddddbc4eff. Frontend: e5fd3ca23f92239465e59d95e5d50aadfe9b5728.
 
-Phạm vi: 385 file mã/cấu hình/style/tài nguyên văn bản, 75204 dòng. Loại trừ dependency, build/cache, log, credential JSON, .env runtime và dữ liệu backup; .env.example chỉ chứa mẫu cấu hình. Không đọc/ghi DB hoặc gọi dịch vụ ngoài.
+Phạm vi: 388 file mã/cấu hình/style/tài nguyên văn bản, 76135 dòng. Loại trừ dependency, build/cache, log, credential JSON, .env runtime và dữ liệu backup; .env.example chỉ chứa mẫu cấu hình. Không đọc/ghi DB hoặc gọi dịch vụ ngoài.
 
 ## Cách tra cứu
 
@@ -69,12 +69,13 @@ Phạm vi: 385 file mã/cấu hình/style/tài nguyên văn bản, 75204 dòng. 
 | [edutrack_be/src/modules/classes/attendance-tuition.ts](../src/modules/classes/attendance-tuition.ts) | 30 | resolveAttendanceTuition |
 | [edutrack_be/src/modules/classes/classes-attendance-pricing.spec.ts](../src/modules/classes/classes-attendance-pricing.spec.ts) | 27 |  |
 | [edutrack_be/src/modules/classes/classes-attendance-reset.spec.ts](../src/modules/classes/classes-attendance-reset.spec.ts) | 364 |  |
+| [edutrack_be/src/modules/classes/classes-price-delete.spec.ts](../src/modules/classes/classes-price-delete.spec.ts) | 275 | query, fixture |
 | [edutrack_be/src/modules/classes/classes-price-history.spec.ts](../src/modules/classes/classes-price-history.spec.ts) | 122 | fixture |
 | [edutrack_be/src/modules/classes/classes-schedule-guard.spec.ts](../src/modules/classes/classes-schedule-guard.spec.ts) | 77 |  |
 | [edutrack_be/src/modules/classes/classes-temporary-content.spec.ts](../src/modules/classes/classes-temporary-content.spec.ts) | 227 | fixture |
-| [edutrack_be/src/modules/classes/classes.controller.ts](../src/modules/classes/classes.controller.ts) | 431 | ClassesController |
+| [edutrack_be/src/modules/classes/classes.controller.ts](../src/modules/classes/classes.controller.ts) | 444 | ClassesController |
 | [edutrack_be/src/modules/classes/classes.module.ts](../src/modules/classes/classes.module.ts) | 22 | ClassesModule |
-| [edutrack_be/src/modules/classes/classes.service.ts](../src/modules/classes/classes.service.ts) | 3400 | ClassesService, ClassScheduleSlotResponse, LatestFixedScheduleResponse, ScheduleOverrideResponse, ClassSessionResponse, ClassResponse, ClassDetailResponse, ClassScheduleOverviewResponse, EnrollmentResponse, EnrollmentBulkError, EnrollmentBulkResponse, RemoveStudentsBulkResponse |
+| [edutrack_be/src/modules/classes/classes.service.ts](../src/modules/classes/classes.service.ts) | 3525 | ClassesService, ClassScheduleSlotResponse, LatestFixedScheduleResponse, ScheduleOverrideResponse, ClassSessionResponse, ClassResponse, ClassDetailResponse, ClassScheduleOverviewResponse, EnrollmentResponse, EnrollmentBulkError, EnrollmentBulkResponse, RemoveStudentsBulkResponse |
 | [edutrack_be/src/modules/classes/dto/create-class.dto.ts](../src/modules/classes/dto/create-class.dto.ts) | 57 | CreateClassDto |
 | [edutrack_be/src/modules/classes/dto/create-exam.dto.ts](../src/modules/classes/dto/create-exam.dto.ts) | 35 | CreateExamDto |
 | [edutrack_be/src/modules/classes/dto/create-fixed-schedule.dto.ts](../src/modules/classes/dto/create-fixed-schedule.dto.ts) | 39 | ScheduleSlotDto, CreateFixedScheduleDto |
@@ -230,6 +231,7 @@ Phạm vi: 385 file mã/cấu hình/style/tài nguyên văn bản, 75204 dòng. 
 | [edutrack_be/src/modules/users/utils/vietqr-parser.spec.ts](../src/modules/users/utils/vietqr-parser.spec.ts) | 66 | tlv |
 | [edutrack_be/src/modules/users/utils/vietqr-parser.ts](../src/modules/users/utils/vietqr-parser.ts) | 137 | parseVietQrPaymentInfo, parseVietQrQuickLink, normalizeAccountName, parseTlv, findField, VietQrPaymentInfo |
 | [edutrack_be/test/app.e2e-spec.ts](../test/app.e2e-spec.ts) | 30 |  |
+| [edutrack_be/test/class-price-delete.integration-spec.ts](../test/class-price-delete.integration-spec.ts) | 202 |  |
 | [edutrack_be/test/jest-e2e.json](../test/jest-e2e.json) | 10 |  |
 | [edutrack_be/test/jest-push-integration.json](../test/jest-push-integration.json) | 23 |  |
 | [edutrack_be/test/jest-schedule-integration.json](../test/jest-schedule-integration.json) | 25 |  |
@@ -281,7 +283,7 @@ Phạm vi: 385 file mã/cấu hình/style/tài nguyên văn bản, 75204 dòng. 
 | [edutrack_fe/components/classes/class-schedule-parts.tsx](../../edutrack_fe/components/classes/class-schedule-parts.tsx) | 1508 | SummaryItem, CurrentFixedSchedule, WeekCalendar, DayHeader, PeriodHeader, CalendarCell, ScheduleEventCard, TemporarySchedulePanel, LessonAdjustmentControls, CalendarSkeleton, SelectField, DateField, TimeField, buildFixedFormFromSchedule, buildTemporaryFormFromSchedule, buildTemporaryFormFromEvent, validateFixedSchedule, buildTemporaryPayload, formatTemporarySchedule, getActionLabel, getTemporaryIcon, getEventStyle, getEventIcon, getEventLabel, formatTimeRange, getLessonContent, getCalendarCellKey, compareEventsByStartTime, getTimeOrderValue, getSessionPeriod, getSessionPeriodIcon, mapEventTypeToScheduleType, isStandaloneTemporaryAction, getTemporaryScheduleIdFromEvent, isTemporaryScheduleInWeek, buildWeekDays, formatDate, toDateInputValue, normalizeTimeInput, normalizeTimeOnBlur, getCurrentWeekStartKey, getWeekStartKey, addDaysToDateKey, isToday, parseVietnamDateKey, getVietnamDayOfWeek, toVietnamDateKey, addDays, getDayLabel, FixedScheduleForm, TemporaryScheduleForm, LessonContentForm, ScheduleConfirmAction, SelectOption, SessionPeriodValue, SchedulePeriod, emptySlot, initialFixedForm, initialTemporaryForm, initialLessonForm, dayOptions, actionOptions, calendarPeriods, unknownPeriod |
 | [edutrack_fe/components/classes/class-schedule-tab.module.css](../../edutrack_fe/components/classes/class-schedule-tab.module.css) | 1296 |  |
 | [edutrack_fe/components/classes/class-schedule-tab.tsx](../../edutrack_fe/components/classes/class-schedule-tab.tsx) | 1598 | ClassScheduleTab |
-| [edutrack_fe/components/classes/class-tuition-tab.tsx](../../edutrack_fe/components/classes/class-tuition-tab.tsx) | 1181 | downloadBlobFile, ClassTuitionTab, ReceiptPreviewDialog, PriceSettingsPanel, PriceDateField |
+| [edutrack_fe/components/classes/class-tuition-tab.tsx](../../edutrack_fe/components/classes/class-tuition-tab.tsx) | 1190 | downloadBlobFile, ClassTuitionTab, ReceiptPreviewDialog, PriceSettingsPanel, PriceDateField |
 | [edutrack_fe/components/classes/classroom-detail-page.tsx](../../edutrack_fe/components/classes/classroom-detail-page.tsx) | 529 | ClassroomDetailPage, buildClassFormFromClass, buildClassColorUsages |
 | [edutrack_fe/components/classes/classroom-detail-tabs.tsx](../../edutrack_fe/components/classes/classroom-detail-tabs.tsx) | 765 | ClassroomDetailTabs, StudentActionMenu, StudentsTab, StudentIdentity, FutureTab |
 | [edutrack_fe/components/classes/classroom-manager.module.css](../../edutrack_fe/components/classes/classroom-manager.module.css) | 1507 |  |
@@ -302,7 +304,7 @@ Phạm vi: 385 file mã/cấu hình/style/tài nguyên văn bản, 75204 dòng. 
 | [edutrack_fe/components/classes/student-picker-modal.tsx](../../edutrack_fe/components/classes/student-picker-modal.tsx) | 445 | StudentPickerModal, StudentOption |
 | [edutrack_fe/components/classes/student-profile-panel.tsx](../../edutrack_fe/components/classes/student-profile-panel.tsx) | 242 | StudentIdentityPanel, StudentProfileContent, StudentStatus, ProfileSection, DetailItem, formatProfileDate |
 | [edutrack_fe/components/classes/tuition/billing-student-list.tsx](../../edutrack_fe/components/classes/tuition/billing-student-list.tsx) | 160 | BillingStudentList |
-| [edutrack_fe/components/classes/tuition/price-history-modal.tsx](../../edutrack_fe/components/classes/tuition/price-history-modal.tsx) | 126 | PriceHistoryModal |
+| [edutrack_fe/components/classes/tuition/price-history-modal.tsx](../../edutrack_fe/components/classes/tuition/price-history-modal.tsx) | 203 | PriceHistoryModal |
 | [edutrack_fe/components/classes/tuition/receipt-dialogs.tsx](../../edutrack_fe/components/classes/tuition/receipt-dialogs.tsx) | 1115 | IssueReceiptModal, getReceiptPreviewLoadingHtml, getReceiptPreviewErrorHtml, PaymentModal, SelectField, CurrencyField, SummaryLine, StatusPill, getTuitionEntriesPeriod, getTuitionEntryLessonText, uniqueNonEmpty, toDateInputValue, buildPriceForm, formatDateInput, handleProofFile, formatDate, BillingFilterState, IssueFormState, PaymentFormState, PriceFormState, SelectOption, IssueMode, initialFilters, initialIssueForm, BULK_RECEIPT_DOWNLOAD_ID |
 | [edutrack_fe/components/classes/tuition/receipt-history.tsx](../../edutrack_fe/components/classes/tuition/receipt-history.tsx) | 609 | ReceiptHistory, ReceiptActions, SelectField, StatusPill, IconButton, getReceiptPeriodOptions, getReceiptPeriodSummary, getReceiptPeriodKey, toDateInputValue, formatDate, getPaymentLabel, getPaymentTone |
 | [edutrack_fe/components/classes/tuition/tuition-metric.tsx](../../edutrack_fe/components/classes/tuition/tuition-metric.tsx) | 66 | TuitionMetric |
@@ -365,7 +367,7 @@ Phạm vi: 385 file mã/cấu hình/style/tài nguyên văn bản, 75204 dòng. 
 | [edutrack_fe/lib/api/invoice-images.ts](../../edutrack_fe/lib/api/invoice-images.ts) | 29 | invoiceImagesApi |
 | [edutrack_fe/lib/api/invoice-template.ts](../../edutrack_fe/lib/api/invoice-template.ts) | 63 | invoiceTemplateApi |
 | [edutrack_fe/lib/api/profile.ts](../../edutrack_fe/lib/api/profile.ts) | 218 | getToken, pushRequest, refreshForBinaryRequest, readBinaryError, fetchPaymentQrBlob, profileApi |
-| [edutrack_fe/lib/api/school.ts](../../edutrack_fe/lib/api/school.ts) | 749 | getToken, buildQuery, schoolApi |
+| [edutrack_fe/lib/api/school.ts](../../edutrack_fe/lib/api/school.ts) | 756 | getToken, buildQuery, schoolApi |
 | [edutrack_fe/lib/api/url.ts](../../edutrack_fe/lib/api/url.ts) | 15 | getApiBaseUrl, getApiRequestUrl |
 | [edutrack_fe/lib/auth/access-token.ts](../../edutrack_fe/lib/auth/access-token.ts) | 55 | getAccessTokenPayload, getAccessTokenExpiresAt, getAccessTokenSubject, isAccessTokenExpired, shouldRefreshAccessToken |
 | [edutrack_fe/lib/auth/token-storage.ts](../../edutrack_fe/lib/auth/token-storage.ts) | 181 | removeSession, AUTH_ACCESS_TOKEN_STORAGE_KEY, AUTH_USER_STORAGE_KEY, AUTH_SESSION_EXPIRED_EVENT, AUTH_SESSION_CHANGED_EVENT, PendingOtpState, tokenStorage |
@@ -397,6 +399,7 @@ Phạm vi: 385 file mã/cấu hình/style/tài nguyên văn bản, 75204 dòng. 
 | [edutrack_fe/tests/session-persistence.spec.ts](../../edutrack_fe/tests/session-persistence.spec.ts) | 329 | seedSession, fulfillDashboard |
 | [edutrack_fe/tests/session-routing.test.mjs](../../edutrack_fe/tests/session-routing.test.mjs) | 60 |  |
 | [edutrack_fe/tests/temporary-schedule-content.spec.ts](../../edutrack_fe/tests/temporary-schedule-content.spec.ts) | 104 | setup, confirmCreation |
+| [edutrack_fe/tests/tuition-price-delete.spec.ts](../../edutrack_fe/tests/tuition-price-delete.spec.ts) | 223 | setup, openHistory |
 | [edutrack_fe/tsconfig.json](../../edutrack_fe/tsconfig.json) | 35 |  |
 | [edutrack_fe/types/auth.ts](../../edutrack_fe/types/auth.ts) | 70 | RegisterPayload, LoginPayload, VerifyOtpPayload, ForgotPasswordPayload, ResetPasswordPayload, ResendOtpPayload, ResendPasswordResetOtpPayload, AuthResponse, RegisterResponse, ResendOtpResponse, ForgotPasswordResponse, ResetPasswordResponse, LogoutResponse |
 | [edutrack_fe/types/invoice-template.ts](../../edutrack_fe/types/invoice-template.ts) | 45 | InvoiceTemplate, SaveInvoiceTemplate, TemplateSaveMode, InvoiceRegion, InvoiceRegionRegistry, InvoiceImage, InvoiceImagePage |
@@ -429,36 +432,37 @@ Tất cả đường dẫn controller được thêm prefix /api tại src/main.
 | [edutrack_be/src/modules/classes/classes.controller.ts](../src/modules/classes/classes.controller.ts):62 | POST | /api/classes/image | uploadClassImage(@UploadedFile() file?: UploadImageFile) | @UseGuards(JwtAuthGuard) |
 | [edutrack_be/src/modules/classes/classes.controller.ts](../src/modules/classes/classes.controller.ts):82 | GET | /api/classes/:classId | findDetail(@CurrentUser() user: JwtUser, @Param('classId') classId: string) | @UseGuards(JwtAuthGuard) |
 | [edutrack_be/src/modules/classes/classes.controller.ts](../src/modules/classes/classes.controller.ts):87 | GET | /api/classes/:classId/price-history | findPriceHistory(@CurrentUser() user: JwtUser, @Param('classId') classId: string) | @UseGuards(JwtAuthGuard) |
-| [edutrack_be/src/modules/classes/classes.controller.ts](../src/modules/classes/classes.controller.ts):95 | PATCH | /api/classes/:classId | updateClass(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Body() dto: UpdateClassDto) | @UseGuards(JwtAuthGuard) |
-| [edutrack_be/src/modules/classes/classes.controller.ts](../src/modules/classes/classes.controller.ts):104 | DELETE | /api/classes/:classId | archiveClass(@CurrentUser() user: JwtUser, @Param('classId') classId: string) | @UseGuards(JwtAuthGuard) |
-| [edutrack_be/src/modules/classes/classes.controller.ts](../src/modules/classes/classes.controller.ts):112 | GET | /api/classes/:classId/schedules | getSchedules(@CurrentUser() user: JwtUser, @Param('classId') classId: string) | @UseGuards(JwtAuthGuard) |
-| [edutrack_be/src/modules/classes/classes.controller.ts](../src/modules/classes/classes.controller.ts):120 | POST | /api/classes/:classId/schedules/fixed | saveFixedSchedule(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Body() dto: CreateFixedScheduleDto) | @UseGuards(JwtAuthGuard) |
-| [edutrack_be/src/modules/classes/classes.controller.ts](../src/modules/classes/classes.controller.ts):129 | POST | /api/classes/:classId/schedules/fixed/suspend-preview | previewSuspendFixedSchedule(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Body() dto: SuspendFixedScheduleDto) | @UseGuards(JwtAuthGuard) |
-| [edutrack_be/src/modules/classes/classes.controller.ts](../src/modules/classes/classes.controller.ts):142 | POST | /api/classes/:classId/schedules/fixed/suspend | suspendFixedSchedule(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Body() dto: SuspendFixedScheduleDto) | @UseGuards(JwtAuthGuard) |
-| [edutrack_be/src/modules/classes/classes.controller.ts](../src/modules/classes/classes.controller.ts):151 | POST | /api/classes/:classId/schedules/fixed/resume | resumeFixedSchedule(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Body() dto: ResumeFixedScheduleDto) | @UseGuards(JwtAuthGuard) |
-| [edutrack_be/src/modules/classes/classes.controller.ts](../src/modules/classes/classes.controller.ts):160 | POST | /api/classes/:classId/schedules/temporary | createTemporarySchedule(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Body() dto: CreateTemporaryScheduleDto) | @UseGuards(JwtAuthGuard) |
-| [edutrack_be/src/modules/classes/classes.controller.ts](../src/modules/classes/classes.controller.ts):173 | PATCH | /api/classes/:classId/schedules/temporary/:scheduleId | updateTemporarySchedule(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Param('scheduleId') scheduleId: string, @Body() dto: UpdateTemporaryScheduleDto) | @UseGuards(JwtAuthGuard) |
-| [edutrack_be/src/modules/classes/classes.controller.ts](../src/modules/classes/classes.controller.ts):188 | DELETE | /api/classes/:classId/schedules/temporary/:scheduleId | revokeTemporarySchedule(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Param('scheduleId') scheduleId: string) | @UseGuards(JwtAuthGuard) |
-| [edutrack_be/src/modules/classes/classes.controller.ts](../src/modules/classes/classes.controller.ts):201 | POST | /api/classes/:classId/schedules/session-content | saveSessionContent(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Body() dto: SaveClassSessionContentDto) | @UseGuards(JwtAuthGuard) |
-| [edutrack_be/src/modules/classes/classes.controller.ts](../src/modules/classes/classes.controller.ts):210 | POST | /api/classes/:classId/students | enrollExistingStudent(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Body() dto: EnrollExistingStudentDto) | @UseGuards(JwtAuthGuard) |
-| [edutrack_be/src/modules/classes/classes.controller.ts](../src/modules/classes/classes.controller.ts):223 | POST | /api/classes/:classId/students/bulk | enrollExistingStudents(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Body() dto: EnrollExistingStudentsDto) | @UseGuards(JwtAuthGuard) |
-| [edutrack_be/src/modules/classes/classes.controller.ts](../src/modules/classes/classes.controller.ts):236 | POST | /api/classes/:classId/students/new | createStudentAndEnroll(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Body() dto: CreateStudentDto) | @UseGuards(JwtAuthGuard) |
-| [edutrack_be/src/modules/classes/classes.controller.ts](../src/modules/classes/classes.controller.ts):249 | POST | /api/classes/:classId/students/bulk-remove | removeStudentsFromClass(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Body() dto: RemoveExistingStudentsDto) | @UseGuards(JwtAuthGuard) |
-| [edutrack_be/src/modules/classes/classes.controller.ts](../src/modules/classes/classes.controller.ts):262 | PATCH | /api/classes/:classId/students/:studentId/status | updateStudentEnrollmentStatus(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Param('studentId') studentId: string, @Body() dto: UpdateEnrollmentStatusDto) | @UseGuards(JwtAuthGuard) |
-| [edutrack_be/src/modules/classes/classes.controller.ts](../src/modules/classes/classes.controller.ts):277 | DELETE | /api/classes/:classId/students/:studentId/hard | hardDeleteStudentFromClass(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Param('studentId') studentId: string) | @UseGuards(JwtAuthGuard) |
-| [edutrack_be/src/modules/classes/classes.controller.ts](../src/modules/classes/classes.controller.ts):290 | DELETE | /api/classes/:classId/students/:studentId | removeStudentFromClass(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Param('studentId') studentId: string) | @UseGuards(JwtAuthGuard) |
-| [edutrack_be/src/modules/classes/classes.controller.ts](../src/modules/classes/classes.controller.ts):303 | GET | /api/classes/:classId/attendance | getAttendance(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Query('date') date: string, @Query('startTime') startTime: string, @Query('endTime') endTime: string) | @UseGuards(JwtAuthGuard) |
-| [edutrack_be/src/modules/classes/classes.controller.ts](../src/modules/classes/classes.controller.ts):320 | GET | /api/classes/:id/attendance-sheet | getAttendanceSheet(@CurrentUser() user: JwtUser, @Param('id') classId: string) | @UseGuards(JwtAuthGuard) |
-| [edutrack_be/src/modules/classes/classes.controller.ts](../src/modules/classes/classes.controller.ts):328 | POST | /api/classes/:id/attendance-batch | takeAttendanceBatch(@CurrentUser() user: JwtUser, @Param('id') classId: string, @Body() dto: TakeAttendanceBatchDto) | @UseGuards(JwtAuthGuard) |
-| [edutrack_be/src/modules/classes/classes.controller.ts](../src/modules/classes/classes.controller.ts):337 | GET | /api/classes/:classId/attendance-overview | getAttendanceOverview(@CurrentUser() user: JwtUser, @Param('classId') classId: string) | @UseGuards(JwtAuthGuard) |
-| [edutrack_be/src/modules/classes/classes.controller.ts](../src/modules/classes/classes.controller.ts):345 | POST | /api/classes/:classId/attendance | takeAttendance(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Body() dto: TakeAttendanceDto) | @UseGuards(JwtAuthGuard) |
-| [edutrack_be/src/modules/classes/classes.controller.ts](../src/modules/classes/classes.controller.ts):356 | GET | /api/classes/:id/exam-sheet | getExamSheet(@CurrentUser() user: JwtUser, @Param('id') classId: string) | @UseGuards(JwtAuthGuard) |
-| [edutrack_be/src/modules/classes/classes.controller.ts](../src/modules/classes/classes.controller.ts):361 | POST | /api/classes/:id/exams | createExam(@CurrentUser() user: JwtUser, @Param('id') classId: string, @Body() dto: CreateExamDto) | @UseGuards(JwtAuthGuard) |
-| [edutrack_be/src/modules/classes/classes.controller.ts](../src/modules/classes/classes.controller.ts):370 | PATCH | /api/classes/:id/exams/:examId | updateExam(@CurrentUser() user: JwtUser, @Param('id') classId: string, @Param('examId') examId: string, @Body() dto: UpdateExamDto) | @UseGuards(JwtAuthGuard) |
-| [edutrack_be/src/modules/classes/classes.controller.ts](../src/modules/classes/classes.controller.ts):380 | DELETE | /api/classes/:id/exams/:examId | deleteExam(@CurrentUser() user: JwtUser, @Param('id') classId: string, @Param('examId') examId: string) | @UseGuards(JwtAuthGuard) |
-| [edutrack_be/src/modules/classes/classes.controller.ts](../src/modules/classes/classes.controller.ts):389 | POST | /api/classes/:id/exams/file | uploadExamFile(@UploadedFile() file?: UploadImageFile) | @UseGuards(JwtAuthGuard) |
-| [edutrack_be/src/modules/classes/classes.controller.ts](../src/modules/classes/classes.controller.ts):404 | POST | /api/classes/:id/exam-scores | takeExamScoresBatch(@CurrentUser() user: JwtUser, @Param('id') classId: string, @Body() dto: TakeExamScoresBatchDto) | @UseGuards(JwtAuthGuard) |
-| [edutrack_be/src/modules/classes/classes.controller.ts](../src/modules/classes/classes.controller.ts):413 | POST | /api/classes/:id/exam-scores/evidence | uploadExamEvidenceImage(@UploadedFile() file?: UploadImageFile) | @UseGuards(JwtAuthGuard) |
+| [edutrack_be/src/modules/classes/classes.controller.ts](../src/modules/classes/classes.controller.ts):95 | DELETE | /api/classes/:classId/price-history/:priceVersionId | deletePriceVersion(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Param('priceVersionId') priceVersionId: string) | @UseGuards(JwtAuthGuard) |
+| [edutrack_be/src/modules/classes/classes.controller.ts](../src/modules/classes/classes.controller.ts):108 | PATCH | /api/classes/:classId | updateClass(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Body() dto: UpdateClassDto) | @UseGuards(JwtAuthGuard) |
+| [edutrack_be/src/modules/classes/classes.controller.ts](../src/modules/classes/classes.controller.ts):117 | DELETE | /api/classes/:classId | archiveClass(@CurrentUser() user: JwtUser, @Param('classId') classId: string) | @UseGuards(JwtAuthGuard) |
+| [edutrack_be/src/modules/classes/classes.controller.ts](../src/modules/classes/classes.controller.ts):125 | GET | /api/classes/:classId/schedules | getSchedules(@CurrentUser() user: JwtUser, @Param('classId') classId: string) | @UseGuards(JwtAuthGuard) |
+| [edutrack_be/src/modules/classes/classes.controller.ts](../src/modules/classes/classes.controller.ts):133 | POST | /api/classes/:classId/schedules/fixed | saveFixedSchedule(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Body() dto: CreateFixedScheduleDto) | @UseGuards(JwtAuthGuard) |
+| [edutrack_be/src/modules/classes/classes.controller.ts](../src/modules/classes/classes.controller.ts):142 | POST | /api/classes/:classId/schedules/fixed/suspend-preview | previewSuspendFixedSchedule(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Body() dto: SuspendFixedScheduleDto) | @UseGuards(JwtAuthGuard) |
+| [edutrack_be/src/modules/classes/classes.controller.ts](../src/modules/classes/classes.controller.ts):155 | POST | /api/classes/:classId/schedules/fixed/suspend | suspendFixedSchedule(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Body() dto: SuspendFixedScheduleDto) | @UseGuards(JwtAuthGuard) |
+| [edutrack_be/src/modules/classes/classes.controller.ts](../src/modules/classes/classes.controller.ts):164 | POST | /api/classes/:classId/schedules/fixed/resume | resumeFixedSchedule(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Body() dto: ResumeFixedScheduleDto) | @UseGuards(JwtAuthGuard) |
+| [edutrack_be/src/modules/classes/classes.controller.ts](../src/modules/classes/classes.controller.ts):173 | POST | /api/classes/:classId/schedules/temporary | createTemporarySchedule(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Body() dto: CreateTemporaryScheduleDto) | @UseGuards(JwtAuthGuard) |
+| [edutrack_be/src/modules/classes/classes.controller.ts](../src/modules/classes/classes.controller.ts):186 | PATCH | /api/classes/:classId/schedules/temporary/:scheduleId | updateTemporarySchedule(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Param('scheduleId') scheduleId: string, @Body() dto: UpdateTemporaryScheduleDto) | @UseGuards(JwtAuthGuard) |
+| [edutrack_be/src/modules/classes/classes.controller.ts](../src/modules/classes/classes.controller.ts):201 | DELETE | /api/classes/:classId/schedules/temporary/:scheduleId | revokeTemporarySchedule(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Param('scheduleId') scheduleId: string) | @UseGuards(JwtAuthGuard) |
+| [edutrack_be/src/modules/classes/classes.controller.ts](../src/modules/classes/classes.controller.ts):214 | POST | /api/classes/:classId/schedules/session-content | saveSessionContent(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Body() dto: SaveClassSessionContentDto) | @UseGuards(JwtAuthGuard) |
+| [edutrack_be/src/modules/classes/classes.controller.ts](../src/modules/classes/classes.controller.ts):223 | POST | /api/classes/:classId/students | enrollExistingStudent(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Body() dto: EnrollExistingStudentDto) | @UseGuards(JwtAuthGuard) |
+| [edutrack_be/src/modules/classes/classes.controller.ts](../src/modules/classes/classes.controller.ts):236 | POST | /api/classes/:classId/students/bulk | enrollExistingStudents(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Body() dto: EnrollExistingStudentsDto) | @UseGuards(JwtAuthGuard) |
+| [edutrack_be/src/modules/classes/classes.controller.ts](../src/modules/classes/classes.controller.ts):249 | POST | /api/classes/:classId/students/new | createStudentAndEnroll(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Body() dto: CreateStudentDto) | @UseGuards(JwtAuthGuard) |
+| [edutrack_be/src/modules/classes/classes.controller.ts](../src/modules/classes/classes.controller.ts):262 | POST | /api/classes/:classId/students/bulk-remove | removeStudentsFromClass(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Body() dto: RemoveExistingStudentsDto) | @UseGuards(JwtAuthGuard) |
+| [edutrack_be/src/modules/classes/classes.controller.ts](../src/modules/classes/classes.controller.ts):275 | PATCH | /api/classes/:classId/students/:studentId/status | updateStudentEnrollmentStatus(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Param('studentId') studentId: string, @Body() dto: UpdateEnrollmentStatusDto) | @UseGuards(JwtAuthGuard) |
+| [edutrack_be/src/modules/classes/classes.controller.ts](../src/modules/classes/classes.controller.ts):290 | DELETE | /api/classes/:classId/students/:studentId/hard | hardDeleteStudentFromClass(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Param('studentId') studentId: string) | @UseGuards(JwtAuthGuard) |
+| [edutrack_be/src/modules/classes/classes.controller.ts](../src/modules/classes/classes.controller.ts):303 | DELETE | /api/classes/:classId/students/:studentId | removeStudentFromClass(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Param('studentId') studentId: string) | @UseGuards(JwtAuthGuard) |
+| [edutrack_be/src/modules/classes/classes.controller.ts](../src/modules/classes/classes.controller.ts):316 | GET | /api/classes/:classId/attendance | getAttendance(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Query('date') date: string, @Query('startTime') startTime: string, @Query('endTime') endTime: string) | @UseGuards(JwtAuthGuard) |
+| [edutrack_be/src/modules/classes/classes.controller.ts](../src/modules/classes/classes.controller.ts):333 | GET | /api/classes/:id/attendance-sheet | getAttendanceSheet(@CurrentUser() user: JwtUser, @Param('id') classId: string) | @UseGuards(JwtAuthGuard) |
+| [edutrack_be/src/modules/classes/classes.controller.ts](../src/modules/classes/classes.controller.ts):341 | POST | /api/classes/:id/attendance-batch | takeAttendanceBatch(@CurrentUser() user: JwtUser, @Param('id') classId: string, @Body() dto: TakeAttendanceBatchDto) | @UseGuards(JwtAuthGuard) |
+| [edutrack_be/src/modules/classes/classes.controller.ts](../src/modules/classes/classes.controller.ts):350 | GET | /api/classes/:classId/attendance-overview | getAttendanceOverview(@CurrentUser() user: JwtUser, @Param('classId') classId: string) | @UseGuards(JwtAuthGuard) |
+| [edutrack_be/src/modules/classes/classes.controller.ts](../src/modules/classes/classes.controller.ts):358 | POST | /api/classes/:classId/attendance | takeAttendance(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Body() dto: TakeAttendanceDto) | @UseGuards(JwtAuthGuard) |
+| [edutrack_be/src/modules/classes/classes.controller.ts](../src/modules/classes/classes.controller.ts):369 | GET | /api/classes/:id/exam-sheet | getExamSheet(@CurrentUser() user: JwtUser, @Param('id') classId: string) | @UseGuards(JwtAuthGuard) |
+| [edutrack_be/src/modules/classes/classes.controller.ts](../src/modules/classes/classes.controller.ts):374 | POST | /api/classes/:id/exams | createExam(@CurrentUser() user: JwtUser, @Param('id') classId: string, @Body() dto: CreateExamDto) | @UseGuards(JwtAuthGuard) |
+| [edutrack_be/src/modules/classes/classes.controller.ts](../src/modules/classes/classes.controller.ts):383 | PATCH | /api/classes/:id/exams/:examId | updateExam(@CurrentUser() user: JwtUser, @Param('id') classId: string, @Param('examId') examId: string, @Body() dto: UpdateExamDto) | @UseGuards(JwtAuthGuard) |
+| [edutrack_be/src/modules/classes/classes.controller.ts](../src/modules/classes/classes.controller.ts):393 | DELETE | /api/classes/:id/exams/:examId | deleteExam(@CurrentUser() user: JwtUser, @Param('id') classId: string, @Param('examId') examId: string) | @UseGuards(JwtAuthGuard) |
+| [edutrack_be/src/modules/classes/classes.controller.ts](../src/modules/classes/classes.controller.ts):402 | POST | /api/classes/:id/exams/file | uploadExamFile(@UploadedFile() file?: UploadImageFile) | @UseGuards(JwtAuthGuard) |
+| [edutrack_be/src/modules/classes/classes.controller.ts](../src/modules/classes/classes.controller.ts):417 | POST | /api/classes/:id/exam-scores | takeExamScoresBatch(@CurrentUser() user: JwtUser, @Param('id') classId: string, @Body() dto: TakeExamScoresBatchDto) | @UseGuards(JwtAuthGuard) |
+| [edutrack_be/src/modules/classes/classes.controller.ts](../src/modules/classes/classes.controller.ts):426 | POST | /api/classes/:id/exam-scores/evidence | uploadExamEvidenceImage(@UploadedFile() file?: UploadImageFile) | @UseGuards(JwtAuthGuard) |
 | [edutrack_be/src/modules/dashboard/dashboard.controller.ts](../src/modules/dashboard/dashboard.controller.ts):12 | GET | /api/dashboard/overview | getOverview(@CurrentUser() user: JwtUser) | @UseGuards(JwtAuthGuard) |
 | [edutrack_be/src/modules/invoice-template/invoice-images.controller.ts](../src/modules/invoice-template/invoice-images.controller.ts):28 | GET | /api/invoice-images | list(@CurrentUser() user: JwtUser, @Query() query: QueryInvoiceImagesDto) | @UseGuards(JwtAuthGuard) |
 | [edutrack_be/src/modules/invoice-template/invoice-images.controller.ts](../src/modules/invoice-template/invoice-images.controller.ts):33 | POST | /api/invoice-images | upload(@CurrentUser() user: JwtUser, @UploadedFile() file?: UploadImageFile) | @UseGuards(JwtAuthGuard) |
@@ -1323,6 +1327,30 @@ Test labels (khai báo, không phải kết quả thực thi):
 - Dòng 331: rejects clearing when billed tuition exists even if the attendance flag is stale
 - Dòng 348: resets the status on the MongoDB standalone fallback path too
 
+### edutrack_be/src/modules/classes/classes-price-delete.spec.ts
+
+[edutrack_be/src/modules/classes/classes-price-delete.spec.ts](../src/modules/classes/classes-price-delete.spec.ts) — 275 dòng.
+
+Dependencies: `@nestjs/common`, `mongoose`, `./classes.service`, `../school-management/enums`.
+
+Functions: `query(value: T)` (dòng 28); `fixture(options: { versions?: (typeof initial)[]; standalone?: boolean; missingClass?: boolean; updateError?: boolean; updateConflict?: boolean; deletedCount?: number; } = {})` (dòng 37).
+
+Test labels (khai báo, không phải kết quả thực thi):
+
+- Dòng 122: Delete an incorrect class price
+- Dòng 123: checks class ownership before starting a write or reading versions
+- Dòng 137: refuses malformed IDs without writing
+- Dòng 149: scopes versions to the teacher and class and refuses a foreign version
+- Dòng 158: preserves %s
+- Dòng 172: restores the previous price and date in the same transaction without changing tuition snapshots
+- Dòng 204: can remove an intermediate price without replacing the current class price
+- Dòng 219: restores a legacy baseline without exposing a 1970 application date
+- Dòng 229: supports standalone MongoDB
+- Dòng 241: restores the deleted version if the class update fails on standalone MongoDB
+- Dòng 251: does not overwrite a concurrent class price update and restores the version
+- Dòng 260: refuses an already removed version without updating the class
+- Dòng 266: propagates transaction write errors so MongoDB can roll back
+
 ### edutrack_be/src/modules/classes/classes-price-history.spec.ts
 
 [edutrack_be/src/modules/classes/classes-price-history.spec.ts](../src/modules/classes/classes-price-history.spec.ts) — 122 dòng.
@@ -1371,7 +1399,7 @@ Test labels (khai báo, không phải kết quả thực thi):
 
 ### edutrack_be/src/modules/classes/classes.controller.ts
 
-[edutrack_be/src/modules/classes/classes.controller.ts](../src/modules/classes/classes.controller.ts) — 431 dòng.
+[edutrack_be/src/modules/classes/classes.controller.ts](../src/modules/classes/classes.controller.ts) — 444 dòng.
 
 Dependencies: `@nestjs/common`, `@nestjs/platform-express`, `../../common/decorators/current-user.decorator`, `../../common/types/authenticated-request.type`, `../auth/guards/jwt-auth.guard`, `../students/dto/create-student.dto`, `./classes.service`, `../cloudinary/cloudinary.service`, `./dto/create-class.dto`, `./dto/create-fixed-schedule.dto`, `./dto/create-temporary-schedule.dto`, `./dto/enroll-existing-student.dto`, `./dto/enroll-existing-students.dto`, `./dto/query-classes.dto`, `./dto/remove-existing-students.dto`, `./dto/save-class-session-content.dto`, `./dto/take-attendance-batch.dto`, `./dto/update-class.dto`, `./dto/update-temporary-schedule.dto`, `./dto/take-attendance.dto`, `./dto/create-exam.dto`, `./dto/update-exam.dto`, `./dto/take-exam-scores-batch.dto`, `./dto/suspend-fixed-schedule.dto`, `./dto/resume-fixed-schedule.dto`, `./dto/update-enrollment-status.dto`.
 
@@ -1384,36 +1412,37 @@ Dependencies: `@nestjs/common`, `@nestjs/platform-express`, `../../common/decora
 | uploadClassImage | 62 | public uploadClassImage(@UploadedFile() file?: UploadImageFile) | @Post('image') @UseInterceptors( FileInterceptor('file', { limits: { fileSize: 5 * 1024 * 1024, }, }), ) |
 | findDetail | 82 | public findDetail(@CurrentUser() user: JwtUser, @Param('classId') classId: string) | @Get(':classId') |
 | findPriceHistory | 87 | public findPriceHistory(@CurrentUser() user: JwtUser, @Param('classId') classId: string) | @Get(':classId/price-history') |
-| updateClass | 95 | public updateClass(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Body() dto: UpdateClassDto) | @Patch(':classId') |
-| archiveClass | 104 | public archiveClass(@CurrentUser() user: JwtUser, @Param('classId') classId: string) | @Delete(':classId') |
-| getSchedules | 112 | public getSchedules(@CurrentUser() user: JwtUser, @Param('classId') classId: string) | @Get(':classId/schedules') |
-| saveFixedSchedule | 120 | public saveFixedSchedule(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Body() dto: CreateFixedScheduleDto) | @Post(':classId/schedules/fixed') |
-| previewSuspendFixedSchedule | 129 | public previewSuspendFixedSchedule(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Body() dto: SuspendFixedScheduleDto) | @Post(':classId/schedules/fixed/suspend-preview') |
-| suspendFixedSchedule | 142 | public suspendFixedSchedule(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Body() dto: SuspendFixedScheduleDto) | @Post(':classId/schedules/fixed/suspend') |
-| resumeFixedSchedule | 151 | public resumeFixedSchedule(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Body() dto: ResumeFixedScheduleDto) | @Post(':classId/schedules/fixed/resume') |
-| createTemporarySchedule | 160 | public createTemporarySchedule(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Body() dto: CreateTemporaryScheduleDto) | @Post(':classId/schedules/temporary') |
-| updateTemporarySchedule | 173 | public updateTemporarySchedule(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Param('scheduleId') scheduleId: string, @Body() dto: UpdateTemporaryScheduleDto) | @Patch(':classId/schedules/temporary/:scheduleId') |
-| revokeTemporarySchedule | 188 | public revokeTemporarySchedule(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Param('scheduleId') scheduleId: string) | @Delete(':classId/schedules/temporary/:scheduleId') |
-| saveSessionContent | 201 | public saveSessionContent(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Body() dto: SaveClassSessionContentDto) | @Post(':classId/schedules/session-content') |
-| enrollExistingStudent | 210 | public enrollExistingStudent(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Body() dto: EnrollExistingStudentDto) | @Post(':classId/students') |
-| enrollExistingStudents | 223 | public enrollExistingStudents(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Body() dto: EnrollExistingStudentsDto) | @Post(':classId/students/bulk') |
-| createStudentAndEnroll | 236 | public createStudentAndEnroll(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Body() dto: CreateStudentDto) | @Post(':classId/students/new') |
-| removeStudentsFromClass | 249 | public removeStudentsFromClass(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Body() dto: RemoveExistingStudentsDto) | @Post(':classId/students/bulk-remove') |
-| updateStudentEnrollmentStatus | 262 | public updateStudentEnrollmentStatus(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Param('studentId') studentId: string, @Body() dto: UpdateEnrollmentStatusDto) | @Patch(':classId/students/:studentId/status') |
-| hardDeleteStudentFromClass | 277 | public hardDeleteStudentFromClass(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Param('studentId') studentId: string) | @Delete(':classId/students/:studentId/hard') |
-| removeStudentFromClass | 290 | public removeStudentFromClass(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Param('studentId') studentId: string) | @Delete(':classId/students/:studentId') |
-| getAttendance | 303 | public getAttendance(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Query('date') date: string, @Query('startTime') startTime: string, @Query('endTime') endTime: string) | @Get(':classId/attendance') |
-| getAttendanceSheet | 320 | public getAttendanceSheet(@CurrentUser() user: JwtUser, @Param('id') classId: string) | @Get(':id/attendance-sheet') |
-| takeAttendanceBatch | 328 | public takeAttendanceBatch(@CurrentUser() user: JwtUser, @Param('id') classId: string, @Body() dto: TakeAttendanceBatchDto) | @Post(':id/attendance-batch') |
-| getAttendanceOverview | 337 | public getAttendanceOverview(@CurrentUser() user: JwtUser, @Param('classId') classId: string) | @Get(':classId/attendance-overview') |
-| takeAttendance | 345 | public takeAttendance(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Body() dto: TakeAttendanceDto) | @Post(':classId/attendance') |
-| getExamSheet | 356 | public getExamSheet(@CurrentUser() user: JwtUser, @Param('id') classId: string) | @Get(':id/exam-sheet') |
-| createExam | 361 | public createExam(@CurrentUser() user: JwtUser, @Param('id') classId: string, @Body() dto: CreateExamDto) | @Post(':id/exams') |
-| updateExam | 370 | public updateExam(@CurrentUser() user: JwtUser, @Param('id') classId: string, @Param('examId') examId: string, @Body() dto: UpdateExamDto) | @Patch(':id/exams/:examId') |
-| deleteExam | 380 | public deleteExam(@CurrentUser() user: JwtUser, @Param('id') classId: string, @Param('examId') examId: string) | @Delete(':id/exams/:examId') |
-| uploadExamFile | 389 | public uploadExamFile(@UploadedFile() file?: UploadImageFile) | @Post(':id/exams/file') @UseInterceptors( FileInterceptor('file', { limits: { fileSize: 5 * 1024 * 1024, // 5MB }, }), ) |
-| takeExamScoresBatch | 404 | public takeExamScoresBatch(@CurrentUser() user: JwtUser, @Param('id') classId: string, @Body() dto: TakeExamScoresBatchDto) | @Post(':id/exam-scores') |
-| uploadExamEvidenceImage | 413 | public uploadExamEvidenceImage(@UploadedFile() file?: UploadImageFile) | @Post(':id/exam-scores/evidence') @UseInterceptors( FileInterceptor('file', { limits: { fileSize: 5 * 1024 * 1024, // 5MB }, }), ) |
+| deletePriceVersion | 95 | public deletePriceVersion(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Param('priceVersionId') priceVersionId: string) | @Delete(':classId/price-history/:priceVersionId') |
+| updateClass | 108 | public updateClass(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Body() dto: UpdateClassDto) | @Patch(':classId') |
+| archiveClass | 117 | public archiveClass(@CurrentUser() user: JwtUser, @Param('classId') classId: string) | @Delete(':classId') |
+| getSchedules | 125 | public getSchedules(@CurrentUser() user: JwtUser, @Param('classId') classId: string) | @Get(':classId/schedules') |
+| saveFixedSchedule | 133 | public saveFixedSchedule(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Body() dto: CreateFixedScheduleDto) | @Post(':classId/schedules/fixed') |
+| previewSuspendFixedSchedule | 142 | public previewSuspendFixedSchedule(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Body() dto: SuspendFixedScheduleDto) | @Post(':classId/schedules/fixed/suspend-preview') |
+| suspendFixedSchedule | 155 | public suspendFixedSchedule(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Body() dto: SuspendFixedScheduleDto) | @Post(':classId/schedules/fixed/suspend') |
+| resumeFixedSchedule | 164 | public resumeFixedSchedule(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Body() dto: ResumeFixedScheduleDto) | @Post(':classId/schedules/fixed/resume') |
+| createTemporarySchedule | 173 | public createTemporarySchedule(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Body() dto: CreateTemporaryScheduleDto) | @Post(':classId/schedules/temporary') |
+| updateTemporarySchedule | 186 | public updateTemporarySchedule(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Param('scheduleId') scheduleId: string, @Body() dto: UpdateTemporaryScheduleDto) | @Patch(':classId/schedules/temporary/:scheduleId') |
+| revokeTemporarySchedule | 201 | public revokeTemporarySchedule(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Param('scheduleId') scheduleId: string) | @Delete(':classId/schedules/temporary/:scheduleId') |
+| saveSessionContent | 214 | public saveSessionContent(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Body() dto: SaveClassSessionContentDto) | @Post(':classId/schedules/session-content') |
+| enrollExistingStudent | 223 | public enrollExistingStudent(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Body() dto: EnrollExistingStudentDto) | @Post(':classId/students') |
+| enrollExistingStudents | 236 | public enrollExistingStudents(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Body() dto: EnrollExistingStudentsDto) | @Post(':classId/students/bulk') |
+| createStudentAndEnroll | 249 | public createStudentAndEnroll(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Body() dto: CreateStudentDto) | @Post(':classId/students/new') |
+| removeStudentsFromClass | 262 | public removeStudentsFromClass(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Body() dto: RemoveExistingStudentsDto) | @Post(':classId/students/bulk-remove') |
+| updateStudentEnrollmentStatus | 275 | public updateStudentEnrollmentStatus(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Param('studentId') studentId: string, @Body() dto: UpdateEnrollmentStatusDto) | @Patch(':classId/students/:studentId/status') |
+| hardDeleteStudentFromClass | 290 | public hardDeleteStudentFromClass(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Param('studentId') studentId: string) | @Delete(':classId/students/:studentId/hard') |
+| removeStudentFromClass | 303 | public removeStudentFromClass(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Param('studentId') studentId: string) | @Delete(':classId/students/:studentId') |
+| getAttendance | 316 | public getAttendance(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Query('date') date: string, @Query('startTime') startTime: string, @Query('endTime') endTime: string) | @Get(':classId/attendance') |
+| getAttendanceSheet | 333 | public getAttendanceSheet(@CurrentUser() user: JwtUser, @Param('id') classId: string) | @Get(':id/attendance-sheet') |
+| takeAttendanceBatch | 341 | public takeAttendanceBatch(@CurrentUser() user: JwtUser, @Param('id') classId: string, @Body() dto: TakeAttendanceBatchDto) | @Post(':id/attendance-batch') |
+| getAttendanceOverview | 350 | public getAttendanceOverview(@CurrentUser() user: JwtUser, @Param('classId') classId: string) | @Get(':classId/attendance-overview') |
+| takeAttendance | 358 | public takeAttendance(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Body() dto: TakeAttendanceDto) | @Post(':classId/attendance') |
+| getExamSheet | 369 | public getExamSheet(@CurrentUser() user: JwtUser, @Param('id') classId: string) | @Get(':id/exam-sheet') |
+| createExam | 374 | public createExam(@CurrentUser() user: JwtUser, @Param('id') classId: string, @Body() dto: CreateExamDto) | @Post(':id/exams') |
+| updateExam | 383 | public updateExam(@CurrentUser() user: JwtUser, @Param('id') classId: string, @Param('examId') examId: string, @Body() dto: UpdateExamDto) | @Patch(':id/exams/:examId') |
+| deleteExam | 393 | public deleteExam(@CurrentUser() user: JwtUser, @Param('id') classId: string, @Param('examId') examId: string) | @Delete(':id/exams/:examId') |
+| uploadExamFile | 402 | public uploadExamFile(@UploadedFile() file?: UploadImageFile) | @Post(':id/exams/file') @UseInterceptors( FileInterceptor('file', { limits: { fileSize: 5 * 1024 * 1024, // 5MB }, }), ) |
+| takeExamScoresBatch | 417 | public takeExamScoresBatch(@CurrentUser() user: JwtUser, @Param('id') classId: string, @Body() dto: TakeExamScoresBatchDto) | @Post(':id/exam-scores') |
+| uploadExamEvidenceImage | 426 | public uploadExamEvidenceImage(@UploadedFile() file?: UploadImageFile) | @Post(':id/exam-scores/evidence') @UseInterceptors( FileInterceptor('file', { limits: { fileSize: 5 * 1024 * 1024, // 5MB }, }), ) |
 
 Exports: `ClassesController` (44).
 
@@ -1432,113 +1461,114 @@ Exports: `ClassesModule` (10).
 
 ### edutrack_be/src/modules/classes/classes.service.ts
 
-[edutrack_be/src/modules/classes/classes.service.ts](../src/modules/classes/classes.service.ts) — 3400 dòng.
+[edutrack_be/src/modules/classes/classes.service.ts](../src/modules/classes/classes.service.ts) — 3525 dòng.
 
 Dependencies: `@nestjs/common`, `@nestjs/mongoose`, `mongoose`, `../../common/utils/search-normalizer`, `../../common/utils/vietnam-time`, `../school-management/enums`, `../school-management/schemas/class.schema`, `../school-management/schemas/class-price-version.schema`, `../school-management/schemas/class-session.schema`, `../school-management/schemas/attendance.schema`, `../school-management/schemas/tuition-entry.schema`, `../school-management/schemas/exam.schema`, `../school-management/schemas/exam-score.schema`, `../school-management/schemas/class-enrollment.schema`, `../school-management/schemas/schedule-version.schema`, `../school-management/schemas/schedule-override.schema`, `../school-management/schemas/student.schema`, `../students/dto/create-student.dto`, `../students/students.service`, `../schedules/schedules.service`, `../schedules/schedule-conflicts.service`, `./dto/create-class.dto`, `./dto/create-fixed-schedule.dto`, `./dto/create-temporary-schedule.dto`, `./dto/query-classes.dto`, `./dto/save-class-session-content.dto`, `./dto/update-class.dto`, `./dto/update-temporary-schedule.dto`, `./dto/take-attendance.dto`, `./dto/take-attendance-batch.dto`, `./dto/create-exam.dto`, `./dto/update-exam.dto`, `./dto/take-exam-scores-batch.dto`, `./dto/suspend-fixed-schedule.dto`, `./dto/resume-fixed-schedule.dto`, `./dto/update-enrollment-status.dto`, `./attendance-tuition`.
 
-**ClassesService** (dòng 287) @Injectable()
+**ClassesService** (dòng 288) @Injectable()
 
 | Member | Dòng | Hợp đồng / loại | Validation / metadata |
 | --- | ---: | --- | --- |
-| create | 316 | public create(teacherId: string, dto: CreateClassDto) |  |
-| findAll | 353 | public findAll(teacherId: string, query: QueryClassesDto = {}) |  |
-| findDetail | 426 | public findDetail(teacherId: string, classId: string) |  |
-| updateClass | 444 | public updateClass(teacherId: string, classId: string, dto: UpdateClassDto) |  |
-| archiveClass | 576 | public archiveClass(teacherId: string, classId: string) |  |
-| getSchedules | 609 | public getSchedules(teacherId: string, classId: string): Promise<ClassScheduleOverviewResponse> |  |
-| saveFixedSchedule | 651 | public saveFixedSchedule(teacherId: string, classId: string, dto: CreateFixedScheduleDto) |  |
-| saveFixedScheduleLocked | 661 | private saveFixedScheduleLocked(teacherId: string, classId: string, dto: CreateFixedScheduleDto) |  |
-| suspendFixedSchedule | 751 | public suspendFixedSchedule(teacherId: string, classId: string, dto: SuspendFixedScheduleDto) |  |
-| previewSuspendFixedSchedule | 816 | public previewSuspendFixedSchedule(teacherId: string, classId: string, suspendFromDate: string) |  |
-| resumeFixedSchedule | 847 | public resumeFixedSchedule(teacherId: string, classId: string, dto: ResumeFixedScheduleDto) |  |
-| createTemporarySchedule | 942 | public createTemporarySchedule(teacherId: string, classId: string, dto: CreateTemporaryScheduleDto) |  |
-| createTemporaryScheduleLocked | 952 | private createTemporaryScheduleLocked(teacherId: string, classId: string, dto: CreateTemporaryScheduleDto) |  |
-| updateTemporarySchedule | 1008 | public updateTemporarySchedule(teacherId: string, classId: string, scheduleId: string, dto: UpdateTemporaryScheduleDto) |  |
-| updateTemporaryScheduleLocked | 1019 | private updateTemporaryScheduleLocked(teacherId: string, classId: string, scheduleId: string, dto: UpdateTemporaryScheduleDto) |  |
-| revokeTemporarySchedule | 1094 | public revokeTemporarySchedule(teacherId: string, classId: string, scheduleId: string) |  |
-| revokeTemporaryScheduleLocked | 1104 | private revokeTemporaryScheduleLocked(teacherId: string, classId: string, scheduleId: string) |  |
-| saveSessionContent | 1134 | public saveSessionContent(teacherId: string, classId: string, dto: SaveClassSessionContentDto): Promise<ClassSessionResponse> |  |
-| enrollExistingStudent | 1217 | public enrollExistingStudent(teacherId: string, classId: string, studentId: string) |  |
-| enrollExistingStudents | 1236 | public enrollExistingStudents(teacherId: string, classId: string, studentIds: string[]): Promise<EnrollmentBulkResponse> |  |
-| createStudentAndEnroll | 1281 | public createStudentAndEnroll(teacherId: string, classId: string, dto: CreateStudentDto) |  |
-| removeStudentFromClass | 1315 | public removeStudentFromClass(teacherId: string, classId: string, studentId: string) |  |
-| removeStudentsFromClass | 1357 | public removeStudentsFromClass(teacherId: string, classId: string, studentIds: string[]): Promise<RemoveStudentsBulkResponse> |  |
-| getAttendance | 1422 | public getAttendance(teacherId: string, classId: string, dateString: string, startTimeString: string, endTimeString: string) |  |
-| getAttendanceSheet | 1517 | public getAttendanceSheet(teacherId: string, classId: string) |  |
-| takeAttendanceBatch | 1599 | public takeAttendanceBatch(teacherId: string, classId: string, dto: TakeAttendanceBatchDto) |  |
-| takeAttendanceBatchLocked | 1609 | private takeAttendanceBatchLocked(teacherId: string, classId: string, dto: TakeAttendanceBatchDto) |  |
-| takeAttendance | 1656 | public takeAttendance(teacherId: string, classId: string, dto: TakeAttendanceDto) |  |
-| takeAttendanceLocked | 1666 | private takeAttendanceLocked(teacherId: string, classId: string, dto: TakeAttendanceDto) |  |
-| saveAttendanceForSession | 1695 | private saveAttendanceForSession(teacherId: string, classId: string, dto: TakeAttendanceDto, dbSession?: ClientSession) |  |
-| resolveSessionScheduleType | 1999 | private resolveSessionScheduleType(scheduleEventType?: AttendanceScheduleEventType) |  |
-| getAttendanceOverview | 2021 | public getAttendanceOverview(teacherIdStr: string, classIdStr: string) |  |
-| getPopulatedAttendanceSession | 2070 | private getPopulatedAttendanceSession(session: Types.ObjectId \| PopulatedAttendanceSession \| null \| undefined): PopulatedAttendanceSession \| null |  |
-| getAttendanceSessionId | 2085 | private getAttendanceSessionId(session: Types.ObjectId \| PopulatedAttendanceSession \| null \| undefined) |  |
-| findBilledTuitionLocks | 2099 | private findBilledTuitionLocks(teacherId: Types.ObjectId, classId: Types.ObjectId, attendanceIdValues: ObjectIdValue[], sessionIdValues: ObjectIdValue[], studentIdValues: ObjectIdValue[], dbSession?: ClientSession): Promise<AttendanceBillingLocks> |  |
-| hasBilledTuitionEntry | 2163 | private hasBilledTuitionEntry(teacherId: Types.ObjectId, classId: Types.ObjectId, sessionId: Types.ObjectId, studentId: Types.ObjectId, attendanceId?: Types.ObjectId, dbSession?: ClientSession) |  |
-| toUniqueObjectIds | 2188 | private toUniqueObjectIds(values: ObjectIdValue[]) |  |
-| calculateAttendanceSummary | 2208 | private calculateAttendanceSummary(records: AttendanceSummaryRecord[]) |  |
-| resolveClassColorIndex | 2232 | private resolveClassColorIndex(teacherId: Types.ObjectId, requestedColorIndex?: number) |  |
-| normalizeColorIndex | 2263 | private normalizeColorIndex(colorIndex: number) |  |
-| normalizeColorHex | 2271 | private normalizeColorHex(colorHex: string \| undefined) |  |
-| countActiveStudentsInClass | 2285 | private countActiveStudentsInClass(teacherId: Types.ObjectId, classId: Types.ObjectId) |  |
-| deactivateClassEnrollments | 2298 | private deactivateClassEnrollments(teacherId: Types.ObjectId, classId: Types.ObjectId) |  |
-| findClassForTeacherOrThrow | 2319 | private findClassForTeacherOrThrow(teacherId: string, classId: string \| Types.ObjectId, session?: ClientSession) |  |
-| findActiveStudentsInClass | 2346 | private findActiveStudentsInClass(teacherId: string, classId: Types.ObjectId) |  |
-| createActiveEnrollment | 2373 | private createActiveEnrollment(teacherId: string, classId: Types.ObjectId, studentId: Types.ObjectId, session?: ClientSession) |  |
-| createStudentEnrollmentEntities | 2437 | private createStudentEnrollmentEntities(teacherId: string, classId: string, dto: CreateStudentDto, session?: ClientSession): Promise<StudentEnrollmentCreationResult> |  |
-| toClassResponse | 2462 | private toClassResponse(classroom: ClassDocument, studentCount: number, latestFixedSchedule: LatestFixedScheduleResponse \| null = null): ClassResponse |  |
-| findPriceHistory | 2484 | public findPriceHistory(teacherId: string, classId: string) |  |
-| resolvePriceEffectiveFrom | 2513 | private resolvePriceEffectiveFrom(value?: string) |  |
-| ensureClassPriceBaseline | 2521 | private ensureClassPriceBaseline(teacherId: Types.ObjectId, classroom: ClassDocument) |  |
-| upsertClassPriceVersion | 2547 | private upsertClassPriceVersion(teacherId: Types.ObjectId, classId: Types.ObjectId, price: PriceSnapshot, effectiveFrom: Date) |  |
-| findClassPriceForDate | 2579 | private findClassPriceForDate(teacherId: Types.ObjectId, classroom: ClassDocument, sessionDate: Date, dbSession?: ClientSession): Promise<PriceSnapshot> |  |
-| getFallbackClassPrice | 2602 | private getFallbackClassPrice(classroom: ClassDocument): PriceSnapshot |  |
-| normalizeSlot | 2609 | private normalizeSlot(slot: ScheduleSlotDto): ClassScheduleSlotResponse |  |
-| buildTemporarySchedulePayload | 2625 | private buildTemporarySchedulePayload(dto: CreateTemporaryScheduleDto) |  |
-| buildOptionalTemporaryTimePayload | 2689 | private buildOptionalTemporaryTimePayload(startTime: string \| undefined, endTime: string \| undefined) |  |
-| findLatestFixedScheduleMap | 2709 | private findLatestFixedScheduleMap(teacherId: Types.ObjectId, classIds: Types.ObjectId[]) |  |
-| findLatestFixedSchedule | 2742 | private findLatestFixedSchedule(teacherId: Types.ObjectId, classId: Types.ObjectId) |  |
-| toLatestFixedScheduleResponse | 2758 | private toLatestFixedScheduleResponse(schedule: LeanScheduleVersion): LatestFixedScheduleResponse |  |
-| toScheduleOverrideResponse | 2772 | private toScheduleOverrideResponse(schedule: LeanScheduleOverride \| ScheduleOverrideDocument): ScheduleOverrideResponse |  |
-| toClassSessionResponse | 2795 | private toClassSessionResponse(session: ClassSessionDocument): ClassSessionResponse |  |
-| toVietnamScheduleSlot | 2815 | private toVietnamScheduleSlot(slot: ClassScheduleSlotResponse, timeStorage?: 'utc' \| 'vietnam') |  |
-| toVietnamTime | 2832 | private toVietnamTime(time: string \| undefined, timeStorage?: 'utc' \| 'vietnam') |  |
-| toEnrollmentResponse | 2843 | private toEnrollmentResponse(enrollment: ClassEnrollmentDocument, student: StudentDocument): EnrollmentResponse |  |
-| getEnrollmentErrorMessage | 2858 | private getEnrollmentErrorMessage(error: unknown) |  |
-| toObjectId | 2889 | private toObjectId(value: string, fieldName: string) |  |
-| parseDate | 2897 | private parseDate(value: string, label: string) |  |
-| toVietnamDateKey | 2929 | private toVietnamDateKey(date: Date) |  |
-| getCurrentVietnamDate | 2938 | private getCurrentVietnamDate() |  |
-| requireDate | 2942 | private requireDate(value: string \| undefined, label: string) |  |
-| requireTime | 2950 | private requireTime(value: string \| undefined, label: string) |  |
-| getPreviousMoment | 2958 | private getPreviousMoment(date: Date) |  |
-| isStartBeforeEnd | 2962 | private isStartBeforeEnd(startTime: string, endTime: string) |  |
-| buildClassSessionSourceKey | 2966 | private buildClassSessionSourceKey(classId: string, date: string, startTime: string, endTime: string) |  |
-| updateStudentEnrollmentStatus | 2975 | public updateStudentEnrollmentStatus(teacherId: string, classId: string, studentId: string, dto: UpdateEnrollmentStatusDto) |  |
-| getEnrollmentDetail | 3012 | private getEnrollmentDetail(enrollment: ClassEnrollmentDocument) |  |
-| hardDeleteStudentFromClass | 3023 | public hardDeleteStudentFromClass(teacherId: string, classId: string, studentId: string) |  |
-| getExamSheet | 3072 | public getExamSheet(teacherIdStr: string, classIdStr: string) |  |
-| createExam | 3118 | public createExam(teacherIdStr: string, classIdStr: string, dto: CreateExamDto) |  |
-| updateExam | 3152 | public updateExam(teacherIdStr: string, classIdStr: string, examIdStr: string, dto: UpdateExamDto) |  |
-| deleteExam | 3195 | public deleteExam(teacherIdStr: string, classIdStr: string, examIdStr: string) |  |
-| takeExamScoresBatch | 3244 | public takeExamScoresBatch(teacherIdStr: string, classIdStr: string, dto: TakeExamScoresBatchDto) |  |
-| isDuplicateKeyError | 3361 | private isDuplicateKeyError(error: unknown) |  |
-| isTransactionUnsupportedError | 3370 | private isTransactionUnsupportedError(error: unknown) |  |
-| getErrorCode | 3387 | private getErrorCode(error: unknown) |  |
+| create | 317 | public create(teacherId: string, dto: CreateClassDto) |  |
+| findAll | 354 | public findAll(teacherId: string, query: QueryClassesDto = {}) |  |
+| findDetail | 427 | public findDetail(teacherId: string, classId: string) |  |
+| updateClass | 445 | public updateClass(teacherId: string, classId: string, dto: UpdateClassDto) |  |
+| archiveClass | 577 | public archiveClass(teacherId: string, classId: string) |  |
+| getSchedules | 610 | public getSchedules(teacherId: string, classId: string): Promise<ClassScheduleOverviewResponse> |  |
+| saveFixedSchedule | 652 | public saveFixedSchedule(teacherId: string, classId: string, dto: CreateFixedScheduleDto) |  |
+| saveFixedScheduleLocked | 662 | private saveFixedScheduleLocked(teacherId: string, classId: string, dto: CreateFixedScheduleDto) |  |
+| suspendFixedSchedule | 752 | public suspendFixedSchedule(teacherId: string, classId: string, dto: SuspendFixedScheduleDto) |  |
+| previewSuspendFixedSchedule | 817 | public previewSuspendFixedSchedule(teacherId: string, classId: string, suspendFromDate: string) |  |
+| resumeFixedSchedule | 848 | public resumeFixedSchedule(teacherId: string, classId: string, dto: ResumeFixedScheduleDto) |  |
+| createTemporarySchedule | 943 | public createTemporarySchedule(teacherId: string, classId: string, dto: CreateTemporaryScheduleDto) |  |
+| createTemporaryScheduleLocked | 953 | private createTemporaryScheduleLocked(teacherId: string, classId: string, dto: CreateTemporaryScheduleDto) |  |
+| updateTemporarySchedule | 1009 | public updateTemporarySchedule(teacherId: string, classId: string, scheduleId: string, dto: UpdateTemporaryScheduleDto) |  |
+| updateTemporaryScheduleLocked | 1020 | private updateTemporaryScheduleLocked(teacherId: string, classId: string, scheduleId: string, dto: UpdateTemporaryScheduleDto) |  |
+| revokeTemporarySchedule | 1095 | public revokeTemporarySchedule(teacherId: string, classId: string, scheduleId: string) |  |
+| revokeTemporaryScheduleLocked | 1105 | private revokeTemporaryScheduleLocked(teacherId: string, classId: string, scheduleId: string) |  |
+| saveSessionContent | 1135 | public saveSessionContent(teacherId: string, classId: string, dto: SaveClassSessionContentDto): Promise<ClassSessionResponse> |  |
+| enrollExistingStudent | 1218 | public enrollExistingStudent(teacherId: string, classId: string, studentId: string) |  |
+| enrollExistingStudents | 1237 | public enrollExistingStudents(teacherId: string, classId: string, studentIds: string[]): Promise<EnrollmentBulkResponse> |  |
+| createStudentAndEnroll | 1282 | public createStudentAndEnroll(teacherId: string, classId: string, dto: CreateStudentDto) |  |
+| removeStudentFromClass | 1316 | public removeStudentFromClass(teacherId: string, classId: string, studentId: string) |  |
+| removeStudentsFromClass | 1358 | public removeStudentsFromClass(teacherId: string, classId: string, studentIds: string[]): Promise<RemoveStudentsBulkResponse> |  |
+| getAttendance | 1423 | public getAttendance(teacherId: string, classId: string, dateString: string, startTimeString: string, endTimeString: string) |  |
+| getAttendanceSheet | 1518 | public getAttendanceSheet(teacherId: string, classId: string) |  |
+| takeAttendanceBatch | 1600 | public takeAttendanceBatch(teacherId: string, classId: string, dto: TakeAttendanceBatchDto) |  |
+| takeAttendanceBatchLocked | 1610 | private takeAttendanceBatchLocked(teacherId: string, classId: string, dto: TakeAttendanceBatchDto) |  |
+| takeAttendance | 1657 | public takeAttendance(teacherId: string, classId: string, dto: TakeAttendanceDto) |  |
+| takeAttendanceLocked | 1667 | private takeAttendanceLocked(teacherId: string, classId: string, dto: TakeAttendanceDto) |  |
+| saveAttendanceForSession | 1696 | private saveAttendanceForSession(teacherId: string, classId: string, dto: TakeAttendanceDto, dbSession?: ClientSession) |  |
+| resolveSessionScheduleType | 2000 | private resolveSessionScheduleType(scheduleEventType?: AttendanceScheduleEventType) |  |
+| getAttendanceOverview | 2022 | public getAttendanceOverview(teacherIdStr: string, classIdStr: string) |  |
+| getPopulatedAttendanceSession | 2071 | private getPopulatedAttendanceSession(session: Types.ObjectId \| PopulatedAttendanceSession \| null \| undefined): PopulatedAttendanceSession \| null |  |
+| getAttendanceSessionId | 2086 | private getAttendanceSessionId(session: Types.ObjectId \| PopulatedAttendanceSession \| null \| undefined) |  |
+| findBilledTuitionLocks | 2100 | private findBilledTuitionLocks(teacherId: Types.ObjectId, classId: Types.ObjectId, attendanceIdValues: ObjectIdValue[], sessionIdValues: ObjectIdValue[], studentIdValues: ObjectIdValue[], dbSession?: ClientSession): Promise<AttendanceBillingLocks> |  |
+| hasBilledTuitionEntry | 2164 | private hasBilledTuitionEntry(teacherId: Types.ObjectId, classId: Types.ObjectId, sessionId: Types.ObjectId, studentId: Types.ObjectId, attendanceId?: Types.ObjectId, dbSession?: ClientSession) |  |
+| toUniqueObjectIds | 2189 | private toUniqueObjectIds(values: ObjectIdValue[]) |  |
+| calculateAttendanceSummary | 2209 | private calculateAttendanceSummary(records: AttendanceSummaryRecord[]) |  |
+| resolveClassColorIndex | 2233 | private resolveClassColorIndex(teacherId: Types.ObjectId, requestedColorIndex?: number) |  |
+| normalizeColorIndex | 2264 | private normalizeColorIndex(colorIndex: number) |  |
+| normalizeColorHex | 2272 | private normalizeColorHex(colorHex: string \| undefined) |  |
+| countActiveStudentsInClass | 2286 | private countActiveStudentsInClass(teacherId: Types.ObjectId, classId: Types.ObjectId) |  |
+| deactivateClassEnrollments | 2299 | private deactivateClassEnrollments(teacherId: Types.ObjectId, classId: Types.ObjectId) |  |
+| findClassForTeacherOrThrow | 2320 | private findClassForTeacherOrThrow(teacherId: string, classId: string \| Types.ObjectId, session?: ClientSession) |  |
+| findActiveStudentsInClass | 2347 | private findActiveStudentsInClass(teacherId: string, classId: Types.ObjectId) |  |
+| createActiveEnrollment | 2374 | private createActiveEnrollment(teacherId: string, classId: Types.ObjectId, studentId: Types.ObjectId, session?: ClientSession) |  |
+| createStudentEnrollmentEntities | 2438 | private createStudentEnrollmentEntities(teacherId: string, classId: string, dto: CreateStudentDto, session?: ClientSession): Promise<StudentEnrollmentCreationResult> |  |
+| toClassResponse | 2463 | private toClassResponse(classroom: ClassDocument, studentCount: number, latestFixedSchedule: LatestFixedScheduleResponse \| null = null): ClassResponse |  |
+| findPriceHistory | 2485 | public findPriceHistory(teacherId: string, classId: string) |  |
+| deletePriceVersion | 2514 | public deletePriceVersion(teacherId: string, classId: string, priceVersionId: string) |  |
+| resolvePriceEffectiveFrom | 2638 | private resolvePriceEffectiveFrom(value?: string) |  |
+| ensureClassPriceBaseline | 2646 | private ensureClassPriceBaseline(teacherId: Types.ObjectId, classroom: ClassDocument) |  |
+| upsertClassPriceVersion | 2672 | private upsertClassPriceVersion(teacherId: Types.ObjectId, classId: Types.ObjectId, price: PriceSnapshot, effectiveFrom: Date) |  |
+| findClassPriceForDate | 2704 | private findClassPriceForDate(teacherId: Types.ObjectId, classroom: ClassDocument, sessionDate: Date, dbSession?: ClientSession): Promise<PriceSnapshot> |  |
+| getFallbackClassPrice | 2727 | private getFallbackClassPrice(classroom: ClassDocument): PriceSnapshot |  |
+| normalizeSlot | 2734 | private normalizeSlot(slot: ScheduleSlotDto): ClassScheduleSlotResponse |  |
+| buildTemporarySchedulePayload | 2750 | private buildTemporarySchedulePayload(dto: CreateTemporaryScheduleDto) |  |
+| buildOptionalTemporaryTimePayload | 2814 | private buildOptionalTemporaryTimePayload(startTime: string \| undefined, endTime: string \| undefined) |  |
+| findLatestFixedScheduleMap | 2834 | private findLatestFixedScheduleMap(teacherId: Types.ObjectId, classIds: Types.ObjectId[]) |  |
+| findLatestFixedSchedule | 2867 | private findLatestFixedSchedule(teacherId: Types.ObjectId, classId: Types.ObjectId) |  |
+| toLatestFixedScheduleResponse | 2883 | private toLatestFixedScheduleResponse(schedule: LeanScheduleVersion): LatestFixedScheduleResponse |  |
+| toScheduleOverrideResponse | 2897 | private toScheduleOverrideResponse(schedule: LeanScheduleOverride \| ScheduleOverrideDocument): ScheduleOverrideResponse |  |
+| toClassSessionResponse | 2920 | private toClassSessionResponse(session: ClassSessionDocument): ClassSessionResponse |  |
+| toVietnamScheduleSlot | 2940 | private toVietnamScheduleSlot(slot: ClassScheduleSlotResponse, timeStorage?: 'utc' \| 'vietnam') |  |
+| toVietnamTime | 2957 | private toVietnamTime(time: string \| undefined, timeStorage?: 'utc' \| 'vietnam') |  |
+| toEnrollmentResponse | 2968 | private toEnrollmentResponse(enrollment: ClassEnrollmentDocument, student: StudentDocument): EnrollmentResponse |  |
+| getEnrollmentErrorMessage | 2983 | private getEnrollmentErrorMessage(error: unknown) |  |
+| toObjectId | 3014 | private toObjectId(value: string, fieldName: string) |  |
+| parseDate | 3022 | private parseDate(value: string, label: string) |  |
+| toVietnamDateKey | 3054 | private toVietnamDateKey(date: Date) |  |
+| getCurrentVietnamDate | 3063 | private getCurrentVietnamDate() |  |
+| requireDate | 3067 | private requireDate(value: string \| undefined, label: string) |  |
+| requireTime | 3075 | private requireTime(value: string \| undefined, label: string) |  |
+| getPreviousMoment | 3083 | private getPreviousMoment(date: Date) |  |
+| isStartBeforeEnd | 3087 | private isStartBeforeEnd(startTime: string, endTime: string) |  |
+| buildClassSessionSourceKey | 3091 | private buildClassSessionSourceKey(classId: string, date: string, startTime: string, endTime: string) |  |
+| updateStudentEnrollmentStatus | 3100 | public updateStudentEnrollmentStatus(teacherId: string, classId: string, studentId: string, dto: UpdateEnrollmentStatusDto) |  |
+| getEnrollmentDetail | 3137 | private getEnrollmentDetail(enrollment: ClassEnrollmentDocument) |  |
+| hardDeleteStudentFromClass | 3148 | public hardDeleteStudentFromClass(teacherId: string, classId: string, studentId: string) |  |
+| getExamSheet | 3197 | public getExamSheet(teacherIdStr: string, classIdStr: string) |  |
+| createExam | 3243 | public createExam(teacherIdStr: string, classIdStr: string, dto: CreateExamDto) |  |
+| updateExam | 3277 | public updateExam(teacherIdStr: string, classIdStr: string, examIdStr: string, dto: UpdateExamDto) |  |
+| deleteExam | 3320 | public deleteExam(teacherIdStr: string, classIdStr: string, examIdStr: string) |  |
+| takeExamScoresBatch | 3369 | public takeExamScoresBatch(teacherIdStr: string, classIdStr: string, dto: TakeExamScoresBatchDto) |  |
+| isDuplicateKeyError | 3486 | private isDuplicateKeyError(error: unknown) |  |
+| isTransactionUnsupportedError | 3495 | private isTransactionUnsupportedError(error: unknown) |  |
+| getErrorCode | 3512 | private getErrorCode(error: unknown) |  |
 
-Exports: `ClassScheduleSlotResponse` (97), `LatestFixedScheduleResponse` (103), `ScheduleOverrideResponse` (111), `ClassSessionResponse` (124), `ClassResponse` (136), `ClassDetailResponse` (152), `ClassScheduleOverviewResponse` (156), `EnrollmentResponse` (163), `EnrollmentBulkError` (173), `EnrollmentBulkResponse` (179), `RemoveStudentsBulkResponse` (187), `ClassesService` (287).
+Exports: `ClassScheduleSlotResponse` (98), `LatestFixedScheduleResponse` (104), `ScheduleOverrideResponse` (112), `ClassSessionResponse` (125), `ClassResponse` (137), `ClassDetailResponse` (153), `ClassScheduleOverviewResponse` (157), `EnrollmentResponse` (164), `EnrollmentBulkError` (174), `EnrollmentBulkResponse` (180), `RemoveStudentsBulkResponse` (188), `ClassesService` (288).
 
 Type contracts / enum values (mã khai báo tại mốc khảo sát):
 
 ```typescript
-// line 97
+// line 98
 export type ClassScheduleSlotResponse = {
   dayOfWeek: number;
   startTime: string;
   endTime: string;
 };
-// line 103
+// line 104
 export type LatestFixedScheduleResponse = {
   id: string;
   version: number;
@@ -1546,7 +1576,7 @@ export type LatestFixedScheduleResponse = {
   effectiveTo?: Date | null;
   schedules: ClassScheduleSlotResponse[];
 };
-// line 111
+// line 112
 export type ScheduleOverrideResponse = {
   id: string;
   classId: string;
@@ -1559,7 +1589,7 @@ export type ScheduleOverrideResponse = {
   endTime?: string;
   reason?: string;
 };
-// line 124
+// line 125
 export type ClassSessionResponse = {
   id: string;
   classId: string;
@@ -1571,7 +1601,7 @@ export type ClassSessionResponse = {
   topic?: string;
   content?: string;
 };
-// line 136
+// line 137
 export type ClassResponse = {
   id: string;
   teacherId: string;
@@ -1587,18 +1617,18 @@ export type ClassResponse = {
   studentCount: number;
   latestFixedSchedule: LatestFixedScheduleResponse | null;
 };
-// line 152
+// line 153
 export type ClassDetailResponse = ClassResponse & {
   students: StudentResponse[];
 };
-// line 156
+// line 157
 export type ClassScheduleOverviewResponse = {
   fixedSchedules: LatestFixedScheduleResponse[];
   latestFixedSchedule: LatestFixedScheduleResponse | null;
   isFixedScheduleSuspended: boolean;
   temporarySchedules: ScheduleOverrideResponse[];
 };
-// line 163
+// line 164
 export type EnrollmentResponse = {
   id: string;
   classId: string;
@@ -1608,13 +1638,13 @@ export type EnrollmentResponse = {
   leftAt?: Date | null;
   student: StudentResponse;
 };
-// line 173
+// line 174
 export type EnrollmentBulkError = {
   studentId: string;
   studentName?: string;
   message: string;
 };
-// line 179
+// line 180
 export type EnrollmentBulkResponse = {
   totalCount: number;
   successCount: number;
@@ -1622,7 +1652,7 @@ export type EnrollmentBulkResponse = {
   enrollments: EnrollmentResponse[];
   errors: EnrollmentBulkError[];
 };
-// line 187
+// line 188
 export type RemoveStudentsBulkResponse = {
   totalCount: number;
   successCount: number;
@@ -1630,7 +1660,7 @@ export type RemoveStudentsBulkResponse = {
   removedStudents: StudentResponse[];
   errors: EnrollmentBulkError[];
 };
-// line 195
+// line 196
 type LeanScheduleVersion = {
   _id: Types.ObjectId;
   classId: Types.ObjectId;
@@ -1644,22 +1674,22 @@ type LeanScheduleVersion = {
     endTime: string;
   }>;
 };
-// line 209
+// line 210
 type EnrollmentCount = {
   _id: Types.ObjectId;
   count: number;
 };
-// line 214
+// line 215
 type StudentEnrollmentCreationResult = {
   enrollment: ClassEnrollmentDocument;
   student: StudentDocument;
 };
-// line 219
+// line 220
 type PriceSnapshot = {
   regularPrice: number;
   makeupPrice: number;
 };
-// line 224
+// line 225
 type LeanScheduleOverride = {
   _id: Types.ObjectId;
   classId: Types.ObjectId;
@@ -1673,14 +1703,14 @@ type LeanScheduleOverride = {
   reason?: string;
   timeStorage?: 'utc' | 'vietnam';
 };
-// line 238
+// line 239
 type PopulatedAttendanceStudent = {
   _id: Types.ObjectId;
   fullName: string;
   studentCode: string;
   avatarUrl?: string;
 };
-// line 245
+// line 246
 type LeanAttendanceWithStudent = {
   _id: Types.ObjectId;
   studentId: PopulatedAttendanceStudent;
@@ -1688,7 +1718,7 @@ type LeanAttendanceWithStudent = {
   note?: string;
   isBilled?: boolean;
 };
-// line 253
+// line 254
 type PopulatedAttendanceSession = {
   _id: Types.ObjectId;
   date: Date;
@@ -1696,7 +1726,7 @@ type PopulatedAttendanceSession = {
   endTime: string;
   timeStorage?: 'utc' | 'vietnam';
 };
-// line 261
+// line 262
 type LeanAttendanceSheetRecord = {
   _id: Types.ObjectId;
   sessionId?: Types.ObjectId | PopulatedAttendanceSession | null;
@@ -1705,22 +1735,22 @@ type LeanAttendanceSheetRecord = {
   note?: string;
   isBilled?: boolean;
 };
-// line 270
+// line 271
 type LeanBilledTuitionLock = {
   attendanceId?: Types.ObjectId | null;
   sessionId?: Types.ObjectId | null;
   studentId?: Types.ObjectId | null;
 };
-// line 276
+// line 277
 type AttendanceSummaryRecord = {
   status: AttendanceStatus;
 };
-// line 280
+// line 281
 type AttendanceBillingLocks = {
   attendanceIds: Set<string>;
   sessionStudentKeys: Set<string>;
 };
-// line 285
+// line 286
 type ObjectIdValue = Types.ObjectId | string | null | undefined;
 ```
 
@@ -5929,6 +5959,19 @@ Test labels (khai báo, không phải kết quả thực thi):
 - Dòng 7: AppController (e2e)
 - Dòng 19: / (GET)
 
+### edutrack_be/test/class-price-delete.integration-spec.ts
+
+[edutrack_be/test/class-price-delete.integration-spec.ts](../test/class-price-delete.integration-spec.ts) — 202 dòng.
+
+Dependencies: `node:crypto`, `@nestjs/common`, `mongoose`, `../src/modules/classes/classes.service`, `../src/modules/school-management/schemas`.
+
+Test labels (khai báo, không phải kết quả thực thi):
+
+- Dòng 24: Class price deletion with real isolated MongoDB
+- Dòng 100: removes the wrong version, restores the class, preserves money snapshots and allows re-entry
+- Dòng 152: keeps a later class price when removing an intermediate version and protects the initial price
+- Dòng 181: restores the removed version after a failed class update on standalone MongoDB
+
 ### edutrack_be/test/push-storage.integration-spec.ts
 
 [edutrack_be/test/push-storage.integration-spec.ts](../test/push-storage.integration-spec.ts) — 295 dòng.
@@ -6537,11 +6580,11 @@ API calls (trích tham số tĩnh, tối đa 180 ký tự/tham số):
 
 ### edutrack_fe/components/classes/class-tuition-tab.tsx
 
-[edutrack_fe/components/classes/class-tuition-tab.tsx](../../edutrack_fe/components/classes/class-tuition-tab.tsx) — 1181 dòng.
+[edutrack_fe/components/classes/class-tuition-tab.tsx](../../edutrack_fe/components/classes/class-tuition-tab.tsx) — 1190 dòng.
 
 Dependencies: `lucide-react`, `react`, `@/lib/api/school`, `@/lib/files/open-pdf-in-new-tab`, `@/types/invoice-template`, `./tuition/receipt-history`, `./tuition/billing-student-list`, `./tuition/tuition-metric`, `./tuition/tuition-options`, `./tuition/price-history-modal`, `./tuition/receipt-dialogs`, `@/types/school`, `./classroom-utils`, `./classroom-ui`, `@/components/ui/notice-provider`.
 
-Functions: `downloadBlobFile(blob: Blob, fileName: string, fallbackMimeType: string, extension: string)` (dòng 70); `ClassTuitionTab({ classroom, initialIssueMode = "class", initialIssueStudent, onClassUpdated, onInitialIssueHandled, }: { classroom: ClassroomDetail; initialIssueMode?: IssueMode; initialIssueStudent?: Student \| null; onClassUpdated?: (classroom: Classroom) => void; onInitialIssueHandled?: () => void; })` (dòng 97); `ReceiptPreviewDialog({ html, onClose, }: { html: string; onClose: () => void; })` (dòng 1037); `PriceSettingsPanel({ form, isLoading, makeupPrice, onChange, onSubmit, priceEffectiveFrom, regularPrice, }: { form: PriceFormState; isLoading: boolean; makeupPrice: number; onChange: (form: PriceFormState) => void; onSubmit: () => void; priceEffectiveFrom?: string \| null; regularPrice: number; })` (dòng 1068); `PriceDateField({ onChange, value, }: { onChange: (value: string) => void; value: string; })` (dòng 1153).
+Functions: `downloadBlobFile(blob: Blob, fileName: string, fallbackMimeType: string, extension: string)` (dòng 70); `ClassTuitionTab({ classroom, initialIssueMode = "class", initialIssueStudent, onClassUpdated, onInitialIssueHandled, }: { classroom: ClassroomDetail; initialIssueMode?: IssueMode; initialIssueStudent?: Student \| null; onClassUpdated?: (classroom: Classroom) => void; onInitialIssueHandled?: () => void; })` (dòng 97); `ReceiptPreviewDialog({ html, onClose, }: { html: string; onClose: () => void; })` (dòng 1046); `PriceSettingsPanel({ form, isLoading, makeupPrice, onChange, onSubmit, priceEffectiveFrom, regularPrice, }: { form: PriceFormState; isLoading: boolean; makeupPrice: number; onChange: (form: PriceFormState) => void; onSubmit: () => void; priceEffectiveFrom?: string \| null; regularPrice: number; })` (dòng 1077); `PriceDateField({ onChange, value, }: { onChange: (value: string) => void; value: string; })` (dòng 1162).
 
 Exports: `ClassTuitionTab` (97).
 
@@ -6953,13 +6996,17 @@ Exports: `BillingStudentList` (16).
 
 ### edutrack_fe/components/classes/tuition/price-history-modal.tsx
 
-[edutrack_fe/components/classes/tuition/price-history-modal.tsx](../../edutrack_fe/components/classes/tuition/price-history-modal.tsx) — 126 dòng.
+[edutrack_fe/components/classes/tuition/price-history-modal.tsx](../../edutrack_fe/components/classes/tuition/price-history-modal.tsx) — 203 dòng.
 
 Dependencies: `lucide-react`, `react`, `@/lib/api/school`, `@/types/school`, `../classroom-ui`, `../classroom-utils`, `./receipt-dialogs`.
 
-Functions: `PriceHistoryModal({ classId, className, onClose, }: { classId: string; className: string; onClose: () => void; })` (dòng 20).
+Functions: `PriceHistoryModal({ classId, className, onClose, onDeleted, }: { classId: string; className: string; onClose: () => void; onDeleted: (classroom: Classroom) => void; })` (dòng 21).
 
-Exports: `PriceHistoryModal` (20).
+Exports: `PriceHistoryModal` (21).
+
+API calls (trích tham số tĩnh, tối đa 180 ký tự/tham số):
+
+- Dòng 46: `schoolApi.deleteClassPriceVersion(classId, versionToDelete.id)`
 
 ### edutrack_fe/components/classes/tuition/receipt-dialogs.tsx
 
@@ -8118,7 +8165,7 @@ API calls (trích tham số tĩnh, tối đa 180 ký tự/tham số):
 
 ### edutrack_fe/lib/api/school.ts
 
-[edutrack_fe/lib/api/school.ts](../../edutrack_fe/lib/api/school.ts) — 749 dòng.
+[edutrack_fe/lib/api/school.ts](../../edutrack_fe/lib/api/school.ts) — 756 dòng.
 
 Dependencies: `@/lib/auth/token-storage`, `@/types/school`, `./client`.
 
@@ -8143,61 +8190,62 @@ Object API: **schoolApi**
 - Dòng 177: `uploadClassImage(file: File)`
 - Dòng 188: `getClassDetail(classId: string)`
 - Dòng 194: `getClassPriceHistory(classId: string)`
-- Dòng 200: `getClassSchedules(classId: string)`
-- Dòng 206: `saveFixedSchedule(classId: string, payload: SaveFixedSchedulePayload)`
-- Dòng 214: `previewSuspendFixedSchedule(classId: string, payload: SuspendFixedSchedulePayload)`
-- Dòng 225: `suspendFixedSchedule(classId: string, payload: SuspendFixedSchedulePayload)`
-- Dòng 233: `resumeFixedSchedule(classId: string, payload: ResumeFixedSchedulePayload)`
-- Dòng 241: `createTemporarySchedule(classId: string, payload: CreateTemporarySchedulePayload)`
-- Dòng 255: `updateTemporarySchedule(classId: string, scheduleId: string, payload: UpdateTemporarySchedulePayload)`
-- Dòng 270: `revokeTemporarySchedule(classId: string, scheduleId: string)`
-- Dòng 280: `saveClassSessionContent(classId: string, payload: SaveClassSessionContentPayload)`
-- Dòng 294: `searchStudents(search: string)`
-- Dòng 300: `createStudent(payload: CreateStudentPayload)`
-- Dòng 308: `updateStudent(studentId: string, payload: UpdateStudentPayload)`
-- Dòng 316: `deleteStudent(studentId: string, mode: DeleteStudentMode)`
-- Dòng 328: `deleteStudents(studentIds: string[], mode: DeleteStudentMode)`
-- Dòng 336: `uploadStudentAvatar(file: File)`
-- Dòng 347: `enrollExistingStudent(classId: string, studentId: string)`
-- Dòng 355: `enrollExistingStudents(classId: string, studentIds: string[])`
-- Dòng 366: `createStudentAndEnroll(classId: string, payload: CreateStudentPayload)`
-- Dòng 377: `removeStudentFromClass(classId: string, studentId: string)`
-- Dòng 387: `removeStudentsFromClass(classId: string, studentIds: string[])`
-- Dòng 398: `updateStudentEnrollmentStatus(classId: string, studentId: string, payload: UpdateEnrollmentStatusPayload)`
-- Dòng 406: `hardDeleteStudentFromClass(classId: string, studentId: string)`
-- Dòng 413: `getTeacherWeekSchedule(weekStart?: string)`
-- Dòng 430: `getAttendance(classId: string, date: string, startTime: string, endTime: string)`
-- Dòng 450: `getAttendanceOverview(classId: string)`
-- Dòng 457: `takeAttendance(classId: string, payload: TakeAttendancePayload)`
-- Dòng 465: `getAttendanceSheet(classId: string)`
-- Dòng 472: `takeAttendanceBatch(classId: string, payload: TakeAttendanceBatchPayload)`
-- Dòng 481: `getExamSheet(classId: string)`
-- Dòng 488: `createExam(classId: string, payload: CreateExamPayload)`
-- Dòng 496: `updateExam(classId: string, examId: string, payload: UpdateExamPayload)`
-- Dòng 504: `deleteExam(classId: string, examId: string)`
-- Dòng 511: `uploadExamFile(classId: string, file: File)`
-- Dòng 522: `uploadExamEvidenceImage(classId: string, file: File)`
-- Dòng 533: `takeExamScoresBatch(classId: string, payload: TakeExamScoresBatchPayload)`
-- Dòng 541: `getBillingOverview(classId: string, filters: { fromDate?: string; toDate?: string } = {})`
-- Dòng 553: `getBillingCandidates(classId: string, studentId: string, filters: { fromDate?: string; toDate?: string } = {})`
-- Dòng 566: `getStudentBillingOverview(studentId: string, filters: { classIds?: string[]; fromDate?: string; toDate?: string } = {})`
-- Dòng 578: `getStudentBillingCandidates(studentId: string, filters: { classIds?: string[]; fromDate?: string; toDate?: string } = {})`
-- Dòng 590: `previewReceipt(classId: string, studentId: string, payload: IssueReceiptPayload)`
-- Dòng 605: `issueReceipt(classId: string, studentId: string, payload: IssueReceiptPayload)`
-- Dòng 616: `previewStudentReceipt(studentId: string, payload: IssueReceiptPayload)`
-- Dòng 627: `issueStudentReceipt(studentId: string, payload: IssueReceiptPayload)`
-- Dòng 635: `listReceipts(filters: { classId?: string; studentId?: string; paymentStatus?: PaymentStatus; fromDate?: string; toDate?: string; } = {})`
-- Dòng 654: `getReceiptDownload(receiptId: string): Promise<ReceiptDownloadResponse>`
-- Dòng 663: `getReceiptDetail(receiptId: string)`
-- Dòng 670: `downloadReceipts(payload: ReceiptBulkDownloadPayload): Promise<ReceiptDownloadResponse>`
-- Dòng 678: `retryReceiptPdf(receiptId: string)`
-- Dòng 685: `updateReceiptPayment(receiptId: string, payload: UpdateReceiptPaymentPayload)`
-- Dòng 696: `cancelReceipt(receiptId: string)`
-- Dòng 703: `uploadReceiptPaymentProof(receiptId: string, file: File)`
-- Dòng 719: `createAiScheduleSession()`
-- Dòng 726: `sendAiScheduleMessage(sessionId: string, message: string)`
-- Dòng 734: `listAiScheduleSessions()`
-- Dòng 740: `getAiScheduleSession(sessionId: string)`
+- Dòng 200: `deleteClassPriceVersion(classId: string, priceVersionId: string)`
+- Dòng 207: `getClassSchedules(classId: string)`
+- Dòng 213: `saveFixedSchedule(classId: string, payload: SaveFixedSchedulePayload)`
+- Dòng 221: `previewSuspendFixedSchedule(classId: string, payload: SuspendFixedSchedulePayload)`
+- Dòng 232: `suspendFixedSchedule(classId: string, payload: SuspendFixedSchedulePayload)`
+- Dòng 240: `resumeFixedSchedule(classId: string, payload: ResumeFixedSchedulePayload)`
+- Dòng 248: `createTemporarySchedule(classId: string, payload: CreateTemporarySchedulePayload)`
+- Dòng 262: `updateTemporarySchedule(classId: string, scheduleId: string, payload: UpdateTemporarySchedulePayload)`
+- Dòng 277: `revokeTemporarySchedule(classId: string, scheduleId: string)`
+- Dòng 287: `saveClassSessionContent(classId: string, payload: SaveClassSessionContentPayload)`
+- Dòng 301: `searchStudents(search: string)`
+- Dòng 307: `createStudent(payload: CreateStudentPayload)`
+- Dòng 315: `updateStudent(studentId: string, payload: UpdateStudentPayload)`
+- Dòng 323: `deleteStudent(studentId: string, mode: DeleteStudentMode)`
+- Dòng 335: `deleteStudents(studentIds: string[], mode: DeleteStudentMode)`
+- Dòng 343: `uploadStudentAvatar(file: File)`
+- Dòng 354: `enrollExistingStudent(classId: string, studentId: string)`
+- Dòng 362: `enrollExistingStudents(classId: string, studentIds: string[])`
+- Dòng 373: `createStudentAndEnroll(classId: string, payload: CreateStudentPayload)`
+- Dòng 384: `removeStudentFromClass(classId: string, studentId: string)`
+- Dòng 394: `removeStudentsFromClass(classId: string, studentIds: string[])`
+- Dòng 405: `updateStudentEnrollmentStatus(classId: string, studentId: string, payload: UpdateEnrollmentStatusPayload)`
+- Dòng 413: `hardDeleteStudentFromClass(classId: string, studentId: string)`
+- Dòng 420: `getTeacherWeekSchedule(weekStart?: string)`
+- Dòng 437: `getAttendance(classId: string, date: string, startTime: string, endTime: string)`
+- Dòng 457: `getAttendanceOverview(classId: string)`
+- Dòng 464: `takeAttendance(classId: string, payload: TakeAttendancePayload)`
+- Dòng 472: `getAttendanceSheet(classId: string)`
+- Dòng 479: `takeAttendanceBatch(classId: string, payload: TakeAttendanceBatchPayload)`
+- Dòng 488: `getExamSheet(classId: string)`
+- Dòng 495: `createExam(classId: string, payload: CreateExamPayload)`
+- Dòng 503: `updateExam(classId: string, examId: string, payload: UpdateExamPayload)`
+- Dòng 511: `deleteExam(classId: string, examId: string)`
+- Dòng 518: `uploadExamFile(classId: string, file: File)`
+- Dòng 529: `uploadExamEvidenceImage(classId: string, file: File)`
+- Dòng 540: `takeExamScoresBatch(classId: string, payload: TakeExamScoresBatchPayload)`
+- Dòng 548: `getBillingOverview(classId: string, filters: { fromDate?: string; toDate?: string } = {})`
+- Dòng 560: `getBillingCandidates(classId: string, studentId: string, filters: { fromDate?: string; toDate?: string } = {})`
+- Dòng 573: `getStudentBillingOverview(studentId: string, filters: { classIds?: string[]; fromDate?: string; toDate?: string } = {})`
+- Dòng 585: `getStudentBillingCandidates(studentId: string, filters: { classIds?: string[]; fromDate?: string; toDate?: string } = {})`
+- Dòng 597: `previewReceipt(classId: string, studentId: string, payload: IssueReceiptPayload)`
+- Dòng 612: `issueReceipt(classId: string, studentId: string, payload: IssueReceiptPayload)`
+- Dòng 623: `previewStudentReceipt(studentId: string, payload: IssueReceiptPayload)`
+- Dòng 634: `issueStudentReceipt(studentId: string, payload: IssueReceiptPayload)`
+- Dòng 642: `listReceipts(filters: { classId?: string; studentId?: string; paymentStatus?: PaymentStatus; fromDate?: string; toDate?: string; } = {})`
+- Dòng 661: `getReceiptDownload(receiptId: string): Promise<ReceiptDownloadResponse>`
+- Dòng 670: `getReceiptDetail(receiptId: string)`
+- Dòng 677: `downloadReceipts(payload: ReceiptBulkDownloadPayload): Promise<ReceiptDownloadResponse>`
+- Dòng 685: `retryReceiptPdf(receiptId: string)`
+- Dòng 692: `updateReceiptPayment(receiptId: string, payload: UpdateReceiptPaymentPayload)`
+- Dòng 703: `cancelReceipt(receiptId: string)`
+- Dòng 710: `uploadReceiptPaymentProof(receiptId: string, file: File)`
+- Dòng 726: `createAiScheduleSession()`
+- Dòng 733: `sendAiScheduleMessage(sessionId: string, message: string)`
+- Dòng 741: `listAiScheduleSessions()`
+- Dòng 747: `getAiScheduleSession(sessionId: string)`
 
 API calls (trích tham số tĩnh, tối đa 180 ký tự/tham số):
 
@@ -8215,59 +8263,60 @@ API calls (trích tham số tĩnh, tối đa 180 ký tự/tham số):
 - Dòng 181: `apiRequest("/classes/image", { method: "POST", token: getToken(), body: formData, })`
 - Dòng 189: `apiRequest('/classes/${classId}', { token: getToken(), })`
 - Dòng 195: `apiRequest('/classes/${classId}/price-history', { token: getToken(), })`
-- Dòng 201: `apiRequest('/classes/${classId}/schedules', { token: getToken(), })`
-- Dòng 207: `apiRequest('/classes/${classId}/schedules/fixed', { method: "POST", token: getToken(), body: JSON.stringify(payload), })`
-- Dòng 215: `apiRequest('/classes/${classId}/schedules/fixed/suspend-preview', { method: "POST", token: getToken(), body: JSON.stringify(payload), })`
-- Dòng 226: `apiRequest('/classes/${classId}/schedules/fixed/suspend', { method: "POST", token: getToken(), body: JSON.stringify(payload), })`
-- Dòng 234: `apiRequest('/classes/${classId}/schedules/fixed/resume', { method: "POST", token: getToken(), body: JSON.stringify(payload), })`
-- Dòng 245: `apiRequest('/classes/${classId}/schedules/temporary', { method: "POST", token: getToken(), body: JSON.stringify(payload), })`
-- Dòng 260: `apiRequest('/classes/${classId}/schedules/temporary/${scheduleId}', { method: "PATCH", token: getToken(), body: JSON.stringify(payload), })`
-- Dòng 271: `apiRequest('/classes/${classId}/schedules/temporary/${scheduleId}', { method: "DELETE", token: getToken(), })`
-- Dòng 284: `apiRequest('/classes/${classId}/schedules/session-content', { method: "POST", token: getToken(), body: JSON.stringify(payload), })`
-- Dòng 295: `apiRequest('/students${buildQuery({ limit: "12", search })}', { token: getToken(), })`
-- Dòng 301: `apiRequest("/students", { method: "POST", token: getToken(), body: JSON.stringify(payload), })`
-- Dòng 309: `apiRequest('/students/${studentId}', { method: "PATCH", token: getToken(), body: JSON.stringify(payload), })`
-- Dòng 319: `apiRequest('/students/${studentId}?${params.toString()}', { method: "DELETE", token: getToken(), })`
-- Dòng 329: `apiRequest("/students/bulk-delete", { method: "POST", token: getToken(), body: JSON.stringify({ mode, studentIds }), })`
-- Dòng 340: `apiRequest("/students/avatar", { method: "POST", token: getToken(), body: formData, })`
-- Dòng 348: `apiRequest('/classes/${classId}/students', { method: "POST", token: getToken(), body: JSON.stringify({ studentId }), })`
-- Dòng 356: `apiRequest('/classes/${classId}/students/bulk', { method: "POST", token: getToken(), body: JSON.stringify({ studentIds }), })`
-- Dòng 367: `apiRequest('/classes/${classId}/students/new', { method: "POST", token: getToken(), body: JSON.stringify(payload), })`
-- Dòng 378: `apiRequest('/classes/${classId}/students/${studentId}', { method: "DELETE", token: getToken(), })`
-- Dòng 388: `apiRequest('/classes/${classId}/students/bulk-remove', { method: "POST", token: getToken(), body: JSON.stringify({ studentIds }), })`
-- Dòng 399: `apiRequest('/classes/${classId}/students/${studentId}/status', { method: "PATCH", token: getToken(), body: JSON.stringify(payload), })`
-- Dòng 407: `apiRequest('/classes/${classId}/students/${studentId}/hard', { method: "DELETE", token: getToken(), })`
-- Dòng 422: `apiRequest('/schedules/week${queryString ? '?${queryString}' : ""}', { token: getToken(), })`
-- Dòng 442: `apiRequest('/classes/${classId}/attendance?${params.toString()}', { token: getToken(), })`
-- Dòng 451: `apiRequest('/classes/${classId}/attendance-overview', { method: "GET", token: getToken(), })`
-- Dòng 458: `apiRequest('/classes/${classId}/attendance', { method: "POST", token: getToken(), body: JSON.stringify(payload), })`
-- Dòng 466: `apiRequest('/classes/${classId}/attendance-sheet', { method: "GET", token: getToken(), })`
-- Dòng 473: `apiRequest('/classes/${classId}/attendance-batch', { method: "POST", token: getToken(), body: JSON.stringify(payload), })`
-- Dòng 482: `apiRequest('/classes/${classId}/exam-sheet', { method: "GET", token: getToken(), })`
-- Dòng 489: `apiRequest('/classes/${classId}/exams', { method: "POST", token: getToken(), body: JSON.stringify(payload), })`
-- Dòng 497: `apiRequest('/classes/${classId}/exams/${examId}', { method: "PATCH", token: getToken(), body: JSON.stringify(payload), })`
-- Dòng 505: `apiRequest('/classes/${classId}/exams/${examId}', { method: "DELETE", token: getToken(), })`
-- Dòng 515: `apiRequest('/classes/${classId}/exams/file', { method: "POST", token: getToken(), body: formData, })`
-- Dòng 526: `apiRequest('/classes/${classId}/exam-scores/evidence', { method: "POST", token: getToken(), body: formData, })`
-- Dòng 534: `apiRequest('/classes/${classId}/exam-scores', { method: "POST", token: getToken(), body: JSON.stringify(payload), })`
-- Dòng 545: `apiRequest('/classes/${classId}/billing/overview${buildQuery(filters)}', { token: getToken(), })`
-- Dòng 558: `apiRequest('/classes/${classId}/students/${studentId}/billing-candidates${buildQuery(filters)}', { token: getToken(), })`
-- Dòng 570: `apiRequest('/students/${studentId}/billing/overview${buildQuery(filters)}', { token: getToken(), })`
-- Dòng 582: `apiRequest('/students/${studentId}/billing-candidates${buildQuery(filters)}', { token: getToken(), })`
-- Dòng 595: `apiRequest('/classes/${classId}/students/${studentId}/receipts/preview', { method: "POST", token: getToken(), body: JSON.stringify(payload), })`
-- Dòng 606: `apiRequest('/classes/${classId}/students/${studentId}/receipts', { method: "POST", token: getToken(), body: JSON.stringify(payload), })`
-- Dòng 617: `apiRequest('/students/${studentId}/receipts/preview', { method: "POST", token: getToken(), body: JSON.stringify(payload), })`
-- Dòng 628: `apiRequest('/students/${studentId}/receipts', { method: "POST", token: getToken(), body: JSON.stringify(payload), })`
-- Dòng 644: `apiRequest('/receipts${buildQuery(filters)}', { token: getToken(), })`
-- Dòng 664: `apiRequest('/receipts/${receiptId}', { cache: "no-store", token: getToken(), })`
-- Dòng 679: `apiRequest('/receipts/${receiptId}/render-pdf', { method: "POST", token: getToken(), })`
-- Dòng 689: `apiRequest('/receipts/${receiptId}/payment', { method: "PATCH", token: getToken(), body: JSON.stringify(payload), })`
-- Dòng 697: `apiRequest('/receipts/${receiptId}', { method: "DELETE", token: getToken(), })`
-- Dòng 707: `apiRequest('/receipts/${receiptId}/payment-proof', { method: "POST", token: getToken(), body: formData, })`
-- Dòng 720: `apiRequest("/ai/schedule-suggest", { method: "POST", token: getToken(), })`
-- Dòng 727: `apiRequest("/ai/schedule-suggest/chat", { method: "POST", token: getToken(), body: JSON.stringify({ sessionId, message }), })`
-- Dòng 735: `apiRequest("/ai/schedule-suggest/sessions", { token: getToken(), })`
-- Dòng 741: `apiRequest('/ai/schedule-suggest/sessions/${sessionId}', { token: getToken(), })`
+- Dòng 201: `apiRequest('/classes/${classId}/price-history/${priceVersionId}', { method: "DELETE", token: getToken() })`
+- Dòng 208: `apiRequest('/classes/${classId}/schedules', { token: getToken(), })`
+- Dòng 214: `apiRequest('/classes/${classId}/schedules/fixed', { method: "POST", token: getToken(), body: JSON.stringify(payload), })`
+- Dòng 222: `apiRequest('/classes/${classId}/schedules/fixed/suspend-preview', { method: "POST", token: getToken(), body: JSON.stringify(payload), })`
+- Dòng 233: `apiRequest('/classes/${classId}/schedules/fixed/suspend', { method: "POST", token: getToken(), body: JSON.stringify(payload), })`
+- Dòng 241: `apiRequest('/classes/${classId}/schedules/fixed/resume', { method: "POST", token: getToken(), body: JSON.stringify(payload), })`
+- Dòng 252: `apiRequest('/classes/${classId}/schedules/temporary', { method: "POST", token: getToken(), body: JSON.stringify(payload), })`
+- Dòng 267: `apiRequest('/classes/${classId}/schedules/temporary/${scheduleId}', { method: "PATCH", token: getToken(), body: JSON.stringify(payload), })`
+- Dòng 278: `apiRequest('/classes/${classId}/schedules/temporary/${scheduleId}', { method: "DELETE", token: getToken(), })`
+- Dòng 291: `apiRequest('/classes/${classId}/schedules/session-content', { method: "POST", token: getToken(), body: JSON.stringify(payload), })`
+- Dòng 302: `apiRequest('/students${buildQuery({ limit: "12", search })}', { token: getToken(), })`
+- Dòng 308: `apiRequest("/students", { method: "POST", token: getToken(), body: JSON.stringify(payload), })`
+- Dòng 316: `apiRequest('/students/${studentId}', { method: "PATCH", token: getToken(), body: JSON.stringify(payload), })`
+- Dòng 326: `apiRequest('/students/${studentId}?${params.toString()}', { method: "DELETE", token: getToken(), })`
+- Dòng 336: `apiRequest("/students/bulk-delete", { method: "POST", token: getToken(), body: JSON.stringify({ mode, studentIds }), })`
+- Dòng 347: `apiRequest("/students/avatar", { method: "POST", token: getToken(), body: formData, })`
+- Dòng 355: `apiRequest('/classes/${classId}/students', { method: "POST", token: getToken(), body: JSON.stringify({ studentId }), })`
+- Dòng 363: `apiRequest('/classes/${classId}/students/bulk', { method: "POST", token: getToken(), body: JSON.stringify({ studentIds }), })`
+- Dòng 374: `apiRequest('/classes/${classId}/students/new', { method: "POST", token: getToken(), body: JSON.stringify(payload), })`
+- Dòng 385: `apiRequest('/classes/${classId}/students/${studentId}', { method: "DELETE", token: getToken(), })`
+- Dòng 395: `apiRequest('/classes/${classId}/students/bulk-remove', { method: "POST", token: getToken(), body: JSON.stringify({ studentIds }), })`
+- Dòng 406: `apiRequest('/classes/${classId}/students/${studentId}/status', { method: "PATCH", token: getToken(), body: JSON.stringify(payload), })`
+- Dòng 414: `apiRequest('/classes/${classId}/students/${studentId}/hard', { method: "DELETE", token: getToken(), })`
+- Dòng 429: `apiRequest('/schedules/week${queryString ? '?${queryString}' : ""}', { token: getToken(), })`
+- Dòng 449: `apiRequest('/classes/${classId}/attendance?${params.toString()}', { token: getToken(), })`
+- Dòng 458: `apiRequest('/classes/${classId}/attendance-overview', { method: "GET", token: getToken(), })`
+- Dòng 465: `apiRequest('/classes/${classId}/attendance', { method: "POST", token: getToken(), body: JSON.stringify(payload), })`
+- Dòng 473: `apiRequest('/classes/${classId}/attendance-sheet', { method: "GET", token: getToken(), })`
+- Dòng 480: `apiRequest('/classes/${classId}/attendance-batch', { method: "POST", token: getToken(), body: JSON.stringify(payload), })`
+- Dòng 489: `apiRequest('/classes/${classId}/exam-sheet', { method: "GET", token: getToken(), })`
+- Dòng 496: `apiRequest('/classes/${classId}/exams', { method: "POST", token: getToken(), body: JSON.stringify(payload), })`
+- Dòng 504: `apiRequest('/classes/${classId}/exams/${examId}', { method: "PATCH", token: getToken(), body: JSON.stringify(payload), })`
+- Dòng 512: `apiRequest('/classes/${classId}/exams/${examId}', { method: "DELETE", token: getToken(), })`
+- Dòng 522: `apiRequest('/classes/${classId}/exams/file', { method: "POST", token: getToken(), body: formData, })`
+- Dòng 533: `apiRequest('/classes/${classId}/exam-scores/evidence', { method: "POST", token: getToken(), body: formData, })`
+- Dòng 541: `apiRequest('/classes/${classId}/exam-scores', { method: "POST", token: getToken(), body: JSON.stringify(payload), })`
+- Dòng 552: `apiRequest('/classes/${classId}/billing/overview${buildQuery(filters)}', { token: getToken(), })`
+- Dòng 565: `apiRequest('/classes/${classId}/students/${studentId}/billing-candidates${buildQuery(filters)}', { token: getToken(), })`
+- Dòng 577: `apiRequest('/students/${studentId}/billing/overview${buildQuery(filters)}', { token: getToken(), })`
+- Dòng 589: `apiRequest('/students/${studentId}/billing-candidates${buildQuery(filters)}', { token: getToken(), })`
+- Dòng 602: `apiRequest('/classes/${classId}/students/${studentId}/receipts/preview', { method: "POST", token: getToken(), body: JSON.stringify(payload), })`
+- Dòng 613: `apiRequest('/classes/${classId}/students/${studentId}/receipts', { method: "POST", token: getToken(), body: JSON.stringify(payload), })`
+- Dòng 624: `apiRequest('/students/${studentId}/receipts/preview', { method: "POST", token: getToken(), body: JSON.stringify(payload), })`
+- Dòng 635: `apiRequest('/students/${studentId}/receipts', { method: "POST", token: getToken(), body: JSON.stringify(payload), })`
+- Dòng 651: `apiRequest('/receipts${buildQuery(filters)}', { token: getToken(), })`
+- Dòng 671: `apiRequest('/receipts/${receiptId}', { cache: "no-store", token: getToken(), })`
+- Dòng 686: `apiRequest('/receipts/${receiptId}/render-pdf', { method: "POST", token: getToken(), })`
+- Dòng 696: `apiRequest('/receipts/${receiptId}/payment', { method: "PATCH", token: getToken(), body: JSON.stringify(payload), })`
+- Dòng 704: `apiRequest('/receipts/${receiptId}', { method: "DELETE", token: getToken(), })`
+- Dòng 714: `apiRequest('/receipts/${receiptId}/payment-proof', { method: "POST", token: getToken(), body: formData, })`
+- Dòng 727: `apiRequest("/ai/schedule-suggest", { method: "POST", token: getToken(), })`
+- Dòng 734: `apiRequest("/ai/schedule-suggest/chat", { method: "POST", token: getToken(), body: JSON.stringify({ sessionId, message }), })`
+- Dòng 742: `apiRequest("/ai/schedule-suggest/sessions", { token: getToken(), })`
+- Dòng 748: `apiRequest('/ai/schedule-suggest/sessions/${sessionId}', { token: getToken(), })`
 
 ### edutrack_fe/lib/api/url.ts
 
@@ -8573,6 +8622,18 @@ Test labels (khai báo, không phải kết quả thực thi):
 
 - Dòng 80: allows an empty lesson and hides content fields for cancellation
 - Dòng 95: keeps entered content when creation fails and resets it when the teacher cancels
+
+### edutrack_fe/tests/tuition-price-delete.spec.ts
+
+[edutrack_fe/tests/tuition-price-delete.spec.ts](../../edutrack_fe/tests/tuition-price-delete.spec.ts) — 223 dòng.
+
+Dependencies: `@playwright/test`.
+
+Functions: `setup(page: Page, failure = { active: false })` (dòng 17); `openHistory(page: Page)` (dòng 101).
+
+Test labels (khai báo, không phải kết quả thực thi):
+
+- Dòng 197: keeps the price after a failed deletion and allows retrying
 
 ### edutrack_fe/types/auth.ts
 

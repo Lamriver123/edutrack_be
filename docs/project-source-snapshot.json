@@ -1,8 +1,8 @@
 {
-  "surveyedAt": "2026-10-09",
+  "surveyedAt": "2026-11-26",
   "commits": {
-    "backend": "97727f445dd39a5138c095182cce139e9d5edd49",
-    "frontend": "2fb55318a89a7c3ce404db4aa37179b3934173fe"
+    "backend": "7bcd3a80a0859c042b2c7a51fc0450ddddbc4eff",
+    "frontend": "e5fd3ca23f92239465e59d95e5d50aadfe9b5728"
   },
   "files": [
     {
@@ -3679,6 +3679,103 @@
       "headings": []
     },
     {
+      "file": "edutrack_be/src/modules/classes/classes-price-delete.spec.ts",
+      "lines": 275,
+      "sha256": "9f752847afbf7347806ec8cbb2ab7d6a25b909d3cc0f756c58a6296ac4fcf75b",
+      "imports": [
+        {
+          "from": "@nestjs/common",
+          "bindings": "{ BadRequestException, ConflictException, NotFoundException, }"
+        },
+        {
+          "from": "mongoose",
+          "bindings": "{ Types }"
+        },
+        {
+          "from": "./classes.service",
+          "bindings": "{ ClassesService }"
+        },
+        {
+          "from": "../school-management/enums",
+          "bindings": "{ ClassStatus }"
+        }
+      ],
+      "exports": [],
+      "classes": [],
+      "functions": [
+        {
+          "name": "query",
+          "signature": "query(value: T)",
+          "line": 28
+        },
+        {
+          "name": "fixture",
+          "signature": "fixture(options: { versions?: (typeof initial)[]; standalone?: boolean; missingClass?: boolean; updateError?: boolean; updateConflict?: boolean; deletedCount?: number; } = {})",
+          "line": 37
+        }
+      ],
+      "types": [],
+      "objects": [],
+      "tests": [
+        {
+          "label": "Delete an incorrect class price",
+          "line": 122
+        },
+        {
+          "label": "checks class ownership before starting a write or reading versions",
+          "line": 123
+        },
+        {
+          "label": "refuses malformed IDs without writing",
+          "line": 137
+        },
+        {
+          "label": "scopes versions to the teacher and class and refuses a foreign version",
+          "line": 149
+        },
+        {
+          "label": "preserves %s",
+          "line": 158
+        },
+        {
+          "label": "restores the previous price and date in the same transaction without changing tuition snapshots",
+          "line": 172
+        },
+        {
+          "label": "can remove an intermediate price without replacing the current class price",
+          "line": 204
+        },
+        {
+          "label": "restores a legacy baseline without exposing a 1970 application date",
+          "line": 219
+        },
+        {
+          "label": "supports standalone MongoDB",
+          "line": 229
+        },
+        {
+          "label": "restores the deleted version if the class update fails on standalone MongoDB",
+          "line": 241
+        },
+        {
+          "label": "does not overwrite a concurrent class price update and restores the version",
+          "line": 251
+        },
+        {
+          "label": "refuses an already removed version without updating the class",
+          "line": 260
+        },
+        {
+          "label": "propagates transaction write errors so MongoDB can roll back",
+          "line": 266
+        }
+      ],
+      "routes": [],
+      "indexes": [],
+      "calls": [],
+      "headings": []
+    },
+    {
       "file": "edutrack_be/src/modules/classes/classes-price-history.spec.ts",
       "lines": 122,
       "sha256": "5708619d9e518dbf6fecca14f2eb5d02ee76b9ef03a9b81a9e1b1119b11cd35e",
@@ -3858,8 +3955,8 @@
     },
     {
       "file": "edutrack_be/src/modules/classes/classes.controller.ts",
-      "lines": 431,
-      "sha256": "9f9a6ba2dffee80152196b5048a3d33ca663ba453e625c745fbb1d10bd53563f",
+      "lines": 444,
+      "sha256": "afd04a7318eb85cf30d835aa48832b07294372171699c3109653b076c01f6f86",
       "imports": [
         {
           "from": "@nestjs/common",
@@ -4028,8 +4125,17 @@
               "visibility": "public"
             },
             {
-              "name": "updateClass",
+              "name": "deletePriceVersion",
               "line": 95,
+              "decorators": [
+                "@Delete(':classId/price-history/:priceVersionId')"
+              ],
+              "signature": "deletePriceVersion(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Param('priceVersionId') priceVersionId: string)",
+              "visibility": "public"
+            },
+            {
+              "name": "updateClass",
+              "line": 108,
               "decorators": [
                 "@Patch(':classId')"
               ],
@@ -4038,7 +4144,7 @@
             },
             {
               "name": "archiveClass",
-              "line": 104,
+              "line": 117,
               "decorators": [
                 "@Delete(':classId')"
               ],
@@ -4047,7 +4153,7 @@
             },
             {
               "name": "getSchedules",
-              "line": 112,
+              "line": 125,
               "decorators": [
                 "@Get(':classId/schedules')"
               ],
@@ -4056,7 +4162,7 @@
             },
             {
               "name": "saveFixedSchedule",
-              "line": 120,
+              "line": 133,
               "decorators": [
                 "@Post(':classId/schedules/fixed')"
               ],
@@ -4065,7 +4171,7 @@
             },
             {
               "name": "previewSuspendFixedSchedule",
-              "line": 129,
+              "line": 142,
               "decorators": [
                 "@Post(':classId/schedules/fixed/suspend-preview')"
               ],
@@ -4074,7 +4180,7 @@
             },
             {
               "name": "suspendFixedSchedule",
-              "line": 142,
+              "line": 155,
               "decorators": [
                 "@Post(':classId/schedules/fixed/suspend')"
               ],
@@ -4083,7 +4189,7 @@
             },
             {
               "name": "resumeFixedSchedule",
-              "line": 151,
+              "line": 164,
               "decorators": [
                 "@Post(':classId/schedules/fixed/resume')"
               ],
@@ -4092,7 +4198,7 @@
             },
             {
               "name": "createTemporarySchedule",
-              "line": 160,
+              "line": 173,
               "decorators": [
                 "@Post(':classId/schedules/temporary')"
               ],
@@ -4101,7 +4207,7 @@
             },
             {
               "name": "updateTemporarySchedule",
-              "line": 173,
+              "line": 186,
               "decorators": [
                 "@Patch(':classId/schedules/temporary/:scheduleId')"
               ],
@@ -4110,7 +4216,7 @@
             },
             {
               "name": "revokeTemporarySchedule",
-              "line": 188,
+              "line": 201,
               "decorators": [
                 "@Delete(':classId/schedules/temporary/:scheduleId')"
               ],
@@ -4119,7 +4225,7 @@
             },
             {
               "name": "saveSessionContent",
-              "line": 201,
+              "line": 214,
               "decorators": [
                 "@Post(':classId/schedules/session-content')"
               ],
@@ -4128,7 +4234,7 @@
             },
             {
               "name": "enrollExistingStudent",
-              "line": 210,
+              "line": 223,
               "decorators": [
                 "@Post(':classId/students')"
               ],
@@ -4137,7 +4243,7 @@
             },
             {
               "name": "enrollExistingStudents",
-              "line": 223,
+              "line": 236,
               "decorators": [
                 "@Post(':classId/students/bulk')"
               ],
@@ -4146,7 +4252,7 @@
             },
             {
               "name": "createStudentAndEnroll",
-              "line": 236,
+              "line": 249,
               "decorators": [
                 "@Post(':classId/students/new')"
               ],
@@ -4155,7 +4261,7 @@
             },
             {
               "name": "removeStudentsFromClass",
-              "line": 249,
+              "line": 262,
               "decorators": [
                 "@Post(':classId/students/bulk-remove')"
               ],
@@ -4164,7 +4270,7 @@
             },
             {
               "name": "updateStudentEnrollmentStatus",
-              "line": 262,
+              "line": 275,
               "decorators": [
                 "@Patch(':classId/students/:studentId/status')"
               ],
@@ -4173,7 +4279,7 @@
             },
             {
               "name": "hardDeleteStudentFromClass",
-              "line": 277,
+              "line": 290,
               "decorators": [
                 "@Delete(':classId/students/:studentId/hard')"
               ],
@@ -4182,7 +4288,7 @@
             },
             {
               "name": "removeStudentFromClass",
-              "line": 290,
+              "line": 303,
               "decorators": [
                 "@Delete(':classId/students/:studentId')"
               ],
@@ -4191,7 +4297,7 @@
             },
             {
               "name": "getAttendance",
-              "line": 303,
+              "line": 316,
               "decorators": [
                 "@Get(':classId/attendance')"
               ],
@@ -4200,7 +4306,7 @@
             },
             {
               "name": "getAttendanceSheet",
-              "line": 320,
+              "line": 333,
               "decorators": [
                 "@Get(':id/attendance-sheet')"
               ],
@@ -4209,7 +4315,7 @@
             },
             {
               "name": "takeAttendanceBatch",
-              "line": 328,
+              "line": 341,
               "decorators": [
                 "@Post(':id/attendance-batch')"
               ],
@@ -4218,7 +4324,7 @@
             },
             {
               "name": "getAttendanceOverview",
-              "line": 337,
+              "line": 350,
               "decorators": [
                 "@Get(':classId/attendance-overview')"
               ],
@@ -4227,7 +4333,7 @@
             },
             {
               "name": "takeAttendance",
-              "line": 345,
+              "line": 358,
               "decorators": [
                 "@Post(':classId/attendance')"
               ],
@@ -4236,7 +4342,7 @@
             },
             {
               "name": "getExamSheet",
-              "line": 356,
+              "line": 369,
               "decorators": [
                 "@Get(':id/exam-sheet')"
               ],
@@ -4245,7 +4351,7 @@
             },
             {
               "name": "createExam",
-              "line": 361,
+              "line": 374,
               "decorators": [
                 "@Post(':id/exams')"
               ],
@@ -4254,7 +4360,7 @@
             },
             {
               "name": "updateExam",
-              "line": 370,
+              "line": 383,
               "decorators": [
                 "@Patch(':id/exams/:examId')"
               ],
@@ -4263,7 +4369,7 @@
             },
             {
               "name": "deleteExam",
-              "line": 380,
+              "line": 393,
               "decorators": [
                 "@Delete(':id/exams/:examId')"
               ],
@@ -4272,7 +4378,7 @@
             },
             {
               "name": "uploadExamFile",
-              "line": 389,
+              "line": 402,
               "decorators": [
                 "@Post(':id/exams/file')",
                 "@UseInterceptors( FileInterceptor('file', { limits: { fileSize: 5 * 1024 * 1024, // 5MB }, }), )"
@@ -4282,7 +4388,7 @@
             },
             {
               "name": "takeExamScoresBatch",
-              "line": 404,
+              "line": 417,
               "decorators": [
                 "@Post(':id/exam-scores')"
               ],
@@ -4291,7 +4397,7 @@
             },
             {
               "name": "uploadExamEvidenceImage",
-              "line": 413,
+              "line": 426,
               "decorators": [
                 "@Post(':id/exam-scores/evidence')",
                 "@UseInterceptors( FileInterceptor('file', { limits: { fileSize: 5 * 1024 * 1024, // 5MB }, }), )"
@@ -4354,12 +4460,21 @@
         },
         {
           "controller": "@Controller('classes')",
+          "verb": "DELETE",
+          "path": "/api/classes/:classId/price-history/:priceVersionId",
+          "guard": "@UseGuards(JwtAuthGuard)",
+          "route": "@Delete(':classId/price-history/:priceVersionId')",
+          "method": "deletePriceVersion(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Param('priceVersionId') priceVersionId: string)",
+          "line": 95
+        },
+        {
+          "controller": "@Controller('classes')",
           "verb": "PATCH",
           "path": "/api/classes/:classId",
           "guard": "@UseGuards(JwtAuthGuard)",
           "route": "@Patch(':classId')",
           "method": "updateClass(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Body() dto: UpdateClassDto)",
-          "line": 95
+          "line": 108
         },
         {
           "controller": "@Controller('classes')",
@@ -4368,7 +4483,7 @@
           "guard": "@UseGuards(JwtAuthGuard)",
           "route": "@Delete(':classId')",
           "method": "archiveClass(@CurrentUser() user: JwtUser, @Param('classId') classId: string)",
-          "line": 104
+          "line": 117
         },
         {
           "controller": "@Controller('classes')",
@@ -4377,7 +4492,7 @@
           "guard": "@UseGuards(JwtAuthGuard)",
           "route": "@Get(':classId/schedules')",
           "method": "getSchedules(@CurrentUser() user: JwtUser, @Param('classId') classId: string)",
-          "line": 112
+          "line": 125
         },
         {
           "controller": "@Controller('classes')",
@@ -4386,7 +4501,7 @@
           "guard": "@UseGuards(JwtAuthGuard)",
           "route": "@Post(':classId/schedules/fixed')",
           "method": "saveFixedSchedule(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Body() dto: CreateFixedScheduleDto)",
-          "line": 120
+          "line": 133
         },
         {
           "controller": "@Controller('classes')",
@@ -4395,7 +4510,7 @@
           "guard": "@UseGuards(JwtAuthGuard)",
           "route": "@Post(':classId/schedules/fixed/suspend-preview')",
           "method": "previewSuspendFixedSchedule(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Body() dto: SuspendFixedScheduleDto)",
-          "line": 129
+          "line": 142
         },
         {
           "controller": "@Controller('classes')",
@@ -4404,7 +4519,7 @@
           "guard": "@UseGuards(JwtAuthGuard)",
           "route": "@Post(':classId/schedules/fixed/suspend')",
           "method": "suspendFixedSchedule(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Body() dto: SuspendFixedScheduleDto)",
-          "line": 142
+          "line": 155
         },
         {
           "controller": "@Controller('classes')",
@@ -4413,7 +4528,7 @@
           "guard": "@UseGuards(JwtAuthGuard)",
           "route": "@Post(':classId/schedules/fixed/resume')",
           "method": "resumeFixedSchedule(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Body() dto: ResumeFixedScheduleDto)",
-          "line": 151
+          "line": 164
         },
         {
           "controller": "@Controller('classes')",
@@ -4422,7 +4537,7 @@
           "guard": "@UseGuards(JwtAuthGuard)",
           "route": "@Post(':classId/schedules/temporary')",
           "method": "createTemporarySchedule(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Body() dto: CreateTemporaryScheduleDto)",
-          "line": 160
+          "line": 173
         },
         {
           "controller": "@Controller('classes')",
@@ -4431,7 +4546,7 @@
           "guard": "@UseGuards(JwtAuthGuard)",
           "route": "@Patch(':classId/schedules/temporary/:scheduleId')",
           "method": "updateTemporarySchedule(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Param('scheduleId') scheduleId: string, @Body() dto: UpdateTemporaryScheduleDto)",
-          "line": 173
+          "line": 186
         },
         {
           "controller": "@Controller('classes')",
@@ -4440,7 +4555,7 @@
           "guard": "@UseGuards(JwtAuthGuard)",
           "route": "@Delete(':classId/schedules/temporary/:scheduleId')",
           "method": "revokeTemporarySchedule(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Param('scheduleId') scheduleId: string)",
-          "line": 188
+          "line": 201
         },
         {
           "controller": "@Controller('classes')",
@@ -4449,7 +4564,7 @@
           "guard": "@UseGuards(JwtAuthGuard)",
           "route": "@Post(':classId/schedules/session-content')",
           "method": "saveSessionContent(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Body() dto: SaveClassSessionContentDto)",
-          "line": 201
+          "line": 214
         },
         {
           "controller": "@Controller('classes')",
@@ -4458,7 +4573,7 @@
           "guard": "@UseGuards(JwtAuthGuard)",
           "route": "@Post(':classId/students')",
           "method": "enrollExistingStudent(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Body() dto: EnrollExistingStudentDto)",
-          "line": 210
+          "line": 223
         },
         {
           "controller": "@Controller('classes')",
@@ -4467,7 +4582,7 @@
           "guard": "@UseGuards(JwtAuthGuard)",
           "route": "@Post(':classId/students/bulk')",
           "method": "enrollExistingStudents(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Body() dto: EnrollExistingStudentsDto)",
-          "line": 223
+          "line": 236
         },
         {
           "controller": "@Controller('classes')",
@@ -4476,7 +4591,7 @@
           "guard": "@UseGuards(JwtAuthGuard)",
           "route": "@Post(':classId/students/new')",
           "method": "createStudentAndEnroll(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Body() dto: CreateStudentDto)",
-          "line": 236
+          "line": 249
         },
         {
           "controller": "@Controller('classes')",
@@ -4485,7 +4600,7 @@
           "guard": "@UseGuards(JwtAuthGuard)",
           "route": "@Post(':classId/students/bulk-remove')",
           "method": "removeStudentsFromClass(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Body() dto: RemoveExistingStudentsDto)",
-          "line": 249
+          "line": 262
         },
         {
           "controller": "@Controller('classes')",
@@ -4494,7 +4609,7 @@
           "guard": "@UseGuards(JwtAuthGuard)",
           "route": "@Patch(':classId/students/:studentId/status')",
           "method": "updateStudentEnrollmentStatus(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Param('studentId') studentId: string, @Body() dto: UpdateEnrollmentStatusDto)",
-          "line": 262
+          "line": 275
         },
         {
           "controller": "@Controller('classes')",
@@ -4503,7 +4618,7 @@
           "guard": "@UseGuards(JwtAuthGuard)",
           "route": "@Delete(':classId/students/:studentId/hard')",
           "method": "hardDeleteStudentFromClass(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Param('studentId') studentId: string)",
-          "line": 277
+          "line": 290
         },
         {
           "controller": "@Controller('classes')",
@@ -4512,7 +4627,7 @@
           "guard": "@UseGuards(JwtAuthGuard)",
           "route": "@Delete(':classId/students/:studentId')",
           "method": "removeStudentFromClass(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Param('studentId') studentId: string)",
-          "line": 290
+          "line": 303
         },
         {
           "controller": "@Controller('classes')",
@@ -4521,7 +4636,7 @@
           "guard": "@UseGuards(JwtAuthGuard)",
           "route": "@Get(':classId/attendance')",
           "method": "getAttendance(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Query('date') date: string, @Query('startTime') startTime: string, @Query('endTime') endTime: string)",
-          "line": 303
+          "line": 316
         },
         {
           "controller": "@Controller('classes')",
@@ -4530,7 +4645,7 @@
           "guard": "@UseGuards(JwtAuthGuard)",
           "route": "@Get(':id/attendance-sheet')",
           "method": "getAttendanceSheet(@CurrentUser() user: JwtUser, @Param('id') classId: string)",
-          "line": 320
+          "line": 333
         },
         {
           "controller": "@Controller('classes')",
@@ -4539,7 +4654,7 @@
           "guard": "@UseGuards(JwtAuthGuard)",
           "route": "@Post(':id/attendance-batch')",
           "method": "takeAttendanceBatch(@CurrentUser() user: JwtUser, @Param('id') classId: string, @Body() dto: TakeAttendanceBatchDto)",
-          "line": 328
+          "line": 341
         },
         {
           "controller": "@Controller('classes')",
@@ -4548,7 +4663,7 @@
           "guard": "@UseGuards(JwtAuthGuard)",
           "route": "@Get(':classId/attendance-overview')",
           "method": "getAttendanceOverview(@CurrentUser() user: JwtUser, @Param('classId') classId: string)",
-          "line": 337
+          "line": 350
         },
         {
           "controller": "@Controller('classes')",
@@ -4557,7 +4672,7 @@
           "guard": "@UseGuards(JwtAuthGuard)",
           "route": "@Post(':classId/attendance')",
           "method": "takeAttendance(@CurrentUser() user: JwtUser, @Param('classId') classId: string, @Body() dto: TakeAttendanceDto)",
-          "line": 345
+          "line": 358
         },
         {
           "controller": "@Controller('classes')",
@@ -4566,7 +4681,7 @@
           "guard": "@UseGuards(JwtAuthGuard)",
           "route": "@Get(':id/exam-sheet')",
           "method": "getExamSheet(@CurrentUser() user: JwtUser, @Param('id') classId: string)",
-          "line": 356
+          "line": 369
         },
         {
           "controller": "@Controller('classes')",
@@ -4575,7 +4690,7 @@
           "guard": "@UseGuards(JwtAuthGuard)",
           "route": "@Post(':id/exams')",
           "method": "createExam(@CurrentUser() user: JwtUser, @Param('id') classId: string, @Body() dto: CreateExamDto)",
-          "line": 361
+          "line": 374
         },
         {
           "controller": "@Controller('classes')",
@@ -4584,7 +4699,7 @@
           "guard": "@UseGuards(JwtAuthGuard)",
           "route": "@Patch(':id/exams/:examId')",
           "method": "updateExam(@CurrentUser() user: JwtUser, @Param('id') classId: string, @Param('examId') examId: string, @Body() dto: UpdateExamDto)",
-          "line": 370
+          "line": 383
         },
         {
           "controller": "@Controller('classes')",
@@ -4593,7 +4708,7 @@
           "guard": "@UseGuards(JwtAuthGuard)",
           "route": "@Delete(':id/exams/:examId')",
           "method": "deleteExam(@CurrentUser() user: JwtUser, @Param('id') classId: string, @Param('examId') examId: string)",
-          "line": 380
+          "line": 393
         },
         {
           "controller": "@Controller('classes')",
@@ -4602,7 +4717,7 @@
           "guard": "@UseGuards(JwtAuthGuard)",
           "route": "@Post(':id/exams/file')",
           "method": "uploadExamFile(@UploadedFile() file?: UploadImageFile)",
-          "line": 389
+          "line": 402
         },
         {
           "controller": "@Controller('classes')",
@@ -4611,7 +4726,7 @@
           "guard": "@UseGuards(JwtAuthGuard)",
           "route": "@Post(':id/exam-scores')",
           "method": "takeExamScoresBatch(@CurrentUser() user: JwtUser, @Param('id') classId: string, @Body() dto: TakeExamScoresBatchDto)",
-          "line": 404
+          "line": 417
         },
         {
           "controller": "@Controller('classes')",
@@ -4620,7 +4735,7 @@
           "guard": "@UseGuards(JwtAuthGuard)",
           "route": "@Post(':id/exam-scores/evidence')",
           "method": "uploadExamEvidenceImage(@UploadedFile() file?: UploadImageFile)",
-          "line": 413
+          "line": 426
         }
       ],
       "indexes": [],
@@ -4692,12 +4807,12 @@
     },
     {
       "file": "edutrack_be/src/modules/classes/classes.service.ts",
-      "lines": 3400,
-      "sha256": "123dd970b17eb4904ce2c401ab88727b49b7c2ba25e00f5cee5ebaabf228bcc6",
+      "lines": 3525,
+      "sha256": "5d8cb43d645289b812136adf66307665a1a9bd8fa89dd744ada6d5c3f82dd1c7",
       "imports": [
         {
           "from": "@nestjs/common",
-          "bindings": "{ BadRequestException, Injectable, NotFoundException, }"
+          "bindings": "{ BadRequestException, ConflictException, Injectable, NotFoundException, }"
         },
         {
           "from": "@nestjs/mongoose",
@@ -4847,51 +4962,51 @@
       "exports": [
         {
           "name": "ClassScheduleSlotResponse",
-          "line": 97
+          "line": 98
         },
         {
           "name": "LatestFixedScheduleResponse",
-          "line": 103
+          "line": 104
         },
         {
           "name": "ScheduleOverrideResponse",
-          "line": 111
+          "line": 112
         },
         {
           "name": "ClassSessionResponse",
-          "line": 124
+          "line": 125
         },
         {
           "name": "ClassResponse",
-          "line": 136
+          "line": 137
         },
         {
           "name": "ClassDetailResponse",
-          "line": 152
+          "line": 153
         },
         {
           "name": "ClassScheduleOverviewResponse",
-          "line": 156
+          "line": 157
         },
         {
           "name": "EnrollmentResponse",
-          "line": 163
+          "line": 164
         },
         {
           "name": "EnrollmentBulkError",
-          "line": 173
+          "line": 174
         },
         {
           "name": "EnrollmentBulkResponse",
-          "line": 179
+          "line": 180
         },
         {
           "name": "RemoveStudentsBulkResponse",
-          "line": 187
+          "line": 188
         },
         {
           "name": "ClassesService",
-          "line": 287
+          "line": 288
         }
       ],
       "classes": [
@@ -4900,606 +5015,613 @@
           "decorators": [
             "@Injectable()"
           ],
-          "line": 287,
+          "line": 288,
           "members": [
             {
               "name": "create",
-              "line": 316,
+              "line": 317,
               "decorators": [],
               "signature": "create(teacherId: string, dto: CreateClassDto)",
               "visibility": "public"
             },
             {
               "name": "findAll",
-              "line": 353,
+              "line": 354,
               "decorators": [],
               "signature": "findAll(teacherId: string, query: QueryClassesDto = {})",
               "visibility": "public"
             },
             {
               "name": "findDetail",
-              "line": 426,
+              "line": 427,
               "decorators": [],
               "signature": "findDetail(teacherId: string, classId: string)",
               "visibility": "public"
             },
             {
               "name": "updateClass",
-              "line": 444,
+              "line": 445,
               "decorators": [],
               "signature": "updateClass(teacherId: string, classId: string, dto: UpdateClassDto)",
               "visibility": "public"
             },
             {
               "name": "archiveClass",
-              "line": 576,
+              "line": 577,
               "decorators": [],
               "signature": "archiveClass(teacherId: string, classId: string)",
               "visibility": "public"
             },
             {
               "name": "getSchedules",
-              "line": 609,
+              "line": 610,
               "decorators": [],
               "signature": "getSchedules(teacherId: string, classId: string): Promise<ClassScheduleOverviewResponse>",
               "visibility": "public"
             },
             {
               "name": "saveFixedSchedule",
-              "line": 651,
+              "line": 652,
               "decorators": [],
               "signature": "saveFixedSchedule(teacherId: string, classId: string, dto: CreateFixedScheduleDto)",
               "visibility": "public"
             },
             {
               "name": "saveFixedScheduleLocked",
-              "line": 661,
+              "line": 662,
               "decorators": [],
               "signature": "saveFixedScheduleLocked(teacherId: string, classId: string, dto: CreateFixedScheduleDto)",
               "visibility": "private"
             },
             {
               "name": "suspendFixedSchedule",
-              "line": 751,
+              "line": 752,
               "decorators": [],
               "signature": "suspendFixedSchedule(teacherId: string, classId: string, dto: SuspendFixedScheduleDto)",
               "visibility": "public"
             },
             {
               "name": "previewSuspendFixedSchedule",
-              "line": 816,
+              "line": 817,
               "decorators": [],
               "signature": "previewSuspendFixedSchedule(teacherId: string, classId: string, suspendFromDate: string)",
               "visibility": "public"
             },
             {
               "name": "resumeFixedSchedule",
-              "line": 847,
+              "line": 848,
               "decorators": [],
               "signature": "resumeFixedSchedule(teacherId: string, classId: string, dto: ResumeFixedScheduleDto)",
               "visibility": "public"
             },
             {
               "name": "createTemporarySchedule",
-              "line": 942,
+              "line": 943,
               "decorators": [],
               "signature": "createTemporarySchedule(teacherId: string, classId: string, dto: CreateTemporaryScheduleDto)",
               "visibility": "public"
             },
             {
               "name": "createTemporaryScheduleLocked",
-              "line": 952,
+              "line": 953,
               "decorators": [],
               "signature": "createTemporaryScheduleLocked(teacherId: string, classId: string, dto: CreateTemporaryScheduleDto)",
               "visibility": "private"
             },
             {
               "name": "updateTemporarySchedule",
-              "line": 1008,
+              "line": 1009,
               "decorators": [],
               "signature": "updateTemporarySchedule(teacherId: string, classId: string, scheduleId: string, dto: UpdateTemporaryScheduleDto)",
               "visibility": "public"
             },
             {
               "name": "updateTemporaryScheduleLocked",
-              "line": 1019,
+              "line": 1020,
               "decorators": [],
               "signature": "updateTemporaryScheduleLocked(teacherId: string, classId: string, scheduleId: string, dto: UpdateTemporaryScheduleDto)",
               "visibility": "private"
             },
             {
               "name": "revokeTemporarySchedule",
-              "line": 1094,
+              "line": 1095,
               "decorators": [],
               "signature": "revokeTemporarySchedule(teacherId: string, classId: string, scheduleId: string)",
               "visibility": "public"
             },
             {
               "name": "revokeTemporaryScheduleLocked",
-              "line": 1104,
+              "line": 1105,
               "decorators": [],
               "signature": "revokeTemporaryScheduleLocked(teacherId: string, classId: string, scheduleId: string)",
               "visibility": "private"
             },
             {
               "name": "saveSessionContent",
-              "line": 1134,
+              "line": 1135,
               "decorators": [],
               "signature": "saveSessionContent(teacherId: string, classId: string, dto: SaveClassSessionContentDto): Promise<ClassSessionResponse>",
               "visibility": "public"
             },
             {
               "name": "enrollExistingStudent",
-              "line": 1217,
+              "line": 1218,
               "decorators": [],
               "signature": "enrollExistingStudent(teacherId: string, classId: string, studentId: string)",
               "visibility": "public"
             },
             {
               "name": "enrollExistingStudents",
-              "line": 1236,
+              "line": 1237,
               "decorators": [],
               "signature": "enrollExistingStudents(teacherId: string, classId: string, studentIds: string[]): Promise<EnrollmentBulkResponse>",
               "visibility": "public"
             },
             {
               "name": "createStudentAndEnroll",
-              "line": 1281,
+              "line": 1282,
               "decorators": [],
               "signature": "createStudentAndEnroll(teacherId: string, classId: string, dto: CreateStudentDto)",
               "visibility": "public"
             },
             {
               "name": "removeStudentFromClass",
-              "line": 1315,
+              "line": 1316,
               "decorators": [],
               "signature": "removeStudentFromClass(teacherId: string, classId: string, studentId: string)",
               "visibility": "public"
             },
             {
               "name": "removeStudentsFromClass",
-              "line": 1357,
+              "line": 1358,
               "decorators": [],
               "signature": "removeStudentsFromClass(teacherId: string, classId: string, studentIds: string[]): Promise<RemoveStudentsBulkResponse>",
               "visibility": "public"
             },
             {
               "name": "getAttendance",
-              "line": 1422,
+              "line": 1423,
               "decorators": [],
               "signature": "getAttendance(teacherId: string, classId: string, dateString: string, startTimeString: string, endTimeString: string)",
               "visibility": "public"
             },
             {
               "name": "getAttendanceSheet",
-              "line": 1517,
+              "line": 1518,
               "decorators": [],
               "signature": "getAttendanceSheet(teacherId: string, classId: string)",
               "visibility": "public"
             },
             {
               "name": "takeAttendanceBatch",
-              "line": 1599,
+              "line": 1600,
               "decorators": [],
               "signature": "takeAttendanceBatch(teacherId: string, classId: string, dto: TakeAttendanceBatchDto)",
               "visibility": "public"
             },
             {
               "name": "takeAttendanceBatchLocked",
-              "line": 1609,
+              "line": 1610,
               "decorators": [],
               "signature": "takeAttendanceBatchLocked(teacherId: string, classId: string, dto: TakeAttendanceBatchDto)",
               "visibility": "private"
             },
             {
               "name": "takeAttendance",
-              "line": 1656,
+              "line": 1657,
               "decorators": [],
               "signature": "takeAttendance(teacherId: string, classId: string, dto: TakeAttendanceDto)",
               "visibility": "public"
             },
             {
               "name": "takeAttendanceLocked",
-              "line": 1666,
+              "line": 1667,
               "decorators": [],
               "signature": "takeAttendanceLocked(teacherId: string, classId: string, dto: TakeAttendanceDto)",
               "visibility": "private"
             },
             {
               "name": "saveAttendanceForSession",
-              "line": 1695,
+              "line": 1696,
               "decorators": [],
               "signature": "saveAttendanceForSession(teacherId: string, classId: string, dto: TakeAttendanceDto, dbSession?: ClientSession)",
               "visibility": "private"
             },
             {
               "name": "resolveSessionScheduleType",
-              "line": 1999,
+              "line": 2000,
               "decorators": [],
               "signature": "resolveSessionScheduleType(scheduleEventType?: AttendanceScheduleEventType)",
               "visibility": "private"
             },
             {
               "name": "getAttendanceOverview",
-              "line": 2021,
+              "line": 2022,
               "decorators": [],
               "signature": "getAttendanceOverview(teacherIdStr: string, classIdStr: string)",
               "visibility": "public"
             },
             {
               "name": "getPopulatedAttendanceSession",
-              "line": 2070,
+              "line": 2071,
               "decorators": [],
               "signature": "getPopulatedAttendanceSession(session: Types.ObjectId | PopulatedAttendanceSession | null | undefined): PopulatedAttendanceSession | null",
               "visibility": "private"
             },
             {
               "name": "getAttendanceSessionId",
-              "line": 2085,
+              "line": 2086,
               "decorators": [],
               "signature": "getAttendanceSessionId(session: Types.ObjectId | PopulatedAttendanceSession | null | undefined)",
               "visibility": "private"
             },
             {
               "name": "findBilledTuitionLocks",
-              "line": 2099,
+              "line": 2100,
               "decorators": [],
               "signature": "findBilledTuitionLocks(teacherId: Types.ObjectId, classId: Types.ObjectId, attendanceIdValues: ObjectIdValue[], sessionIdValues: ObjectIdValue[], studentIdValues: ObjectIdValue[], dbSession?: ClientSession): Promise<AttendanceBillingLocks>",
               "visibility": "private"
             },
             {
               "name": "hasBilledTuitionEntry",
-              "line": 2163,
+              "line": 2164,
               "decorators": [],
               "signature": "hasBilledTuitionEntry(teacherId: Types.ObjectId, classId: Types.ObjectId, sessionId: Types.ObjectId, studentId: Types.ObjectId, attendanceId?: Types.ObjectId, dbSession?: ClientSession)",
               "visibility": "private"
             },
             {
               "name": "toUniqueObjectIds",
-              "line": 2188,
+              "line": 2189,
               "decorators": [],
               "signature": "toUniqueObjectIds(values: ObjectIdValue[])",
               "visibility": "private"
             },
             {
               "name": "calculateAttendanceSummary",
-              "line": 2208,
+              "line": 2209,
               "decorators": [],
               "signature": "calculateAttendanceSummary(records: AttendanceSummaryRecord[])",
               "visibility": "private"
             },
             {
               "name": "resolveClassColorIndex",
-              "line": 2232,
+              "line": 2233,
               "decorators": [],
               "signature": "resolveClassColorIndex(teacherId: Types.ObjectId, requestedColorIndex?: number)",
               "visibility": "private"
             },
             {
               "name": "normalizeColorIndex",
-              "line": 2263,
+              "line": 2264,
               "decorators": [],
               "signature": "normalizeColorIndex(colorIndex: number)",
               "visibility": "private"
             },
             {
               "name": "normalizeColorHex",
-              "line": 2271,
+              "line": 2272,
               "decorators": [],
               "signature": "normalizeColorHex(colorHex: string | undefined)",
               "visibility": "private"
             },
             {
               "name": "countActiveStudentsInClass",
-              "line": 2285,
+              "line": 2286,
               "decorators": [],
               "signature": "countActiveStudentsInClass(teacherId: Types.ObjectId, classId: Types.ObjectId)",
               "visibility": "private"
             },
             {
               "name": "deactivateClassEnrollments",
-              "line": 2298,
+              "line": 2299,
               "decorators": [],
               "signature": "deactivateClassEnrollments(teacherId: Types.ObjectId, classId: Types.ObjectId)",
               "visibility": "private"
             },
             {
               "name": "findClassForTeacherOrThrow",
-              "line": 2319,
+              "line": 2320,
               "decorators": [],
               "signature": "findClassForTeacherOrThrow(teacherId: string, classId: string | Types.ObjectId, session?: ClientSession)",
               "visibility": "private"
             },
             {
               "name": "findActiveStudentsInClass",
-              "line": 2346,
+              "line": 2347,
               "decorators": [],
               "signature": "findActiveStudentsInClass(teacherId: string, classId: Types.ObjectId)",
               "visibility": "private"
             },
             {
               "name": "createActiveEnrollment",
-              "line": 2373,
+              "line": 2374,
               "decorators": [],
               "signature": "createActiveEnrollment(teacherId: string, classId: Types.ObjectId, studentId: Types.ObjectId, session?: ClientSession)",
               "visibility": "private"
             },
             {
               "name": "createStudentEnrollmentEntities",
-              "line": 2437,
+              "line": 2438,
               "decorators": [],
               "signature": "createStudentEnrollmentEntities(teacherId: string, classId: string, dto: CreateStudentDto, session?: ClientSession): Promise<StudentEnrollmentCreationResult>",
               "visibility": "private"
             },
             {
               "name": "toClassResponse",
-              "line": 2462,
+              "line": 2463,
               "decorators": [],
               "signature": "toClassResponse(classroom: ClassDocument, studentCount: number, latestFixedSchedule: LatestFixedScheduleResponse | null = null): ClassResponse",
               "visibility": "private"
             },
             {
               "name": "findPriceHistory",
-              "line": 2484,
+              "line": 2485,
               "decorators": [],
               "signature": "findPriceHistory(teacherId: string, classId: string)",
               "visibility": "public"
             },
             {
+              "name": "deletePriceVersion",
+              "line": 2514,
+              "decorators": [],
+              "signature": "deletePriceVersion(teacherId: string, classId: string, priceVersionId: string)",
+              "visibility": "public"
+            },
+            {
               "name": "resolvePriceEffectiveFrom",
-              "line": 2513,
+              "line": 2638,
               "decorators": [],
               "signature": "resolvePriceEffectiveFrom(value?: string)",
               "visibility": "private"
             },
             {
               "name": "ensureClassPriceBaseline",
-              "line": 2521,
+              "line": 2646,
               "decorators": [],
               "signature": "ensureClassPriceBaseline(teacherId: Types.ObjectId, classroom: ClassDocument)",
               "visibility": "private"
             },
             {
               "name": "upsertClassPriceVersion",
-              "line": 2547,
+              "line": 2672,
               "decorators": [],
               "signature": "upsertClassPriceVersion(teacherId: Types.ObjectId, classId: Types.ObjectId, price: PriceSnapshot, effectiveFrom: Date)",
               "visibility": "private"
             },
             {
               "name": "findClassPriceForDate",
-              "line": 2579,
+              "line": 2704,
               "decorators": [],
               "signature": "findClassPriceForDate(teacherId: Types.ObjectId, classroom: ClassDocument, sessionDate: Date, dbSession?: ClientSession): Promise<PriceSnapshot>",
               "visibility": "private"
             },
             {
               "name": "getFallbackClassPrice",
-              "line": 2602,
+              "line": 2727,
               "decorators": [],
               "signature": "getFallbackClassPrice(classroom: ClassDocument): PriceSnapshot",
               "visibility": "private"
             },
             {
               "name": "normalizeSlot",
-              "line": 2609,
+              "line": 2734,
               "decorators": [],
               "signature": "normalizeSlot(slot: ScheduleSlotDto): ClassScheduleSlotResponse",
               "visibility": "private"
             },
             {
               "name": "buildTemporarySchedulePayload",
-              "line": 2625,
+              "line": 2750,
               "decorators": [],
               "signature": "buildTemporarySchedulePayload(dto: CreateTemporaryScheduleDto)",
               "visibility": "private"
             },
             {
               "name": "buildOptionalTemporaryTimePayload",
-              "line": 2689,
+              "line": 2814,
               "decorators": [],
               "signature": "buildOptionalTemporaryTimePayload(startTime: string | undefined, endTime: string | undefined)",
               "visibility": "private"
             },
             {
               "name": "findLatestFixedScheduleMap",
-              "line": 2709,
+              "line": 2834,
               "decorators": [],
               "signature": "findLatestFixedScheduleMap(teacherId: Types.ObjectId, classIds: Types.ObjectId[])",
               "visibility": "private"
             },
             {
               "name": "findLatestFixedSchedule",
-              "line": 2742,
+              "line": 2867,
               "decorators": [],
               "signature": "findLatestFixedSchedule(teacherId: Types.ObjectId, classId: Types.ObjectId)",
               "visibility": "private"
             },
             {
               "name": "toLatestFixedScheduleResponse",
-              "line": 2758,
+              "line": 2883,
               "decorators": [],
               "signature": "toLatestFixedScheduleResponse(schedule: LeanScheduleVersion): LatestFixedScheduleResponse",
               "visibility": "private"
             },
             {
               "name": "toScheduleOverrideResponse",
-              "line": 2772,
+              "line": 2897,
               "decorators": [],
               "signature": "toScheduleOverrideResponse(schedule: LeanScheduleOverride | ScheduleOverrideDocument): ScheduleOverrideResponse",
               "visibility": "private"
             },
             {
               "name": "toClassSessionResponse",
-              "line": 2795,
+              "line": 2920,
               "decorators": [],
               "signature": "toClassSessionResponse(session: ClassSessionDocument): ClassSessionResponse",
               "visibility": "private"
             },
             {
               "name": "toVietnamScheduleSlot",
-              "line": 2815,
+              "line": 2940,
               "decorators": [],
               "signature": "toVietnamScheduleSlot(slot: ClassScheduleSlotResponse, timeStorage?: 'utc' | 'vietnam')",
               "visibility": "private"
             },
             {
               "name": "toVietnamTime",
-              "line": 2832,
+              "line": 2957,
               "decorators": [],
               "signature": "toVietnamTime(time: string | undefined, timeStorage?: 'utc' | 'vietnam')",
               "visibility": "private"
             },
             {
               "name": "toEnrollmentResponse",
-              "line": 2843,
+              "line": 2968,
               "decorators": [],
               "signature": "toEnrollmentResponse(enrollment: ClassEnrollmentDocument, student: StudentDocument): EnrollmentResponse",
               "visibility": "private"
             },
             {
               "name": "getEnrollmentErrorMessage",
-              "line": 2858,
+              "line": 2983,
               "decorators": [],
               "signature": "getEnrollmentErrorMessage(error: unknown)",
               "visibility": "private"
             },
             {
               "name": "toObjectId",
-              "line": 2889,
+              "line": 3014,
               "decorators": [],
               "signature": "toObjectId(value: string, fieldName: string)",
               "visibility": "private"
             },
             {
               "name": "parseDate",
-              "line": 2897,
+              "line": 3022,
               "decorators": [],
               "signature": "parseDate(value: string, label: string)",
               "visibility": "private"
             },
             {
               "name": "toVietnamDateKey",
-              "line": 2929,
+              "line": 3054,
               "decorators": [],
               "signature": "toVietnamDateKey(date: Date)",
               "visibility": "private"
             },
             {
               "name": "getCurrentVietnamDate",
-              "line": 2938,
+              "line": 3063,
               "decorators": [],
               "signature": "getCurrentVietnamDate()",
               "visibility": "private"
             },
             {
               "name": "requireDate",
-              "line": 2942,
+              "line": 3067,
               "decorators": [],
               "signature": "requireDate(value: string | undefined, label: string)",
               "visibility": "private"
             },
             {
               "name": "requireTime",
-              "line": 2950,
+              "line": 3075,
               "decorators": [],
               "signature": "requireTime(value: string | undefined, label: string)",
               "visibility": "private"
             },
             {
               "name": "getPreviousMoment",
-              "line": 2958,
+              "line": 3083,
               "decorators": [],
               "signature": "getPreviousMoment(date: Date)",
               "visibility": "private"
             },
             {
               "name": "isStartBeforeEnd",
-              "line": 2962,
+              "line": 3087,
               "decorators": [],
               "signature": "isStartBeforeEnd(startTime: string, endTime: string)",
               "visibility": "private"
             },
             {
               "name": "buildClassSessionSourceKey",
-              "line": 2966,
+              "line": 3091,
               "decorators": [],
               "signature": "buildClassSessionSourceKey(classId: string, date: string, startTime: string, endTime: string)",
               "visibility": "private"
             },
             {
               "name": "updateStudentEnrollmentStatus",
-              "line": 2975,
+              "line": 3100,
               "decorators": [],
               "signature": "updateStudentEnrollmentStatus(teacherId: string, classId: string, studentId: string, dto: UpdateEnrollmentStatusDto)",
               "visibility": "public"
             },
             {
               "name": "getEnrollmentDetail",
-              "line": 3012,
+              "line": 3137,
               "decorators": [],
               "signature": "getEnrollmentDetail(enrollment: ClassEnrollmentDocument)",
               "visibility": "private"
             },
             {
               "name": "hardDeleteStudentFromClass",
-              "line": 3023,
+              "line": 3148,
               "decorators": [],
               "signature": "hardDeleteStudentFromClass(teacherId: string, classId: string, studentId: string)",
               "visibility": "public"
             },
             {
               "name": "getExamSheet",
-              "line": 3072,
+              "line": 3197,
               "decorators": [],
               "signature": "getExamSheet(teacherIdStr: string, classIdStr: string)",
               "visibility": "public"
             },
             {
               "name": "createExam",
-              "line": 3118,
+              "line": 3243,
               "decorators": [],
               "signature": "createExam(teacherIdStr: string, classIdStr: string, dto: CreateExamDto)",
               "visibility": "public"
             },
             {
               "name": "updateExam",
-              "line": 3152,
+              "line": 3277,
               "decorators": [],
               "signature": "updateExam(teacherIdStr: string, classIdStr: string, examIdStr: string, dto: UpdateExamDto)",
               "visibility": "public"
             },
             {
               "name": "deleteExam",
-              "line": 3195,
+              "line": 3320,
               "decorators": [],
               "signature": "deleteExam(teacherIdStr: string, classIdStr: string, examIdStr: string)",
               "visibility": "public"
             },
             {
               "name": "takeExamScoresBatch",
-              "line": 3244,
+              "line": 3369,
               "decorators": [],
               "signature": "takeExamScoresBatch(teacherIdStr: string, classIdStr: string, dto: TakeExamScoresBatchDto)",
               "visibility": "public"
             },
             {
               "name": "isDuplicateKeyError",
-              "line": 3361,
+              "line": 3486,
               "decorators": [],
               "signature": "isDuplicateKeyError(error: unknown)",
               "visibility": "private"
             },
             {
               "name": "isTransactionUnsupportedError",
-              "line": 3370,
+              "line": 3495,
               "decorators": [],
               "signature": "isTransactionUnsupportedError(error: unknown)",
               "visibility": "private"
             },
             {
               "name": "getErrorCode",
-              "line": 3387,
+              "line": 3512,
               "decorators": [],
               "signature": "getErrorCode(error: unknown)",
               "visibility": "private"
@@ -5511,122 +5633,122 @@
       "types": [
         {
           "name": "ClassScheduleSlotResponse",
-          "line": 97,
+          "line": 98,
           "definition": "export type ClassScheduleSlotResponse = {\n  dayOfWeek: number;\n  startTime: string;\n  endTime: string;\n};"
         },
         {
           "name": "LatestFixedScheduleResponse",
-          "line": 103,
+          "line": 104,
           "definition": "export type LatestFixedScheduleResponse = {\n  id: string;\n  version: number;\n  effectiveFrom: Date;\n  effectiveTo?: Date | null;\n  schedules: ClassScheduleSlotResponse[];\n};"
         },
         {
           "name": "ScheduleOverrideResponse",
-          "line": 111,
+          "line": 112,
           "definition": "export type ScheduleOverrideResponse = {\n  id: string;\n  classId: string;\n  action: ScheduleOverrideAction;\n  originalDate?: Date;\n  originalStartTime?: string;\n  originalEndTime?: string;\n  newDate?: Date;\n  startTime?: string;\n  endTime?: string;\n  reason?: string;\n};"
         },
         {
           "name": "ClassSessionResponse",
-          "line": 124,
+          "line": 125,
           "definition": "export type ClassSessionResponse = {\n  id: string;\n  classId: string;\n  date: Date;\n  startTime: string;\n  endTime: string;\n  scheduleType: ScheduleType;\n  status: SessionStatus;\n  topic?: string;\n  content?: string;\n};"
         },
         {
           "name": "ClassResponse",
-          "line": 136,
+          "line": 137,
           "definition": "export type ClassResponse = {\n  id: string;\n  teacherId: string;\n  name: string;\n  description?: string;\n  imageUrl: string;\n  colorIndex: number;\n  colorHex?: string;\n  regularPrice: number;\n  makeupPrice: number;\n  priceEffectiveFrom?: Date | null;\n  status: ClassStatus;\n  studentCount: number;\n  latestFixedSchedule: LatestFixedScheduleResponse | null;\n};"
         },
         {
           "name": "ClassDetailResponse",
-          "line": 152,
+          "line": 153,
           "definition": "export type ClassDetailResponse = ClassResponse & {\n  students: StudentResponse[];\n};"
         },
         {
           "name": "ClassScheduleOverviewResponse",
-          "line": 156,
+          "line": 157,
           "definition": "export type ClassScheduleOverviewResponse = {\n  fixedSchedules: LatestFixedScheduleResponse[];\n  latestFixedSchedule: LatestFixedScheduleResponse | null;\n  isFixedScheduleSuspended: boolean;\n  temporarySchedules: ScheduleOverrideResponse[];\n};"
         },
         {
           "name": "EnrollmentResponse",
-          "line": 163,
+          "line": 164,
           "definition": "export type EnrollmentResponse = {\n  id: string;\n  classId: string;\n  studentId: string;\n  status: EnrollmentStatus;\n  joinedAt: Date;\n  leftAt?: Date | null;\n  student: StudentResponse;\n};"
         },
         {
           "name": "EnrollmentBulkError",
-          "line": 173,
+          "line": 174,
           "definition": "export type EnrollmentBulkError = {\n  studentId: string;\n  studentName?: string;\n  message: string;\n};"
         },
         {
           "name": "EnrollmentBulkResponse",
-          "line": 179,
+          "line": 180,
           "definition": "export type EnrollmentBulkResponse = {\n  totalCount: number;\n  successCount: number;\n  failedCount: number;\n  enrollments: EnrollmentResponse[];\n  errors: EnrollmentBulkError[];\n};"
         },
         {
           "name": "RemoveStudentsBulkResponse",
-          "line": 187,
+          "line": 188,
           "definition": "export type RemoveStudentsBulkResponse = {\n  totalCount: number;\n  successCount: number;\n  failedCount: number;\n  removedStudents: StudentResponse[];\n  errors: EnrollmentBulkError[];\n};"
         },
         {
           "name": "LeanScheduleVersion",
-          "line": 195,
+          "line": 196,
           "definition": "type LeanScheduleVersion = {\n  _id: Types.ObjectId;\n  classId: Types.ObjectId;\n  version: number;\n  effectiveFrom: Date;\n  effectiveTo?: Date | null;\n  timeStorage?: 'utc' | 'vietnam';\n  schedules?: Array<{\n    dayOfWeek: number;\n    startTime: string;\n    endTime: string;\n  }>;\n};"
         },
         {
           "name": "EnrollmentCount",
-          "line": 209,
+          "line": 210,
           "definition": "type EnrollmentCount = {\n  _id: Types.ObjectId;\n  count: number;\n};"
         },
         {
           "name": "StudentEnrollmentCreationResult",
-          "line": 214,
+          "line": 215,
           "definition": "type StudentEnrollmentCreationResult = {\n  enrollment: ClassEnrollmentDocument;\n  student: StudentDocument;\n};"
         },
         {
           "name": "PriceSnapshot",
-          "line": 219,
+          "line": 220,
           "definition": "type PriceSnapshot = {\n  regularPrice: number;\n  makeupPrice: number;\n};"
         },
         {
           "name": "LeanScheduleOverride",
-          "line": 224,
+          "line": 225,
           "definition": "type LeanScheduleOverride = {\n  _id: Types.ObjectId;\n  classId: Types.ObjectId;\n  action: ScheduleOverrideAction;\n  originalDate?: Date;\n  originalStartTime?: string;\n  originalEndTime?: string;\n  newDate?: Date;\n  startTime?: string;\n  endTime?: string;\n  reason?: string;\n  timeStorage?: 'utc' | 'vietnam';\n};"
         },
         {
           "name": "PopulatedAttendanceStudent",
-          "line": 238,
+          "line": 239,
           "definition": "type PopulatedAttendanceStudent = {\n  _id: Types.ObjectId;\n  fullName: string;\n  studentCode: string;\n  avatarUrl?: string;\n};"
         },
         {
           "name": "LeanAttendanceWithStudent",
-          "line": 245,
+          "line": 246,
           "definition": "type LeanAttendanceWithStudent = {\n  _id: Types.ObjectId;\n  studentId: PopulatedAttendanceStudent;\n  status: AttendanceStatus;\n  note?: string;\n  isBilled?: boolean;\n};"
         },
         {
           "name": "PopulatedAttendanceSession",
-          "line": 253,
+          "line": 254,
           "definition": "type PopulatedAttendanceSession = {\n  _id: Types.ObjectId;\n  date: Date;\n  startTime: string;\n  endTime: string;\n  timeStorage?: 'utc' | 'vietnam';\n};"
         },
         {
           "name": "LeanAttendanceSheetRecord",
-          "line": 261,
+          "line": 262,
           "definition": "type LeanAttendanceSheetRecord = {\n  _id: Types.ObjectId;\n  sessionId?: Types.ObjectId | PopulatedAttendanceSession | null;\n  studentId: Types.ObjectId;\n  status: AttendanceStatus;\n  note?: string;\n  isBilled?: boolean;\n};"
         },
         {
           "name": "LeanBilledTuitionLock",
-          "line": 270,
+          "line": 271,
           "definition": "type LeanBilledTuitionLock = {\n  attendanceId?: Types.ObjectId | null;\n  sessionId?: Types.ObjectId | null;\n  studentId?: Types.ObjectId | null;\n};"
         },
         {
           "name": "AttendanceSummaryRecord",
-          "line": 276,
+          "line": 277,
           "definition": "type AttendanceSummaryRecord = {\n  status: AttendanceStatus;\n};"
         },
         {
           "name": "AttendanceBillingLocks",
-          "line": 280,
+          "line": 281,
           "definition": "type AttendanceBillingLocks = {\n  attendanceIds: Set<string>;\n  sessionStudentKeys: Set<string>;\n};"
         },
         {
           "name": "ObjectIdValue",
-          "line": 285,
+          "line": 286,
           "definition": "type ObjectIdValue = Types.ObjectId | string | null | undefined;"
         }
       ],
@@ -24316,6 +24438,60 @@
       "headings": []
     },
     {
+      "file": "edutrack_be/test/class-price-delete.integration-spec.ts",
+      "lines": 202,
+      "sha256": "14c60787fd930ec19c765c43c3ac8d54202fd49cc55f289da9456cc9454ac0c0",
+      "imports": [
+        {
+          "from": "node:crypto",
+          "bindings": "{ randomUUID }"
+        },
+        {
+          "from": "@nestjs/common",
+          "bindings": "{ BadRequestException, NotFoundException }"
+        },
+        {
+          "from": "mongoose",
+          "bindings": "{ Connection, createConnection, Model, Types }"
+        },
+        {
+          "from": "../src/modules/classes/classes.service",
+          "bindings": "{ ClassesService }"
+        },
+        {
+          "from": "../src/modules/school-management/schemas",
+          "bindings": "{ Class, ClassDocument, ClassSchema, ClassEnrollment, ClassEnrollmentDocument, ClassEnrollmentSchema, ClassPriceVersion, ClassPriceVersionDocument, ClassPriceVersionSchema, ScheduleVersion, ScheduleVersionDocument, ScheduleVersionSchema, }"
+        }
+      ],
+      "exports": [],
+      "classes": [],
+      "functions": [],
+      "types": [],
+      "objects": [],
+      "tests": [
+        {
+          "label": "Class price deletion with real isolated MongoDB",
+          "line": 24
+        },
+        {
+          "label": "removes the wrong version, restores the class, preserves money snapshots and allows re-entry",
+          "line": 100
+        },
+        {
+          "label": "keeps a later class price when removing an intermediate version and protects the initial price",
+          "line": 152
+        },
+        {
+          "label": "restores the removed version after a failed class update on standalone MongoDB",
+          "line": 181
+        }
+      ],
+      "routes": [],
+      "indexes": [],
+      "calls": [],
+      "headings": []
+    },
+    {
       "file": "edutrack_be/test/jest-e2e.json",
       "lines": 10,
       "sha256": "e5964a7412493afd594979b94374dd8e5fd87e96d23a514163bdb72198fda0ba",
@@ -27005,8 +27181,8 @@
     },
     {
       "file": "edutrack_fe/components/classes/class-tuition-tab.tsx",
-      "lines": 1181,
-      "sha256": "0abc60d735000fbd4ee1186f3f49a6ceea58093c6526445e18fbe68d962e5c60",
+      "lines": 1190,
+      "sha256": "6bf7902f147865687100f261718ea99350b6128db03dbe7b59498de805b02069",
       "imports": [
         {
           "from": "lucide-react",
@@ -27090,17 +27266,17 @@
         {
           "name": "ReceiptPreviewDialog",
           "signature": "ReceiptPreviewDialog({ html, onClose, }: { html: string; onClose: () => void; })",
-          "line": 1037
+          "line": 1046
         },
         {
           "name": "PriceSettingsPanel",
           "signature": "PriceSettingsPanel({ form, isLoading, makeupPrice, onChange, onSubmit, priceEffectiveFrom, regularPrice, }: { form: PriceFormState; isLoading: boolean; makeupPrice: number; onChange: (form: PriceFormState) => void; onSubmit: () => void; priceEffectiveFrom?: string | null; regularPrice: number; })",
-          "line": 1068
+          "line": 1077
         },
         {
           "name": "PriceDateField",
           "signature": "PriceDateField({ onChange, value, }: { onChange: (value: string) => void; value: string; })",
-          "line": 1153
+          "line": 1162
         }
       ],
       "types": [],
@@ -29115,12 +29291,12 @@
     },
     {
       "file": "edutrack_fe/components/classes/tuition/price-history-modal.tsx",
-      "lines": 126,
-      "sha256": "713dbce5c170ebe189d5b6fb9bb8d011e15d018e6277f825607275b620c3fb64",
+      "lines": 203,
+      "sha256": "948651f6eab1949da8719c2796387dfb2e4f33fd3252e31e010efb65cdcce60c",
       "imports": [
         {
           "from": "lucide-react",
-          "bindings": "{ Coins, RefreshCw }"
+          "bindings": "{ Coins, RefreshCw, Trash2 }"
         },
         {
           "from": "react",
@@ -29132,11 +29308,11 @@
         },
         {
           "from": "@/types/school",
-          "bindings": "type { ClassPriceHistoryEntry }"
+          "bindings": "type { Classroom, ClassPriceHistoryEntry }"
         },
         {
           "from": "../classroom-ui",
-          "bindings": "{ EmptyState, InlineLoading, Modal, SecondaryAction, }"
+          "bindings": "{ ConfirmDialog, EmptyState, InlineLoading, Modal, SecondaryAction, }"
         },
         {
           "from": "../classroom-utils",
@@ -29150,15 +29326,15 @@
       "exports": [
         {
           "name": "PriceHistoryModal",
-          "line": 20
+          "line": 21
         }
       ],
       "classes": [],
       "functions": [
         {
           "name": "PriceHistoryModal",
-          "signature": "PriceHistoryModal({ classId, className, onClose, }: { classId: string; className: string; onClose: () => void; })",
-          "line": 20
+          "signature": "PriceHistoryModal({ classId, className, onClose, onDeleted, }: { classId: string; className: string; onClose: () => void; onDeleted: (classroom: Classroom) => void; })",
+          "line": 21
         }
       ],
       "types": [],
@@ -29166,7 +29342,16 @@
       "tests": [],
       "routes": [],
       "indexes": [],
-      "calls": [],
+      "calls": [
+        {
+          "fn": "schoolApi.deleteClassPriceVersion",
+          "args": [
+            "classId",
+            "versionToDelete.id"
+          ],
+          "line": 46
+        }
+      ],
       "headings": []
     },
     {
@@ -34278,8 +34463,8 @@
     },
     {
       "file": "edutrack_fe/lib/api/school.ts",
-      "lines": 749,
-      "sha256": "a27df57d5355d719bf41cec409d1a800c84b1cd3d2fbbb7dfd6af15ef6cbdfb0",
+      "lines": 756,
+      "sha256": "acc30aecc44d459e96267d8bda67cbfd932dff526c8774af43ec526b87bd6a9d",
       "imports": [
         {
           "from": "@/lib/auth/token-storage",
@@ -34394,278 +34579,283 @@
               "signature": "getClassPriceHistory(classId: string)"
             },
             {
-              "name": "getClassSchedules",
+              "name": "deleteClassPriceVersion",
               "line": 200,
+              "signature": "deleteClassPriceVersion(classId: string, priceVersionId: string)"
+            },
+            {
+              "name": "getClassSchedules",
+              "line": 207,
               "signature": "getClassSchedules(classId: string)"
             },
             {
               "name": "saveFixedSchedule",
-              "line": 206,
+              "line": 213,
               "signature": "saveFixedSchedule(classId: string, payload: SaveFixedSchedulePayload)"
             },
             {
               "name": "previewSuspendFixedSchedule",
-              "line": 214,
+              "line": 221,
               "signature": "previewSuspendFixedSchedule(classId: string, payload: SuspendFixedSchedulePayload)"
             },
             {
               "name": "suspendFixedSchedule",
-              "line": 225,
+              "line": 232,
               "signature": "suspendFixedSchedule(classId: string, payload: SuspendFixedSchedulePayload)"
             },
             {
               "name": "resumeFixedSchedule",
-              "line": 233,
+              "line": 240,
               "signature": "resumeFixedSchedule(classId: string, payload: ResumeFixedSchedulePayload)"
             },
             {
               "name": "createTemporarySchedule",
-              "line": 241,
+              "line": 248,
               "signature": "createTemporarySchedule(classId: string, payload: CreateTemporarySchedulePayload)"
             },
             {
               "name": "updateTemporarySchedule",
-              "line": 255,
+              "line": 262,
               "signature": "updateTemporarySchedule(classId: string, scheduleId: string, payload: UpdateTemporarySchedulePayload)"
             },
             {
               "name": "revokeTemporarySchedule",
-              "line": 270,
+              "line": 277,
               "signature": "revokeTemporarySchedule(classId: string, scheduleId: string)"
             },
             {
               "name": "saveClassSessionContent",
-              "line": 280,
+              "line": 287,
               "signature": "saveClassSessionContent(classId: string, payload: SaveClassSessionContentPayload)"
             },
             {
               "name": "searchStudents",
-              "line": 294,
+              "line": 301,
               "signature": "searchStudents(search: string)"
             },
             {
               "name": "createStudent",
-              "line": 300,
+              "line": 307,
               "signature": "createStudent(payload: CreateStudentPayload)"
             },
             {
               "name": "updateStudent",
-              "line": 308,
+              "line": 315,
               "signature": "updateStudent(studentId: string, payload: UpdateStudentPayload)"
             },
             {
               "name": "deleteStudent",
-              "line": 316,
+              "line": 323,
               "signature": "deleteStudent(studentId: string, mode: DeleteStudentMode)"
             },
             {
               "name": "deleteStudents",
-              "line": 328,
+              "line": 335,
               "signature": "deleteStudents(studentIds: string[], mode: DeleteStudentMode)"
             },
             {
               "name": "uploadStudentAvatar",
-              "line": 336,
+              "line": 343,
               "signature": "uploadStudentAvatar(file: File)"
             },
             {
               "name": "enrollExistingStudent",
-              "line": 347,
+              "line": 354,
               "signature": "enrollExistingStudent(classId: string, studentId: string)"
             },
             {
               "name": "enrollExistingStudents",
-              "line": 355,
+              "line": 362,
               "signature": "enrollExistingStudents(classId: string, studentIds: string[])"
             },
             {
               "name": "createStudentAndEnroll",
-              "line": 366,
+              "line": 373,
               "signature": "createStudentAndEnroll(classId: string, payload: CreateStudentPayload)"
             },
             {
               "name": "removeStudentFromClass",
-              "line": 377,
+              "line": 384,
               "signature": "removeStudentFromClass(classId: string, studentId: string)"
             },
             {
               "name": "removeStudentsFromClass",
-              "line": 387,
+              "line": 394,
               "signature": "removeStudentsFromClass(classId: string, studentIds: string[])"
             },
             {
               "name": "updateStudentEnrollmentStatus",
-              "line": 398,
+              "line": 405,
               "signature": "updateStudentEnrollmentStatus(classId: string, studentId: string, payload: UpdateEnrollmentStatusPayload)"
             },
             {
               "name": "hardDeleteStudentFromClass",
-              "line": 406,
+              "line": 413,
               "signature": "hardDeleteStudentFromClass(classId: string, studentId: string)"
             },
             {
               "name": "getTeacherWeekSchedule",
-              "line": 413,
+              "line": 420,
               "signature": "getTeacherWeekSchedule(weekStart?: string)"
             },
             {
               "name": "getAttendance",
-              "line": 430,
+              "line": 437,
               "signature": "getAttendance(classId: string, date: string, startTime: string, endTime: string)"
             },
             {
               "name": "getAttendanceOverview",
-              "line": 450,
+              "line": 457,
               "signature": "getAttendanceOverview(classId: string)"
             },
             {
               "name": "takeAttendance",
-              "line": 457,
+              "line": 464,
               "signature": "takeAttendance(classId: string, payload: TakeAttendancePayload)"
             },
             {
               "name": "getAttendanceSheet",
-              "line": 465,
+              "line": 472,
               "signature": "getAttendanceSheet(classId: string)"
             },
             {
               "name": "takeAttendanceBatch",
-              "line": 472,
+              "line": 479,
               "signature": "takeAttendanceBatch(classId: string, payload: TakeAttendanceBatchPayload)"
             },
             {
               "name": "getExamSheet",
-              "line": 481,
+              "line": 488,
               "signature": "getExamSheet(classId: string)"
             },
             {
               "name": "createExam",
-              "line": 488,
+              "line": 495,
               "signature": "createExam(classId: string, payload: CreateExamPayload)"
             },
             {
               "name": "updateExam",
-              "line": 496,
+              "line": 503,
               "signature": "updateExam(classId: string, examId: string, payload: UpdateExamPayload)"
             },
             {
               "name": "deleteExam",
-              "line": 504,
+              "line": 511,
               "signature": "deleteExam(classId: string, examId: string)"
             },
             {
               "name": "uploadExamFile",
-              "line": 511,
+              "line": 518,
               "signature": "uploadExamFile(classId: string, file: File)"
             },
             {
               "name": "uploadExamEvidenceImage",
-              "line": 522,
+              "line": 529,
               "signature": "uploadExamEvidenceImage(classId: string, file: File)"
             },
             {
               "name": "takeExamScoresBatch",
-              "line": 533,
+              "line": 540,
               "signature": "takeExamScoresBatch(classId: string, payload: TakeExamScoresBatchPayload)"
             },
             {
               "name": "getBillingOverview",
-              "line": 541,
+              "line": 548,
               "signature": "getBillingOverview(classId: string, filters: { fromDate?: string; toDate?: string } = {})"
             },
             {
               "name": "getBillingCandidates",
-              "line": 553,
+              "line": 560,
               "signature": "getBillingCandidates(classId: string, studentId: string, filters: { fromDate?: string; toDate?: string } = {})"
             },
             {
               "name": "getStudentBillingOverview",
-              "line": 566,
+              "line": 573,
               "signature": "getStudentBillingOverview(studentId: string, filters: { classIds?: string[]; fromDate?: string; toDate?: string } = {})"
             },
             {
               "name": "getStudentBillingCandidates",
-              "line": 578,
+              "line": 585,
               "signature": "getStudentBillingCandidates(studentId: string, filters: { classIds?: string[]; fromDate?: string; toDate?: string } = {})"
             },
             {
               "name": "previewReceipt",
-              "line": 590,
+              "line": 597,
               "signature": "previewReceipt(classId: string, studentId: string, payload: IssueReceiptPayload)"
             },
             {
               "name": "issueReceipt",
-              "line": 605,
+              "line": 612,
               "signature": "issueReceipt(classId: string, studentId: string, payload: IssueReceiptPayload)"
             },
             {
               "name": "previewStudentReceipt",
-              "line": 616,
+              "line": 623,
               "signature": "previewStudentReceipt(studentId: string, payload: IssueReceiptPayload)"
             },
             {
               "name": "issueStudentReceipt",
-              "line": 627,
+              "line": 634,
               "signature": "issueStudentReceipt(studentId: string, payload: IssueReceiptPayload)"
             },
             {
               "name": "listReceipts",
-              "line": 635,
+              "line": 642,
               "signature": "listReceipts(filters: { classId?: string; studentId?: string; paymentStatus?: PaymentStatus; fromDate?: string; toDate?: string; } = {})"
             },
             {
               "name": "getReceiptDownload",
-              "line": 654,
+              "line": 661,
               "signature": "getReceiptDownload(receiptId: string): Promise<ReceiptDownloadResponse>"
             },
             {
               "name": "getReceiptDetail",
-              "line": 663,
+              "line": 670,
               "signature": "getReceiptDetail(receiptId: string)"
             },
             {
               "name": "downloadReceipts",
-              "line": 670,
+              "line": 677,
               "signature": "downloadReceipts(payload: ReceiptBulkDownloadPayload): Promise<ReceiptDownloadResponse>"
             },
             {
               "name": "retryReceiptPdf",
-              "line": 678,
+              "line": 685,
               "signature": "retryReceiptPdf(receiptId: string)"
             },
             {
               "name": "updateReceiptPayment",
-              "line": 685,
+              "line": 692,
               "signature": "updateReceiptPayment(receiptId: string, payload: UpdateReceiptPaymentPayload)"
             },
             {
               "name": "cancelReceipt",
-              "line": 696,
+              "line": 703,
               "signature": "cancelReceipt(receiptId: string)"
             },
             {
               "name": "uploadReceiptPaymentProof",
-              "line": 703,
+              "line": 710,
               "signature": "uploadReceiptPaymentProof(receiptId: string, file: File)"
             },
             {
               "name": "createAiScheduleSession",
-              "line": 719,
+              "line": 726,
               "signature": "createAiScheduleSession()"
             },
             {
               "name": "sendAiScheduleMessage",
-              "line": 726,
+              "line": 733,
               "signature": "sendAiScheduleMessage(sessionId: string, message: string)"
             },
             {
               "name": "listAiScheduleSessions",
-              "line": 734,
+              "line": 741,
               "signature": "listAiScheduleSessions()"
             },
             {
               "name": "getAiScheduleSession",
-              "line": 740,
+              "line": 747,
               "signature": "getAiScheduleSession(sessionId: string)"
             }
           ]
@@ -34790,10 +34980,18 @@
         {
           "fn": "apiRequest",
           "args": [
+            "`/classes/${classId}/price-history/${priceVersionId}`",
+            "{ method: \"DELETE\", token: getToken() }"
+          ],
+          "line": 201
+        },
+        {
+          "fn": "apiRequest",
+          "args": [
             "`/classes/${classId}/schedules`",
             "{ token: getToken(), }"
           ],
-          "line": 201
+          "line": 208
         },
         {
           "fn": "apiRequest",
@@ -34801,7 +34999,7 @@
             "`/classes/${classId}/schedules/fixed`",
             "{ method: \"POST\", token: getToken(), body: JSON.stringify(payload), }"
           ],
-          "line": 207
+          "line": 214
         },
         {
           "fn": "apiRequest",
@@ -34809,7 +35007,7 @@
             "`/classes/${classId}/schedules/fixed/suspend-preview`",
             "{ method: \"POST\", token: getToken(), body: JSON.stringify(payload), }"
           ],
-          "line": 215
+          "line": 222
         },
         {
           "fn": "apiRequest",
@@ -34817,7 +35015,7 @@
             "`/classes/${classId}/schedules/fixed/suspend`",
             "{ method: \"POST\", token: getToken(), body: JSON.stringify(payload), }"
           ],
-          "line": 226
+          "line": 233
         },
         {
           "fn": "apiRequest",
@@ -34825,7 +35023,7 @@
             "`/classes/${classId}/schedules/fixed/resume`",
             "{ method: \"POST\", token: getToken(), body: JSON.stringify(payload), }"
           ],
-          "line": 234
+          "line": 241
         },
         {
           "fn": "apiRequest",
@@ -34833,7 +35031,7 @@
             "`/classes/${classId}/schedules/temporary`",
             "{ method: \"POST\", token: getToken(), body: JSON.stringify(payload), }"
           ],
-          "line": 245
+          "line": 252
         },
         {
           "fn": "apiRequest",
@@ -34841,7 +35039,7 @@
             "`/classes/${classId}/schedules/temporary/${scheduleId}`",
             "{ method: \"PATCH\", token: getToken(), body: JSON.stringify(payload), }"
           ],
-          "line": 260
+          "line": 267
         },
         {
           "fn": "apiRequest",
@@ -34849,7 +35047,7 @@
             "`/classes/${classId}/schedules/temporary/${scheduleId}`",
             "{ method: \"DELETE\", token: getToken(), }"
           ],
-          "line": 271
+          "line": 278
         },
         {
           "fn": "apiRequest",
@@ -34857,7 +35055,7 @@
             "`/classes/${classId}/schedules/session-content`",
             "{ method: \"POST\", token: getToken(), body: JSON.stringify(payload), }"
           ],
-          "line": 284
+          "line": 291
         },
         {
           "fn": "apiRequest",
@@ -34865,7 +35063,7 @@
             "`/students${buildQuery({ limit: \"12\", search })}`",
             "{ token: getToken(), }"
           ],
-          "line": 295
+          "line": 302
         },
         {
           "fn": "apiRequest",
@@ -34873,7 +35071,7 @@
             "\"/students\"",
             "{ method: \"POST\", token: getToken(), body: JSON.stringify(payload), }"
           ],
-          "line": 301
+          "line": 308
         },
         {
           "fn": "apiRequest",
@@ -34881,7 +35079,7 @@
             "`/students/${studentId}`",
             "{ method: \"PATCH\", token: getToken(), body: JSON.stringify(payload), }"
           ],
-          "line": 309
+          "line": 316
         },
         {
           "fn": "apiRequest",
@@ -34889,7 +35087,7 @@
             "`/students/${studentId}?${params.toString()}`",
             "{ method: \"DELETE\", token: getToken(), }"
           ],
-          "line": 319
+          "line": 326
         },
         {
           "fn": "apiRequest",
@@ -34897,7 +35095,7 @@
             "\"/students/bulk-delete\"",
             "{ method: \"POST\", token: getToken(), body: JSON.stringify({ mode, studentIds }), }"
           ],
-          "line": 329
+          "line": 336
         },
         {
           "fn": "apiRequest",
@@ -34905,7 +35103,7 @@
             "\"/students/avatar\"",
             "{ method: \"POST\", token: getToken(), body: formData, }"
           ],
-          "line": 340
+          "line": 347
         },
         {
           "fn": "apiRequest",
@@ -34913,7 +35111,7 @@
             "`/classes/${classId}/students`",
             "{ method: \"POST\", token: getToken(), body: JSON.stringify({ studentId }), }"
           ],
-          "line": 348
+          "line": 355
         },
         {
           "fn": "apiRequest",
@@ -34921,7 +35119,7 @@
             "`/classes/${classId}/students/bulk`",
             "{ method: \"POST\", token: getToken(), body: JSON.stringify({ studentIds }), }"
           ],
-          "line": 356
+          "line": 363
         },
         {
           "fn": "apiRequest",
@@ -34929,7 +35127,7 @@
             "`/classes/${classId}/students/new`",
             "{ method: \"POST\", token: getToken(), body: JSON.stringify(payload), }"
           ],
-          "line": 367
+          "line": 374
         },
         {
           "fn": "apiRequest",
@@ -34937,7 +35135,7 @@
             "`/classes/${classId}/students/${studentId}`",
             "{ method: \"DELETE\", token: getToken(), }"
           ],
-          "line": 378
+          "line": 385
         },
         {
           "fn": "apiRequest",
@@ -34945,7 +35143,7 @@
             "`/classes/${classId}/students/bulk-remove`",
             "{ method: \"POST\", token: getToken(), body: JSON.stringify({ studentIds }), }"
           ],
-          "line": 388
+          "line": 395
         },
         {
           "fn": "apiRequest",
@@ -34953,7 +35151,7 @@
             "`/classes/${classId}/students/${studentId}/status`",
             "{ method: \"PATCH\", token: getToken(), body: JSON.stringify(payload), }"
           ],
-          "line": 399
+          "line": 406
         },
         {
           "fn": "apiRequest",
@@ -34961,7 +35159,7 @@
             "`/classes/${classId}/students/${studentId}/hard`",
             "{ method: \"DELETE\", token: getToken(), }"
           ],
-          "line": 407
+          "line": 414
         },
         {
           "fn": "apiRequest",
@@ -34969,7 +35167,7 @@
             "`/schedules/week${queryString ? `?${queryString}` : \"\"}`",
             "{ token: getToken(), }"
           ],
-          "line": 422
+          "line": 429
         },
         {
           "fn": "apiRequest",
@@ -34977,7 +35175,7 @@
             "`/classes/${classId}/attendance?${params.toString()}`",
             "{ token: getToken(), }"
           ],
-          "line": 442
+          "line": 449
         },
         {
           "fn": "apiRequest",
@@ -34985,7 +35183,7 @@
             "`/classes/${classId}/attendance-overview`",
             "{ method: \"GET\", token: getToken(), }"
           ],
-          "line": 451
+          "line": 458
         },
         {
           "fn": "apiRequest",
@@ -34993,7 +35191,7 @@
             "`/classes/${classId}/attendance`",
             "{ method: \"POST\", token: getToken(), body: JSON.stringify(payload), }"
           ],
-          "line": 458
+          "line": 465
         },
         {
           "fn": "apiRequest",
@@ -35001,7 +35199,7 @@
             "`/classes/${classId}/attendance-sheet`",
             "{ method: \"GET\", token: getToken(), }"
           ],
-          "line": 466
+          "line": 473
         },
         {
           "fn": "apiRequest",
@@ -35009,7 +35207,7 @@
             "`/classes/${classId}/attendance-batch`",
             "{ method: \"POST\", token: getToken(), body: JSON.stringify(payload), }"
           ],
-          "line": 473
+          "line": 480
         },
         {
           "fn": "apiRequest",
@@ -35017,7 +35215,7 @@
             "`/classes/${classId}/exam-sheet`",
             "{ method: \"GET\", token: getToken(), }"
           ],
-          "line": 482
+          "line": 489
         },
         {
           "fn": "apiRequest",
@@ -35025,7 +35223,7 @@
             "`/classes/${classId}/exams`",
             "{ method: \"POST\", token: getToken(), body: JSON.stringify(payload), }"
           ],
-          "line": 489
+          "line": 496
         },
         {
           "fn": "apiRequest",
@@ -35033,7 +35231,7 @@
             "`/classes/${classId}/exams/${examId}`",
             "{ method: \"PATCH\", token: getToken(), body: JSON.stringify(payload), }"
           ],
-          "line": 497
+          "line": 504
         },
         {
           "fn": "apiRequest",
@@ -35041,7 +35239,7 @@
             "`/classes/${classId}/exams/${examId}`",
             "{ method: \"DELETE\", token: getToken(), }"
           ],
-          "line": 505
+          "line": 512
         },
         {
           "fn": "apiRequest",
@@ -35049,7 +35247,7 @@
             "`/classes/${classId}/exams/file`",
             "{ method: \"POST\", token: getToken(), body: formData, }"
           ],
-          "line": 515
+          "line": 522
         },
         {
           "fn": "apiRequest",
@@ -35057,7 +35255,7 @@
             "`/classes/${classId}/exam-scores/evidence`",
             "{ method: \"POST\", token: getToken(), body: formData, }"
           ],
-          "line": 526
+          "line": 533
         },
         {
           "fn": "apiRequest",
@@ -35065,7 +35263,7 @@
             "`/classes/${classId}/exam-scores`",
             "{ method: \"POST\", token: getToken(), body: JSON.stringify(payload), }"
           ],
-          "line": 534
+          "line": 541
         },
         {
           "fn": "apiRequest",
@@ -35073,7 +35271,7 @@
             "`/classes/${classId}/billing/overview${buildQuery(filters)}`",
             "{ token: getToken(), }"
           ],
-          "line": 545
+          "line": 552
         },
         {
           "fn": "apiRequest",
@@ -35081,7 +35279,7 @@
             "`/classes/${classId}/students/${studentId}/billing-candidates${buildQuery(filters)}`",
             "{ token: getToken(), }"
           ],
-          "line": 558
+          "line": 565
         },
         {
           "fn": "apiRequest",
@@ -35089,7 +35287,7 @@
             "`/students/${studentId}/billing/overview${buildQuery(filters)}`",
             "{ token: getToken(), }"
           ],
-          "line": 570
+          "line": 577
         },
         {
           "fn": "apiRequest",
@@ -35097,7 +35295,7 @@
             "`/students/${studentId}/billing-candidates${buildQuery(filters)}`",
             "{ token: getToken(), }"
           ],
-          "line": 582
+          "line": 589
         },
         {
           "fn": "apiRequest",
@@ -35105,7 +35303,7 @@
             "`/classes/${classId}/students/${studentId}/receipts/preview`",
             "{ method: \"POST\", token: getToken(), body: JSON.stringify(payload), }"
           ],
-          "line": 595
+          "line": 602
         },
         {
           "fn": "apiRequest",
@@ -35113,7 +35311,7 @@
             "`/classes/${classId}/students/${studentId}/receipts`",
             "{ method: \"POST\", token: getToken(), body: JSON.stringify(payload), }"
           ],
-          "line": 606
+          "line": 613
         },
         {
           "fn": "apiRequest",
@@ -35121,7 +35319,7 @@
             "`/students/${studentId}/receipts/preview`",
             "{ method: \"POST\", token: getToken(), body: JSON.stringify(payload), }"
           ],
-          "line": 617
+          "line": 624
         },
         {
           "fn": "apiRequest",
@@ -35129,7 +35327,7 @@
             "`/students/${studentId}/receipts`",
             "{ method: \"POST\", token: getToken(), body: JSON.stringify(payload), }"
           ],
-          "line": 628
+          "line": 635
         },
         {
           "fn": "apiRequest",
@@ -35137,7 +35335,7 @@
             "`/receipts${buildQuery(filters)}`",
             "{ token: getToken(), }"
           ],
-          "line": 644
+          "line": 651
         },
         {
           "fn": "apiRequest",
@@ -35145,7 +35343,7 @@
             "`/receipts/${receiptId}`",
             "{ cache: \"no-store\", token: getToken(), }"
           ],
-          "line": 664
+          "line": 671
         },
         {
           "fn": "apiRequest",
@@ -35153,7 +35351,7 @@
             "`/receipts/${receiptId}/render-pdf`",
             "{ method: \"POST\", token: getToken(), }"
           ],
-          "line": 679
+          "line": 686
         },
         {
           "fn": "apiRequest",
@@ -35161,7 +35359,7 @@
             "`/receipts/${receiptId}/payment`",
             "{ method: \"PATCH\", token: getToken(), body: JSON.stringify(payload), }"
           ],
-          "line": 689
+          "line": 696
         },
         {
           "fn": "apiRequest",
@@ -35169,7 +35367,7 @@
             "`/receipts/${receiptId}`",
             "{ method: \"DELETE\", token: getToken(), }"
           ],
-          "line": 697
+          "line": 704
         },
         {
           "fn": "apiRequest",
@@ -35177,7 +35375,7 @@
             "`/receipts/${receiptId}/payment-proof`",
             "{ method: \"POST\", token: getToken(), body: formData, }"
           ],
-          "line": 707
+          "line": 714
         },
         {
           "fn": "apiRequest",
@@ -35185,7 +35383,7 @@
             "\"/ai/schedule-suggest\"",
             "{ method: \"POST\", token: getToken(), }"
           ],
-          "line": 720
+          "line": 727
         },
         {
           "fn": "apiRequest",
@@ -35193,7 +35391,7 @@
             "\"/ai/schedule-suggest/chat\"",
             "{ method: \"POST\", token: getToken(), body: JSON.stringify({ sessionId, message }), }"
           ],
-          "line": 727
+          "line": 734
         },
         {
           "fn": "apiRequest",
@@ -35201,7 +35399,7 @@
             "\"/ai/schedule-suggest/sessions\"",
             "{ token: getToken(), }"
           ],
-          "line": 735
+          "line": 742
         },
         {
           "fn": "apiRequest",
@@ -35209,7 +35407,7 @@
             "`/ai/schedule-suggest/sessions/${sessionId}`",
             "{ token: getToken(), }"
           ],
-          "line": 741
+          "line": 748
         }
       ],
       "headings": []
@@ -36521,6 +36719,43 @@
         {
           "label": "keeps entered content when creation fails and resets it when the teacher cancels",
           "line": 95
+        }
+      ],
+      "routes": [],
+      "indexes": [],
+      "calls": [],
+      "headings": []
+    },
+    {
+      "file": "edutrack_fe/tests/tuition-price-delete.spec.ts",
+      "lines": 223,
+      "sha256": "88e307a2e21c4019a01ca9f693d2d727409b9bfa24ca7e3e66dd7ed309f7f100",
+      "imports": [
+        {
+          "from": "@playwright/test",
+          "bindings": "{ expect, test, type Page }"
+        }
+      ],
+      "exports": [],
+      "classes": [],
+      "functions": [
+        {
+          "name": "setup",
+          "signature": "setup(page: Page, failure = { active: false })",
+          "line": 17
+        },
+        {
+          "name": "openHistory",
+          "signature": "openHistory(page: Page)",
+          "line": 101
+        }
+      ],
+      "types": [],
+      "objects": [],
+      "tests": [
+        {
+          "label": "keeps the price after a failed deletion and allows retrying",
+          "line": 197
         }
       ],
       "routes": [],

@@ -1,5 +1,6 @@
 import {
   BadRequestException,
+  ConflictException,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
@@ -2508,6 +2509,130 @@ export class ClassesService {
       effectiveFrom:
         version.effectiveFrom.getTime() === 0 ? null : version.effectiveFrom,
     }));
+  }
+
+  async deletePriceVersion(
+    teacherId: string,
+    classId: string,
+    priceVersionId: string,
+  ) {
+    const teacherObjectId = this.toObjectId(teacherId, 'teacherId');
+    const versionObjectId = this.toObjectId(priceVersionId, 'priceVersionId');
+    let classroom = await this.findClassForTeacherOrThrow(teacherId, classId);
+
+    const removeVersion = async (dbSession?: ClientSession) => {
+      const ownedClass = await this.findClassForTeacherOrThrow(
+        teacherId,
+        classId,
+        dbSession,
+      );
+      const filter = { teacherId: teacherObjectId, classId: ownedClass._id };
+      const versions = await this.classPriceVersionModel
+        .find(filter)
+        .sort({ effectiveFrom: -1 })
+        .session(dbSession ?? null)
+        .lean()
+        .exec();
+      const version = versions.find((item) => item._id.equals(versionObjectId));
+
+      if (!version) {
+        throw new NotFoundException('Không tìm thấy mức học phí.');
+      }
+
+      if (
+        version.effectiveFrom.getTime() === 0 ||
+        !versions.some((item) => item.effectiveFrom < version.effectiveFrom)
+      ) {
+        throw new BadRequestException(
+          'Không thể xóa giá ban đầu. Bạn có thể cập nhật lại giá theo ngày áp dụng.',
+        );
+      }
+
+      const replacement = versions.find(
+        (item) => !item._id.equals(versionObjectId),
+      )!;
+      const deleted = await this.classPriceVersionModel
+        .deleteOne({ ...filter, _id: versionObjectId }, { session: dbSession })
+        .exec();
+
+      if (deleted.deletedCount !== 1) {
+        throw new ConflictException(
+          'Mức học phí đã thay đổi. Vui lòng tải lại.',
+        );
+      }
+
+      try {
+        if (
+          ownedClass.priceEffectiveFrom?.getTime() !==
+          version.effectiveFrom.getTime()
+        ) {
+          return ownedClass;
+        }
+
+        const updated = await this.classModel
+          .findOneAndUpdate(
+            {
+              _id: ownedClass._id,
+              teacherId: teacherObjectId,
+              status: { $ne: ClassStatus.Archived },
+              priceEffectiveFrom: version.effectiveFrom,
+              regularPrice: ownedClass.regularPrice,
+              makeupPrice: ownedClass.makeupPrice,
+            },
+            {
+              $set: {
+                regularPrice: replacement.regularPrice,
+                makeupPrice: replacement.makeupPrice,
+                priceEffectiveFrom:
+                  replacement.effectiveFrom.getTime() === 0
+                    ? null
+                    : replacement.effectiveFrom,
+              },
+            },
+            { returnDocument: 'after', session: dbSession },
+          )
+          .exec();
+
+        if (!updated) {
+          throw new ConflictException(
+            'Mức học phí đã thay đổi. Vui lòng tải lại.',
+          );
+        }
+
+        return updated;
+      } catch (error) {
+        if (!dbSession) {
+          // Standalone MongoDB has no rollback: restore the removed version if
+          // restoring the class price fails, without overwriting another write.
+          await this.classPriceVersionModel
+            .updateOne(
+              { ...filter, effectiveFrom: version.effectiveFrom },
+              { $setOnInsert: version },
+              { upsert: true, timestamps: false },
+            )
+            .exec();
+        }
+        throw error;
+      }
+    };
+
+    const dbSession = await this.connection.startSession();
+    try {
+      await dbSession.withTransaction(async () => {
+        classroom = await removeVersion(dbSession);
+      });
+    } catch (error) {
+      if (!this.isTransactionUnsupportedError(error)) throw error;
+      classroom = await removeVersion();
+    } finally {
+      await dbSession.endSession();
+    }
+
+    return this.toClassResponse(
+      classroom,
+      await this.countActiveStudentsInClass(teacherObjectId, classroom._id),
+      await this.findLatestFixedSchedule(teacherObjectId, classroom._id),
+    );
   }
 
   private resolvePriceEffectiveFrom(value?: string) {

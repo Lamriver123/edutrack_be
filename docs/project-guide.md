@@ -626,6 +626,10 @@ TuitionEntry.amount là snapshot. Receipt lấy snapshot này; sửa giá Class 
 
 **Xem lịch sử mức giá, 09/10/2026:** `GET /api/classes/:classId/price-history` được bảo vệ bằng JWT và kiểm ownership/lớp chưa archived trước khi query `ClassPriceVersion` theo teacher + class, sắp xếp `effectiveFrom` giảm dần. Response chỉ gồm `id`, `regularPrice`, `makeupPrice`, `effectiveFrom`; baseline `Date(0)` trả ngày `null` để UI ghi **Giá ban đầu**. Lớp cũ chưa có version trả giá đang lưu trong Class cùng ngày áp dụng nếu có; GET không tạo baseline hay thay đổi dữ liệu. Đây là lịch sử các mức giá theo ngày áp dụng, không phải audit từng lần cập nhật: nhiều lần lưu cùng ngày vẫn theo cơ chế upsert version hiện có.
 
+**Xóa mức giá nhập sai, 26/11/2026:** Trong tab Học phí → Tùy chọn → Lịch sử học phí, nút **Xóa** mở xác nhận có ngày áp dụng và cả hai mức giá. `DELETE /api/classes/:classId/price-history/:priceVersionId` kiểm JWT, ownership/lớp chưa archived và version thuộc đúng teacher + class. Không xóa mức giá ban đầu, baseline hoặc giá duy nhất còn lại; có thể sửa chúng bằng cách cập nhật lại cùng ngày áp dụng. Khi xóa version đang được lưu trong Class, khôi phục giá và ngày của version còn lại mới nhất; xóa version trung gian không thay giá Class hiện tại. Response là ClassResponse để UI cập nhật ngay giá, form và dữ liệu học phí. Giá theo ngày học tiếp tục được tra từ các version còn lại; không tính lại TuitionEntry đã ghi nhận, không sửa Attendance hoặc snapshot Receipt đã phát hành.
+
+Thao tác xóa version và khôi phục giá Class dùng transaction khi MongoDB hỗ trợ. Với MongoDB standalone, fallback tuần tự và khôi phục version vừa xóa nếu cập nhật Class thất bại (upsert chỉ khi version chưa được tạo lại), không khẳng định atomicity giữa nhiều instance. Cập nhật Class có điều kiện theo giá/ngày vừa đọc để không ghi đè thay đổi đồng thời; nếu dữ liệu đổi, trả lỗi để tải lại. UI khóa thao tác trong lúc xóa, giữ danh sách và hiện lỗi khi thất bại; mở lại lịch sử luôn tải mới.
+
 ### 9.3 Save một buổi hoặc batch
 
 1. Validate class ownership, date/hours, các student IDs thuộc active enrollment và payload.
@@ -1158,6 +1162,7 @@ Mọi route dưới đây có prefix `/api`. Backend không có Swagger contract
 | Push | GET `/users/me/push-subscription/status`; POST/DELETE push-subscription; POST push-subscription/test |
 | Students | GET/POST `/students`; GET import-template; POST import/avatar/bulk-delete; PATCH/DELETE :studentId |
 | Classes | GET/POST `/classes`; POST image; GET/PATCH/DELETE :classId |
+| Class price history | GET `/classes/:classId/price-history`; DELETE `/classes/:classId/price-history/:priceVersionId` |
 | Class schedules | GET :classId/schedules; POST fixed, fixed/suspend-preview, fixed/suspend, fixed/resume, temporary, session-content; PATCH/DELETE temporary/:scheduleId |
 | Enrollment | POST :classId/students, students/bulk, students/new, students/bulk-remove; PATCH students/:studentId/status; DELETE students/:studentId hoặc students/:studentId/hard |
 | Attendance | GET attendance, attendance-sheet, attendance-overview; POST attendance hoặc attendance-batch |
@@ -1485,6 +1490,13 @@ Không coi các kết quả này là mới chạy lại sau mọi chỉnh sửa.
 - FE: **17 Node tests pass** cho session/access token/routing và push worker; **13 Playwright tests pass** cho nội dung lịch tạm, khôi phục lịch cố định và chọn mẫu hóa đơn. Playwright chạy trên production build local, API mocks, viewport desktop/mobile.
 - Chạy lại browser QA bộ lọc/lịch sử giá ở 1440px/390px và header lịch ở 320–1920px/container 680px: pass. Không ghi dữ liệu ứng dụng hoặc gửi push ra ngoài.
 - Production build BE/FE pass; lint toàn BE pass sau khi chuẩn hóa xuống dòng DTO push (không đổi logic). Lint toàn FE không có lỗi, còn 5 warning import chưa dùng có sẵn; FE build còn warning `metadataBase` hiện có. Chỉ mục/snapshot đã sinh lại và `--check` rỗng.
+
+### 18.14 Xác minh xóa mức học phí nhập sai ngày 26/11/2026
+
+- **20 unit tests pass**: `classes-price-delete`, `classes-price-history`, `classes-attendance-pricing`. Bao phủ ownership/ID sai/version khác lớp, giữ giá ban đầu/baseline/giá duy nhất, khôi phục giá/ngày, xóa giá trung gian, transaction session, standalone fallback, lỗi ghi và cập nhật Class đồng thời.
+- **3 MongoDB integration tests pass** trong `test/class-price-delete.integration-spec.ts`: MongoDB standalone tại `127.0.0.1:27017`, database `edutrack_price_test_<pid>_<uuid>` riêng được dọn sau suite; không đọc env hoặc dữ liệu ứng dụng. Xác minh dữ liệu Class/price history thật, xóa rồi nhập lại cùng ngày, bảo vệ ownership/giá ban đầu, giữ nguyên tuition/attendance/receipt mẫu và phục hồi version nếu ghi Class thất bại. Nhánh bù dữ liệu tắt automatic timestamps để giữ timestamps gốc, tránh xung đột `updatedAt` giữa `$set` và `$setOnInsert`. Chạy bằng `node node_modules/jest/bin/jest.js --runInBand --config test/jest-schedule-integration.json --testMatch '**/class-price-delete.integration-spec.ts'`; chưa kiểm rollback trên replica set thật.
+- **3 Playwright tests pass** trong `tuition-price-delete.spec.ts` với API mocks: desktop 1440px/mobile 390px, hủy xác nhận không gửi DELETE, xóa thành công cập nhật form/giá, mở lại lịch sử, nhập lại giá đúng, hiển thị lỗi và thử lại. Đã xem ảnh lịch sử và xác nhận xóa; modal không tràn ngang.
+- Production build BE/FE, TypeScript và lint file thay đổi pass. FE build còn cảnh báo `metadataBase` có sẵn. Guide, chỉ mục và source snapshot đã cập nhật; `project-index.cjs --check` không còn source thay đổi chưa ghi nhận.
 
 ## 19. Công thức thay đổi và các bất biến
 

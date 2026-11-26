@@ -92,6 +92,19 @@ export class ClassesController {
     return this.classesService.findPriceHistory(user.userId, classId);
   }
 
+  @Delete(':classId/price-history/:priceVersionId')
+  deletePriceVersion(
+    @CurrentUser() user: JwtUser,
+    @Param('classId') classId: string,
+    @Param('priceVersionId') priceVersionId: string,
+  ) {
+    return this.classesService.deletePriceVersion(
+      user.userId,
+      classId,
+      priceVersionId,
+    );
+  }
+
   @Patch(':classId')
   updateClass(
     @CurrentUser() user: JwtUser,
