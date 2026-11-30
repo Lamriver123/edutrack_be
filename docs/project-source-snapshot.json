@@ -1,8 +1,8 @@
 {
-  "surveyedAt": "2026-11-26",
+  "surveyedAt": "2026-11-30",
   "commits": {
     "backend": "f09b3d0631711e1ab46b0016f697df1cf6c892dc",
-    "frontend": "5f8bc09b92198c1cc2cbd81e2c6c83f68b94d4d0"
+    "frontend": "5e2b26b6bdec35d99ffddd8e9c7fe45a18f67711"
   },
   "files": [
     {
@@ -33800,8 +33800,8 @@
     },
     {
       "file": "edutrack_fe/lib/api/client.ts",
-      "lines": 331,
-      "sha256": "ac808affca115911f8e69ebc639818ec435839d3d53c86f1c5376ee00bc21392",
+      "lines": 420,
+      "sha256": "870d348a9c72af7b0730d85e2d3c636794e28c22a7b15f8b3ae94d601faa7567",
       "imports": [
         {
           "from": "@/types/auth",
@@ -33827,19 +33827,19 @@
         },
         {
           "name": "ApiBlobResponse",
-          "line": 30
+          "line": 35
         },
         {
           "name": "apiRequest",
-          "line": 39
+          "line": 94
         },
         {
           "name": "apiBlobRequest",
-          "line": 54
+          "line": 115
         },
         {
           "name": "refreshAuthSession",
-          "line": 248
+          "line": 337
         }
       ],
       "classes": [
@@ -33877,91 +33877,96 @@
       ],
       "functions": [
         {
+          "name": "withAuthSessionTimeout",
+          "signature": "withAuthSessionTimeout(work: (signal: AbortSignal) => Promise<T>, parentSignal?: AbortSignal | null)",
+          "line": 45
+        },
+        {
           "name": "apiRequest",
           "signature": "apiRequest(path: string, options: ApiRequestOptions = {})",
-          "line": 39
+          "line": 94
         },
         {
           "name": "apiBlobRequest",
           "signature": "apiBlobRequest(path: string, options: ApiRequestOptions = {}): Promise<ApiBlobResponse>",
-          "line": 54
+          "line": 115
         },
         {
           "name": "executeRequest",
           "signature": "executeRequest(path: string, options: ApiRequestOptions)",
-          "line": 77
+          "line": 138
         },
         {
           "name": "refreshSession",
           "signature": "refreshSession(observedAccessToken: string | null)",
-          "line": 155
+          "line": 221
         },
         {
           "name": "coordinateRefresh",
           "signature": "coordinateRefresh(observedAccessToken: string | null)",
-          "line": 169
+          "line": 233
         },
         {
           "name": "refreshOrReuseStoredSession",
-          "signature": "refreshOrReuseStoredSession(observedAccessToken: string | null)",
-          "line": 179
+          "signature": "refreshOrReuseStoredSession(observedAccessToken: string | null, signal: AbortSignal)",
+          "line": 256
         },
         {
           "name": "getStoredReplacementSession",
           "signature": "getStoredReplacementSession(observedAccessToken: string | null)",
-          "line": 191
+          "line": 272
         },
         {
           "name": "getRefreshedAccessToken",
           "signature": "getRefreshedAccessToken(session: AuthResponse, expectedUserId: string | null)",
-          "line": 207
+          "line": 288
         },
         {
           "name": "performRefreshSession",
-          "signature": "performRefreshSession(observedAccessToken: string | null)",
-          "line": 225
+          "signature": "performRefreshSession(observedAccessToken: string | null, signal: AbortSignal)",
+          "line": 306
         },
         {
           "name": "refreshAuthSession",
           "signature": "refreshAuthSession()",
-          "line": 248
+          "line": 337
         },
         {
           "name": "createSessionExpiredError",
           "signature": "createSessionExpiredError()",
-          "line": 258
+          "line": 347
         },
         {
           "name": "createSessionChangedError",
           "signature": "createSessionChangedError()",
-          "line": 270
+          "line": 359
         },
         {
           "name": "readResponsePayload",
           "signature": "readResponsePayload(response: Response)",
-          "line": 283
+          "line": 372
         },
         {
           "name": "throwApiError",
           "signature": "throwApiError(response: Response, payload: unknown): never",
-          "line": 298
+          "line": 387
         },
         {
           "name": "getFileNameFromContentDisposition",
           "signature": "getFileNameFromContentDisposition(value: string | null)",
-          "line": 314
+          "line": 403
         }
       ],
       "types": [
         {
           "name": "ApiRequestOptions",
-          "line": 25,
-          "definition": "type ApiRequestOptions = RequestInit & {\r\n  token?: string | null;\r\n  skipAuthRefresh?: boolean;\r\n};"
+          "line": 30,
+          "definition": "type ApiRequestOptions = RequestInit & {\n  token?: string | null;\n  skipAuthRefresh?: boolean;\n};"
         },
         {
           "name": "ApiBlobResponse",
-          "line": 30,
-          "definition": "export type ApiBlobResponse = {\r\n  blob: Blob;\r\n  contentType?: string;\r\n  fileName: string;\r\n};"
+          "line": 35,
+          "definition": "export type ApiBlobResponse = {\n  blob: Blob;\n  contentType?: string;\n  fileName: string;\n};"
         }
       ],
       "objects": [],
@@ -33970,20 +33975,25 @@
       "indexes": [],
       "calls": [
         {
+          "fn": "request",
+          "args": [],
+          "line": 112
+        },
+        {
           "fn": "fetch",
           "args": [
             "getApiRequestUrl(path)",
             "{ ...requestOptions, credentials: requestOptions.credentials ?? \"include\", headers, }"
           ],
-          "line": 117
+          "line": 180
         },
         {
           "fn": "fetch",
           "args": [
             "getApiRequestUrl(\"/auth/refresh\")",
-            "{ method: \"POST\", credentials: \"include\", }"
+            "{ method: \"POST\", credentials: \"include\", cache: \"no-store\", signal, }"
           ],
-          "line": 226
+          "line": 310
         }
       ],
       "headings": []
@@ -36539,8 +36549,8 @@
     },
     {
       "file": "edutrack_fe/tests/session-persistence.spec.ts",
-      "lines": 329,
-      "sha256": "d1113e919a7475a6becc5d55a722c562d6a5b03c02f60a1e3e36136cb74ec42f",
+      "lines": 559,
+      "sha256": "21fe1e3cd2b7df468de8d3c0fd72e0de32628c76d0fba22e50805da0690f30b3",
       "imports": [
         {
           "from": "@playwright/test",
@@ -36553,40 +36563,60 @@
         {
           "name": "seedSession",
           "signature": "seedSession(page: Page, accessToken = \"stored-access-token\")",
-          "line": 47
+          "line": 55
         },
         {
           "name": "fulfillDashboard",
           "signature": "fulfillDashboard(route: Route)",
-          "line": 57
+          "line": 65
         }
       ],
       "types": [],
       "objects": [],
       "tests": [
         {
+          "label": "a stalled refresh times out and can be retried without losing the stored token",
+          "line": 69
+        },
+        {
+          "label": "a stalled profile request falls back to the stored user without signing out",
+          "line": 108
+        },
+        {
+          "label": "a held refresh lock times out without bypassing it and can recover",
+          "line": 133
+        },
+        {
+          "label": "a late refresh body cannot overwrite the recovered session",
+          "line": 183
+        },
+        {
+          "label": "an expired refresh session clears old credentials and returns to login",
+          "line": 263
+        },
+        {
           "label": "reopening the installed app restores the stored session from the root URL",
-          "line": 61
+          "line": 293
         },
         {
           "label": "an expired access token uses one same-origin refresh and persists the rotated token",
-          "line": 109
+          "line": 341
         },
         {
           "label": "a temporary backend failure does not erase a locally stored session",
-          "line": 165
+          "line": 395
         },
         {
           "label": "a device without a session is sent to login",
-          "line": 201
+          "line": 431
         },
         {
           "label": "the login route shows the form immediately without an access token",
-          "line": 217
+          "line": 447
         },
         {
           "label": "the dashboard route still restores a valid refresh-cookie session",
-          "line": 275
+          "line": 505
         }
       ],
       "routes": [],

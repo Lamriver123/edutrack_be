@@ -2,9 +2,9 @@
 
 Sinh từ mã nguồn bằng node scripts/project-index.cjs trong backend. Đọc [project-guide.md](project-guide.md) trước, rồi tìm đúng đường dẫn hoặc symbol trong file này. Chỉ mục ghi cấu trúc tĩnh; kiểu trả về suy luận và nghiệp vụ cần đọc hướng dẫn hoặc method đích.
 
-Mốc sinh chỉ mục: 2026-11-26 (Việt Nam). Backend: f09b3d0631711e1ab46b0016f697df1cf6c892dc. Frontend: 5f8bc09b92198c1cc2cbd81e2c6c83f68b94d4d0.
+Mốc sinh chỉ mục: 2026-11-30 (Việt Nam). Backend: f09b3d0631711e1ab46b0016f697df1cf6c892dc. Frontend: 5e2b26b6bdec35d99ffddd8e9c7fe45a18f67711.
 
-Phạm vi: 387 file mã/cấu hình/style/tài nguyên văn bản, 76031 dòng. Loại trừ dependency, build/cache, log, credential JSON, .env runtime và dữ liệu backup; .env.example chỉ chứa mẫu cấu hình. Không đọc/ghi DB hoặc gọi dịch vụ ngoài.
+Phạm vi: 387 file mã/cấu hình/style/tài nguyên văn bản, 76350 dòng. Loại trừ dependency, build/cache, log, credential JSON, .env runtime và dữ liệu backup; .env.example chỉ chứa mẫu cấu hình. Không đọc/ghi DB hoặc gọi dịch vụ ngoài.
 
 ## Cách tra cứu
 
@@ -362,7 +362,7 @@ Phạm vi: 387 file mã/cấu hình/style/tài nguyên văn bản, 76031 dòng. 
 | [edutrack_fe/eslint.config.mjs](../../edutrack_fe/eslint.config.mjs) | 19 |  |
 | [edutrack_fe/hooks/use-push.ts](../../edutrack_fe/hooks/use-push.ts) | 229 | usePushNotifications |
 | [edutrack_fe/lib/api/auth.ts](../../edutrack_fe/lib/api/auth.ts) | 90 | authApi |
-| [edutrack_fe/lib/api/client.ts](../../edutrack_fe/lib/api/client.ts) | 331 | ApiError, apiRequest, apiBlobRequest, executeRequest, refreshSession, coordinateRefresh, refreshOrReuseStoredSession, getStoredReplacementSession, getRefreshedAccessToken, performRefreshSession, refreshAuthSession, createSessionExpiredError, createSessionChangedError, readResponsePayload, throwApiError, getFileNameFromContentDisposition, ApiBlobResponse |
+| [edutrack_fe/lib/api/client.ts](../../edutrack_fe/lib/api/client.ts) | 420 | ApiError, withAuthSessionTimeout, apiRequest, apiBlobRequest, executeRequest, refreshSession, coordinateRefresh, refreshOrReuseStoredSession, getStoredReplacementSession, getRefreshedAccessToken, performRefreshSession, refreshAuthSession, createSessionExpiredError, createSessionChangedError, readResponsePayload, throwApiError, getFileNameFromContentDisposition, ApiBlobResponse |
 | [edutrack_fe/lib/api/invoice-images.ts](../../edutrack_fe/lib/api/invoice-images.ts) | 29 | invoiceImagesApi |
 | [edutrack_fe/lib/api/invoice-template.ts](../../edutrack_fe/lib/api/invoice-template.ts) | 63 | invoiceTemplateApi |
 | [edutrack_fe/lib/api/profile.ts](../../edutrack_fe/lib/api/profile.ts) | 218 | getToken, pushRequest, refreshForBinaryRequest, readBinaryError, fetchPaymentQrBlob, profileApi |
@@ -395,7 +395,7 @@ Phạm vi: 387 file mã/cấu hình/style/tài nguyên văn bản, 76031 dòng. 
 | [edutrack_fe/tests/push-worker.test.mjs](../../edutrack_fe/tests/push-worker.test.mjs) | 111 | harness |
 | [edutrack_fe/tests/receipt-template-selection.spec.ts](../../edutrack_fe/tests/receipt-template-selection.spec.ts) | 261 | setup, chooseTemplate |
 | [edutrack_fe/tests/schedule-resume.spec.ts](../../edutrack_fe/tests/schedule-resume.spec.ts) | 130 | setup, editSlots, confirmEditedResume |
-| [edutrack_fe/tests/session-persistence.spec.ts](../../edutrack_fe/tests/session-persistence.spec.ts) | 329 | seedSession, fulfillDashboard |
+| [edutrack_fe/tests/session-persistence.spec.ts](../../edutrack_fe/tests/session-persistence.spec.ts) | 559 | seedSession, fulfillDashboard |
 | [edutrack_fe/tests/session-routing.test.mjs](../../edutrack_fe/tests/session-routing.test.mjs) | 60 |  |
 | [edutrack_fe/tests/temporary-schedule-content.spec.ts](../../edutrack_fe/tests/temporary-schedule-content.spec.ts) | 104 | setup, confirmCreation |
 | [edutrack_fe/tests/tuition-price-delete.spec.ts](../../edutrack_fe/tests/tuition-price-delete.spec.ts) | 228 | setup, openHistory |
@@ -8028,7 +8028,7 @@ API calls (trích tham số tĩnh, tối đa 180 ký tự/tham số):
 
 ### edutrack_fe/lib/api/client.ts
 
-[edutrack_fe/lib/api/client.ts](../../edutrack_fe/lib/api/client.ts) — 331 dòng.
+[edutrack_fe/lib/api/client.ts](../../edutrack_fe/lib/api/client.ts) — 420 dòng.
 
 Dependencies: `@/types/auth`, `@/lib/auth/access-token`, `@/lib/auth/token-storage`, `./url`.
 
@@ -8040,19 +8040,19 @@ Dependencies: `@/types/auth`, `@/lib/auth/access-token`, `@/lib/auth/token-stora
 | code | 13 | string (optional) |  |
 | details | 14 | unknown |  |
 
-Functions: `apiRequest(path: string, options: ApiRequestOptions = {})` (dòng 39); `apiBlobRequest(path: string, options: ApiRequestOptions = {}): Promise<ApiBlobResponse>` (dòng 54); `executeRequest(path: string, options: ApiRequestOptions)` (dòng 77); `refreshSession(observedAccessToken: string \| null)` (dòng 155); `coordinateRefresh(observedAccessToken: string \| null)` (dòng 169); `refreshOrReuseStoredSession(observedAccessToken: string \| null)` (dòng 179); `getStoredReplacementSession(observedAccessToken: string \| null)` (dòng 191); `getRefreshedAccessToken(session: AuthResponse, expectedUserId: string \| null)` (dòng 207); `performRefreshSession(observedAccessToken: string \| null)` (dòng 225); `refreshAuthSession()` (dòng 248); `createSessionExpiredError()` (dòng 258); `createSessionChangedError()` (dòng 270); `readResponsePayload(response: Response)` (dòng 283); `throwApiError(response: Response, payload: unknown): never` (dòng 298); `getFileNameFromContentDisposition(value: string \| null)` (dòng 314).
+Functions: `withAuthSessionTimeout(work: (signal: AbortSignal) => Promise<T>, parentSignal?: AbortSignal \| null)` (dòng 45); `apiRequest(path: string, options: ApiRequestOptions = {})` (dòng 94); `apiBlobRequest(path: string, options: ApiRequestOptions = {}): Promise<ApiBlobResponse>` (dòng 115); `executeRequest(path: string, options: ApiRequestOptions)` (dòng 138); `refreshSession(observedAccessToken: string \| null)` (dòng 221); `coordinateRefresh(observedAccessToken: string \| null)` (dòng 233); `refreshOrReuseStoredSession(observedAccessToken: string \| null, signal: AbortSignal)` (dòng 256); `getStoredReplacementSession(observedAccessToken: string \| null)` (dòng 272); `getRefreshedAccessToken(session: AuthResponse, expectedUserId: string \| null)` (dòng 288); `performRefreshSession(observedAccessToken: string \| null, signal: AbortSignal)` (dòng 306); `refreshAuthSession()` (dòng 337); `createSessionExpiredError()` (dòng 347); `createSessionChangedError()` (dòng 359); `readResponsePayload(response: Response)` (dòng 372); `throwApiError(response: Response, payload: unknown): never` (dòng 387); `getFileNameFromContentDisposition(value: string \| null)` (dòng 403).
 
-Exports: `ApiError` (11), `ApiBlobResponse` (30), `apiRequest` (39), `apiBlobRequest` (54), `refreshAuthSession` (248).
+Exports: `ApiError` (11), `ApiBlobResponse` (35), `apiRequest` (94), `apiBlobRequest` (115), `refreshAuthSession` (337).
 
 Type contracts / enum values (mã khai báo tại mốc khảo sát):
 
 ```typescript
-// line 25
+// line 30
 type ApiRequestOptions = RequestInit & {
   token?: string | null;
   skipAuthRefresh?: boolean;
 };
-// line 30
+// line 35
 export type ApiBlobResponse = {
   blob: Blob;
   contentType?: string;
@@ -8062,8 +8062,9 @@ export type ApiBlobResponse = {
 
 API calls (trích tham số tĩnh, tối đa 180 ký tự/tham số):
 
-- Dòng 117: `fetch(getApiRequestUrl(path), { ...requestOptions, credentials: requestOptions.credentials ?? "include", headers, })`
-- Dòng 226: `fetch(getApiRequestUrl("/auth/refresh"), { method: "POST", credentials: "include", })`
+- Dòng 112: `request()`
+- Dòng 180: `fetch(getApiRequestUrl(path), { ...requestOptions, credentials: requestOptions.credentials ?? "include", headers, })`
+- Dòng 310: `fetch(getApiRequestUrl("/auth/refresh"), { method: "POST", credentials: "include", cache: "no-store", signal, })`
 
 ### edutrack_fe/lib/api/invoice-images.ts
 
@@ -8572,20 +8573,25 @@ Test labels (khai báo, không phải kết quả thực thi):
 
 ### edutrack_fe/tests/session-persistence.spec.ts
 
-[edutrack_fe/tests/session-persistence.spec.ts](../../edutrack_fe/tests/session-persistence.spec.ts) — 329 dòng.
+[edutrack_fe/tests/session-persistence.spec.ts](../../edutrack_fe/tests/session-persistence.spec.ts) — 559 dòng.
 
 Dependencies: `@playwright/test`.
 
-Functions: `seedSession(page: Page, accessToken = "stored-access-token")` (dòng 47); `fulfillDashboard(route: Route)` (dòng 57).
+Functions: `seedSession(page: Page, accessToken = "stored-access-token")` (dòng 55); `fulfillDashboard(route: Route)` (dòng 65).
 
 Test labels (khai báo, không phải kết quả thực thi):
 
-- Dòng 61: reopening the installed app restores the stored session from the root URL
-- Dòng 109: an expired access token uses one same-origin refresh and persists the rotated token
-- Dòng 165: a temporary backend failure does not erase a locally stored session
-- Dòng 201: a device without a session is sent to login
-- Dòng 217: the login route shows the form immediately without an access token
-- Dòng 275: the dashboard route still restores a valid refresh-cookie session
+- Dòng 69: a stalled refresh times out and can be retried without losing the stored token
+- Dòng 108: a stalled profile request falls back to the stored user without signing out
+- Dòng 133: a held refresh lock times out without bypassing it and can recover
+- Dòng 183: a late refresh body cannot overwrite the recovered session
+- Dòng 263: an expired refresh session clears old credentials and returns to login
+- Dòng 293: reopening the installed app restores the stored session from the root URL
+- Dòng 341: an expired access token uses one same-origin refresh and persists the rotated token
+- Dòng 395: a temporary backend failure does not erase a locally stored session
+- Dòng 431: a device without a session is sent to login
+- Dòng 447: the login route shows the form immediately without an access token
+- Dòng 505: the dashboard route still restores a valid refresh-cookie session
 
 ### edutrack_fe/tests/session-routing.test.mjs
 

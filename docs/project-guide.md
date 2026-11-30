@@ -247,6 +247,8 @@ Chi tiết lớp dùng query để mở flow liên quan. Flow gộp hóa đơn t
 7. FormData để browser tự đặt multipart boundary; JSON dùng Content-Type phù hợp; `credentials: include`.
 8. Blob client đọc Content-Disposition, gồm UTF-8 filename. File PDF/ZIP được tải dưới quyền user, không chỉ mở URL public lấy từ state.
 
+**Chống treo khi mở lại phiên cũ, 30/11/2026:** `/auth/me` có giới hạn chờ **30 giây**, gồm refresh trước request và đọc response body. Refresh có deadline 30 giây riêng cho toàn bộ luồng chờ Web Lock → gửi POST → đọc JSON; callback giữ khóa cũng được hủy theo deadline để giải phóng khóa dù request/body không chịu hủy. Timeout trả `ApiError` 408 với code `AUTH_SESSION_TIMEOUT`, hủy request và lượt chờ khóa bằng AbortController, xóa shared refresh promise trong `finally` để lần thử tiếp theo chạy được. Không steal/bỏ qua khóa đang do tab khác giữ và không xóa phiên vì timeout. Kiểm tra signal sau các bước bất đồng bộ, trước ghi token hoặc expire session, để phản hồi đến muộn không ghi đè phiên vừa khôi phục. Refresh dùng `cache: no-store`; auth tiếp tục đi qua proxy cùng origin.
+
 `ApiError` mang HTTP status, code và details. Mảng validation messages được ghép thành thông báo. Khi thêm code lỗi machine-readable, cập nhật BE response và FE nhánh xử lý cùng nhau.
 
 ### 4.5 Storage và shell
@@ -264,6 +266,8 @@ Chi tiết lớp dùng query để mở flow liên quan. Flow gộp hóa đơn t
 Base64 của saved credentials có thể giải mã; đây **không phải hash/encryption**. Chi tiết cần xử lý ở mục 20.
 
 DashboardShell gọi me bằng token hoặc refresh khi thiếu; có thể dùng cached user khi API lỗi tạm thời. Chỉ lỗi auth xác định mới đưa về login. Token decode ở browser phục vụ expiry/identity routing, không thay thế xác minh chữ ký JWT của BE.
+
+Khi deadline khôi phục phiên hết, shell thoát loading: có cached user thì giữ giao diện phiên cục bộ theo cơ chế fallback hiện tại; không có cached user thì hiện màn hình lỗi có nút **Thử kết nối lại**. Refresh bị từ chối 401/403 vẫn chuyển về login và xóa phiên cũ. Không coi cached profile là bằng chứng xác thực cho API: backend vẫn kiểm token trên mọi request protected.
 
 ## 5. Database, quan hệ và index
 
@@ -1514,6 +1518,12 @@ Không coi các kết quả này là mới chạy lại sau mọi chỉnh sửa.
 
 - Đã bỏ icon lọc, form chọn ngày, nhãn khoảng ngày và state/query lọc chung của tab; khung **Học sinh cần xuất hóa đơn** giữ icon tải lại. Modal xuất hóa đơn vẫn có phần chọn kỳ riêng.
 - Browser QA với API mocks ở 1440px/390px/320px pass: khung không còn nút lọc/trường ngày, tải lại gửi request mới không có query ngày, bố cục không tràn ngang; đã xem ảnh mobile. FE lint file thay đổi, TypeScript và production build pass; cảnh báo `metadataBase` có sẵn. Guide và chỉ mục/snapshot đã cập nhật, `project-index.cjs --check` rỗng.
+
+### 18.18 Xác minh chống treo khôi phục phiên ngày 30/11/2026
+
+- Đã tái hiện **3 ca lỗi trước sửa** bằng Playwright: refresh không trả response, `/auth/me` bị treo với cached user và Web Lock bị tab khác giữ. Sau khi tua đồng hồ 31 giây, source cũ vẫn kẹt ở màn hình tải; source mới thoát chờ và có thể thử lại.
+- **11 Playwright session tests pass** trong `session-persistence.spec.ts`, gồm 5 ca mới: ba ca trên, response body refresh đến muộn không ghi đè token sau khi retry (mobile 390px), và refresh hết hạn chuyển về login/xóa phiên cũ. Giữ các regression mở lại PWA, refresh cùng origin/rotate một lần, lỗi 503 không xóa phiên, thiết bị chưa đăng nhập và login không tự refresh. Kiểm thử dùng API mocks và browser Web Locks thật, không đọc dữ liệu hay gọi auth production. Đã xem ảnh màn hình thử kết nối lại trên mobile.
+- **7 Node session tests pass**; FE TypeScript, lint hai file thay đổi và production build pass. Cảnh báo `metadataBase` có sẵn. Backend auth/service worker không đổi; cần triển khai frontend để áp dụng bản sửa trên Vercel/PWA. Guide và chỉ mục/snapshot đã cập nhật, `project-index.cjs --check` rỗng.
 
 ## 19. Công thức thay đổi và các bất biến
 
