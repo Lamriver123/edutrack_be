@@ -2,9 +2,9 @@
 
 Sinh từ mã nguồn bằng node scripts/project-index.cjs trong backend. Đọc [project-guide.md](project-guide.md) trước, rồi tìm đúng đường dẫn hoặc symbol trong file này. Chỉ mục ghi cấu trúc tĩnh; kiểu trả về suy luận và nghiệp vụ cần đọc hướng dẫn hoặc method đích.
 
-Mốc sinh chỉ mục: 2026-11-26 (Việt Nam). Backend: 7bcd3a80a0859c042b2c7a51fc0450ddddbc4eff. Frontend: e5fd3ca23f92239465e59d95e5d50aadfe9b5728.
+Mốc sinh chỉ mục: 2026-11-26 (Việt Nam). Backend: f09b3d0631711e1ab46b0016f697df1cf6c892dc. Frontend: 5f8bc09b92198c1cc2cbd81e2c6c83f68b94d4d0.
 
-Phạm vi: 388 file mã/cấu hình/style/tài nguyên văn bản, 76135 dòng. Loại trừ dependency, build/cache, log, credential JSON, .env runtime và dữ liệu backup; .env.example chỉ chứa mẫu cấu hình. Không đọc/ghi DB hoặc gọi dịch vụ ngoài.
+Phạm vi: 387 file mã/cấu hình/style/tài nguyên văn bản, 76031 dòng. Loại trừ dependency, build/cache, log, credential JSON, .env runtime và dữ liệu backup; .env.example chỉ chứa mẫu cấu hình. Không đọc/ghi DB hoặc gọi dịch vụ ngoài.
 
 ## Cách tra cứu
 
@@ -283,7 +283,7 @@ Phạm vi: 388 file mã/cấu hình/style/tài nguyên văn bản, 76135 dòng. 
 | [edutrack_fe/components/classes/class-schedule-parts.tsx](../../edutrack_fe/components/classes/class-schedule-parts.tsx) | 1508 | SummaryItem, CurrentFixedSchedule, WeekCalendar, DayHeader, PeriodHeader, CalendarCell, ScheduleEventCard, TemporarySchedulePanel, LessonAdjustmentControls, CalendarSkeleton, SelectField, DateField, TimeField, buildFixedFormFromSchedule, buildTemporaryFormFromSchedule, buildTemporaryFormFromEvent, validateFixedSchedule, buildTemporaryPayload, formatTemporarySchedule, getActionLabel, getTemporaryIcon, getEventStyle, getEventIcon, getEventLabel, formatTimeRange, getLessonContent, getCalendarCellKey, compareEventsByStartTime, getTimeOrderValue, getSessionPeriod, getSessionPeriodIcon, mapEventTypeToScheduleType, isStandaloneTemporaryAction, getTemporaryScheduleIdFromEvent, isTemporaryScheduleInWeek, buildWeekDays, formatDate, toDateInputValue, normalizeTimeInput, normalizeTimeOnBlur, getCurrentWeekStartKey, getWeekStartKey, addDaysToDateKey, isToday, parseVietnamDateKey, getVietnamDayOfWeek, toVietnamDateKey, addDays, getDayLabel, FixedScheduleForm, TemporaryScheduleForm, LessonContentForm, ScheduleConfirmAction, SelectOption, SessionPeriodValue, SchedulePeriod, emptySlot, initialFixedForm, initialTemporaryForm, initialLessonForm, dayOptions, actionOptions, calendarPeriods, unknownPeriod |
 | [edutrack_fe/components/classes/class-schedule-tab.module.css](../../edutrack_fe/components/classes/class-schedule-tab.module.css) | 1296 |  |
 | [edutrack_fe/components/classes/class-schedule-tab.tsx](../../edutrack_fe/components/classes/class-schedule-tab.tsx) | 1598 | ClassScheduleTab |
-| [edutrack_fe/components/classes/class-tuition-tab.tsx](../../edutrack_fe/components/classes/class-tuition-tab.tsx) | 1190 | downloadBlobFile, ClassTuitionTab, ReceiptPreviewDialog, PriceSettingsPanel, PriceDateField |
+| [edutrack_fe/components/classes/class-tuition-tab.tsx](../../edutrack_fe/components/classes/class-tuition-tab.tsx) | 1138 | downloadBlobFile, ClassTuitionTab, ReceiptPreviewDialog, PriceSettingsPanel, PriceDateField |
 | [edutrack_fe/components/classes/classroom-detail-page.tsx](../../edutrack_fe/components/classes/classroom-detail-page.tsx) | 529 | ClassroomDetailPage, buildClassFormFromClass, buildClassColorUsages |
 | [edutrack_fe/components/classes/classroom-detail-tabs.tsx](../../edutrack_fe/components/classes/classroom-detail-tabs.tsx) | 765 | ClassroomDetailTabs, StudentActionMenu, StudentsTab, StudentIdentity, FutureTab |
 | [edutrack_fe/components/classes/classroom-manager.module.css](../../edutrack_fe/components/classes/classroom-manager.module.css) | 1507 |  |
@@ -308,7 +308,6 @@ Phạm vi: 388 file mã/cấu hình/style/tài nguyên văn bản, 76135 dòng. 
 | [edutrack_fe/components/classes/tuition/receipt-dialogs.tsx](../../edutrack_fe/components/classes/tuition/receipt-dialogs.tsx) | 1115 | IssueReceiptModal, getReceiptPreviewLoadingHtml, getReceiptPreviewErrorHtml, PaymentModal, SelectField, CurrencyField, SummaryLine, StatusPill, getTuitionEntriesPeriod, getTuitionEntryLessonText, uniqueNonEmpty, toDateInputValue, buildPriceForm, formatDateInput, handleProofFile, formatDate, BillingFilterState, IssueFormState, PaymentFormState, PriceFormState, SelectOption, IssueMode, initialFilters, initialIssueForm, BULK_RECEIPT_DOWNLOAD_ID |
 | [edutrack_fe/components/classes/tuition/receipt-history.tsx](../../edutrack_fe/components/classes/tuition/receipt-history.tsx) | 609 | ReceiptHistory, ReceiptActions, SelectField, StatusPill, IconButton, getReceiptPeriodOptions, getReceiptPeriodSummary, getReceiptPeriodKey, toDateInputValue, formatDate, getPaymentLabel, getPaymentTone |
 | [edutrack_fe/components/classes/tuition/tuition-metric.tsx](../../edutrack_fe/components/classes/tuition/tuition-metric.tsx) | 66 | TuitionMetric |
-| [edutrack_fe/components/classes/tuition/tuition-options.tsx](../../edutrack_fe/components/classes/tuition/tuition-options.tsx) | 57 | TuitionOptions |
 | [edutrack_fe/components/classes/use-deferred-class-image-upload.ts](../../edutrack_fe/components/classes/use-deferred-class-image-upload.ts) | 95 | useDeferredClassImageUpload |
 | [edutrack_fe/components/classes/use-deferred-student-avatar-upload.ts](../../edutrack_fe/components/classes/use-deferred-student-avatar-upload.ts) | 79 | useDeferredStudentAvatarUpload |
 | [edutrack_fe/components/dashboard/dashboard-overview.tsx](../../edutrack_fe/components/dashboard/dashboard-overview.tsx) | 937 | DashboardOverview, StatsGrid, TodayLessonsPanel, TodayLessonItem, RevenuePanel, RevenueMetric, PendingPaymentsPanel, PendingPaymentItem, PanelHeader, StatusBadge, EmptyState, ErrorPanel, DashboardSkeleton, getLessonStatusTone, getPaymentLabel, getPaymentTone, formatDate, formatCurrentMonthLabel, getInitial |
@@ -399,7 +398,7 @@ Phạm vi: 388 file mã/cấu hình/style/tài nguyên văn bản, 76135 dòng. 
 | [edutrack_fe/tests/session-persistence.spec.ts](../../edutrack_fe/tests/session-persistence.spec.ts) | 329 | seedSession, fulfillDashboard |
 | [edutrack_fe/tests/session-routing.test.mjs](../../edutrack_fe/tests/session-routing.test.mjs) | 60 |  |
 | [edutrack_fe/tests/temporary-schedule-content.spec.ts](../../edutrack_fe/tests/temporary-schedule-content.spec.ts) | 104 | setup, confirmCreation |
-| [edutrack_fe/tests/tuition-price-delete.spec.ts](../../edutrack_fe/tests/tuition-price-delete.spec.ts) | 223 | setup, openHistory |
+| [edutrack_fe/tests/tuition-price-delete.spec.ts](../../edutrack_fe/tests/tuition-price-delete.spec.ts) | 228 | setup, openHistory |
 | [edutrack_fe/tsconfig.json](../../edutrack_fe/tsconfig.json) | 35 |  |
 | [edutrack_fe/types/auth.ts](../../edutrack_fe/types/auth.ts) | 70 | RegisterPayload, LoginPayload, VerifyOtpPayload, ForgotPasswordPayload, ResetPasswordPayload, ResendOtpPayload, ResendPasswordResetOtpPayload, AuthResponse, RegisterResponse, ResendOtpResponse, ForgotPasswordResponse, ResetPasswordResponse, LogoutResponse |
 | [edutrack_fe/types/invoice-template.ts](../../edutrack_fe/types/invoice-template.ts) | 45 | InvoiceTemplate, SaveInvoiceTemplate, TemplateSaveMode, InvoiceRegion, InvoiceRegionRegistry, InvoiceImage, InvoiceImagePage |
@@ -6580,33 +6579,33 @@ API calls (trích tham số tĩnh, tối đa 180 ký tự/tham số):
 
 ### edutrack_fe/components/classes/class-tuition-tab.tsx
 
-[edutrack_fe/components/classes/class-tuition-tab.tsx](../../edutrack_fe/components/classes/class-tuition-tab.tsx) — 1190 dòng.
+[edutrack_fe/components/classes/class-tuition-tab.tsx](../../edutrack_fe/components/classes/class-tuition-tab.tsx) — 1138 dòng.
 
-Dependencies: `lucide-react`, `react`, `@/lib/api/school`, `@/lib/files/open-pdf-in-new-tab`, `@/types/invoice-template`, `./tuition/receipt-history`, `./tuition/billing-student-list`, `./tuition/tuition-metric`, `./tuition/tuition-options`, `./tuition/price-history-modal`, `./tuition/receipt-dialogs`, `@/types/school`, `./classroom-utils`, `./classroom-ui`, `@/components/ui/notice-provider`.
+Dependencies: `lucide-react`, `react`, `@/lib/api/school`, `@/lib/files/open-pdf-in-new-tab`, `@/types/invoice-template`, `./tuition/receipt-history`, `./tuition/billing-student-list`, `./tuition/tuition-metric`, `./tuition/price-history-modal`, `./tuition/receipt-dialogs`, `@/types/school`, `./classroom-utils`, `./classroom-ui`, `@/components/ui/notice-provider`.
 
-Functions: `downloadBlobFile(blob: Blob, fileName: string, fallbackMimeType: string, extension: string)` (dòng 70); `ClassTuitionTab({ classroom, initialIssueMode = "class", initialIssueStudent, onClassUpdated, onInitialIssueHandled, }: { classroom: ClassroomDetail; initialIssueMode?: IssueMode; initialIssueStudent?: Student \| null; onClassUpdated?: (classroom: Classroom) => void; onInitialIssueHandled?: () => void; })` (dòng 97); `ReceiptPreviewDialog({ html, onClose, }: { html: string; onClose: () => void; })` (dòng 1046); `PriceSettingsPanel({ form, isLoading, makeupPrice, onChange, onSubmit, priceEffectiveFrom, regularPrice, }: { form: PriceFormState; isLoading: boolean; makeupPrice: number; onChange: (form: PriceFormState) => void; onSubmit: () => void; priceEffectiveFrom?: string \| null; regularPrice: number; })` (dòng 1077); `PriceDateField({ onChange, value, }: { onChange: (value: string) => void; value: string; })` (dòng 1162).
+Functions: `downloadBlobFile(blob: Blob, fileName: string, fallbackMimeType: string, extension: string)` (dòng 66); `ClassTuitionTab({ classroom, initialIssueMode = "class", initialIssueStudent, onClassUpdated, onInitialIssueHandled, }: { classroom: ClassroomDetail; initialIssueMode?: IssueMode; initialIssueStudent?: Student \| null; onClassUpdated?: (classroom: Classroom) => void; onInitialIssueHandled?: () => void; })` (dòng 93); `ReceiptPreviewDialog({ html, onClose, }: { html: string; onClose: () => void; })` (dòng 984); `PriceSettingsPanel({ form, isLoading, makeupPrice, onChange, onPriceHistory, onSubmit, priceEffectiveFrom, regularPrice, }: { form: PriceFormState; isLoading: boolean; makeupPrice: number; onChange: (form: PriceFormState) => void; onPriceHistory: () => void; onSubmit: () => void; priceEffectiveFrom?: string \| null; regularPrice: number; })` (dòng 1015); `PriceDateField({ onChange, value, }: { onChange: (value: string) => void; value: string; })` (dòng 1110).
 
-Exports: `ClassTuitionTab` (97).
+Exports: `ClassTuitionTab` (93).
 
 API calls (trích tham số tĩnh, tối đa 180 ký tự/tham số):
 
-- Dòng 163: `schoolApi.getBillingOverview(classroom.id, filters)`
-- Dòng 164: `schoolApi.listReceipts({ classId: classroom.id, fromDate: filters.fromDate \|\| undefined, toDate: filters.toDate \|\| undefined, })`
-- Dòng 298: `schoolApi.getStudentBillingOverview(student.id, candidateFilters)`
-- Dòng 313: `schoolApi.getStudentBillingCandidates(student.id, { ...candidateFilters, classIds: effectiveClassIds, })`
-- Dòng 323: `schoolApi.getBillingCandidates(classroom.id, student.id, candidateFilters)`
-- Dòng 391: `schoolApi.previewStudentReceipt(selectedStudent.id, payload)`
-- Dòng 392: `schoolApi.previewReceipt(classroom.id, selectedStudent.id, payload)`
-- Dòng 425: `schoolApi.issueStudentReceipt(selectedStudent.id, payload)`
-- Dòng 426: `schoolApi.issueReceipt(classroom.id, selectedStudent.id, payload)`
-- Dòng 499: `schoolApi.getReceiptDownload(receipt.id)`
-- Dòng 517: `schoolApi.getReceiptDownload(receipt.id)`
-- Dòng 537: `schoolApi.downloadReceipts({ receiptIds: selectedReceipts.map((receipt) => receipt.id), })`
-- Dòng 562: `schoolApi.retryReceiptPdf(receipt.id)`
-- Dòng 582: `schoolApi.cancelReceipt(receiptToCancel.id)`
-- Dòng 646: `schoolApi.uploadReceiptPaymentProof(paymentReceipt.id, paymentForm.proofFile)`
-- Dòng 652: `schoolApi.updateReceiptPayment(paymentReceipt.id, { paymentStatus: paymentForm.paymentStatus, paidAmount: paymentForm.paymentStatus === "partially_paid" ? parsedPaidAmount : undefined, paidAt: paymentForm.paymentStatus === "unpaid)`
-- Dòng 757: `schoolApi.updateClass(classroom.id, { regularPrice, makeupPrice, priceEffectiveFrom: priceForm.priceEffectiveFrom, })`
+- Dòng 157: `schoolApi.getBillingOverview(classroom.id)`
+- Dòng 158: `schoolApi.listReceipts({ classId: classroom.id, })`
+- Dòng 286: `schoolApi.getStudentBillingOverview(student.id, candidateFilters)`
+- Dòng 301: `schoolApi.getStudentBillingCandidates(student.id, { ...candidateFilters, classIds: effectiveClassIds, })`
+- Dòng 311: `schoolApi.getBillingCandidates(classroom.id, student.id, candidateFilters)`
+- Dòng 379: `schoolApi.previewStudentReceipt(selectedStudent.id, payload)`
+- Dòng 380: `schoolApi.previewReceipt(classroom.id, selectedStudent.id, payload)`
+- Dòng 413: `schoolApi.issueStudentReceipt(selectedStudent.id, payload)`
+- Dòng 414: `schoolApi.issueReceipt(classroom.id, selectedStudent.id, payload)`
+- Dòng 487: `schoolApi.getReceiptDownload(receipt.id)`
+- Dòng 505: `schoolApi.getReceiptDownload(receipt.id)`
+- Dòng 525: `schoolApi.downloadReceipts({ receiptIds: selectedReceipts.map((receipt) => receipt.id), })`
+- Dòng 550: `schoolApi.retryReceiptPdf(receipt.id)`
+- Dòng 570: `schoolApi.cancelReceipt(receiptToCancel.id)`
+- Dòng 634: `schoolApi.uploadReceiptPaymentProof(paymentReceipt.id, paymentForm.proofFile)`
+- Dòng 640: `schoolApi.updateReceiptPayment(paymentReceipt.id, { paymentStatus: paymentForm.paymentStatus, paidAmount: paymentForm.paymentStatus === "partially_paid" ? parsedPaidAmount : undefined, paidAt: paymentForm.paymentStatus === "unpaid)`
+- Dòng 745: `schoolApi.updateClass(classroom.id, { regularPrice, makeupPrice, priceEffectiveFrom: priceForm.priceEffectiveFrom, })`
 
 ### edutrack_fe/components/classes/classroom-detail-page.tsx
 
@@ -7096,16 +7095,6 @@ Type contracts / enum values (mã khai báo tại mốc khảo sát):
 // line 3
 type TuitionMetricTone = "primary" | "info" | "warning" | "success";
 ```
-
-### edutrack_fe/components/classes/tuition/tuition-options.tsx
-
-[edutrack_fe/components/classes/tuition/tuition-options.tsx](../../edutrack_fe/components/classes/tuition/tuition-options.tsx) — 57 dòng.
-
-Dependencies: `lucide-react`, `react`.
-
-Functions: `TuitionOptions({ onPriceHistory, }: { onPriceHistory: () => void; })` (dòng 6).
-
-Exports: `TuitionOptions` (6).
 
 ### edutrack_fe/components/classes/use-deferred-class-image-upload.ts
 
@@ -8625,7 +8614,7 @@ Test labels (khai báo, không phải kết quả thực thi):
 
 ### edutrack_fe/tests/tuition-price-delete.spec.ts
 
-[edutrack_fe/tests/tuition-price-delete.spec.ts](../../edutrack_fe/tests/tuition-price-delete.spec.ts) — 223 dòng.
+[edutrack_fe/tests/tuition-price-delete.spec.ts](../../edutrack_fe/tests/tuition-price-delete.spec.ts) — 228 dòng.
 
 Dependencies: `@playwright/test`.
 
@@ -8633,7 +8622,7 @@ Functions: `setup(page: Page, failure = { active: false })` (dòng 17); `openHis
 
 Test labels (khai báo, không phải kết quả thực thi):
 
-- Dòng 197: keeps the price after a failed deletion and allows retrying
+- Dòng 202: keeps the price after a failed deletion and allows retrying
 
 ### edutrack_fe/types/auth.ts
 

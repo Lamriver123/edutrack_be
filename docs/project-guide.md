@@ -626,7 +626,7 @@ TuitionEntry.amount là snapshot. Receipt lấy snapshot này; sửa giá Class 
 
 **Xem lịch sử mức giá, 09/10/2026:** `GET /api/classes/:classId/price-history` được bảo vệ bằng JWT và kiểm ownership/lớp chưa archived trước khi query `ClassPriceVersion` theo teacher + class, sắp xếp `effectiveFrom` giảm dần. Response chỉ gồm `id`, `regularPrice`, `makeupPrice`, `effectiveFrom`; baseline `Date(0)` trả ngày `null` để UI ghi **Giá ban đầu**. Lớp cũ chưa có version trả giá đang lưu trong Class cùng ngày áp dụng nếu có; GET không tạo baseline hay thay đổi dữ liệu. Đây là lịch sử các mức giá theo ngày áp dụng, không phải audit từng lần cập nhật: nhiều lần lưu cùng ngày vẫn theo cơ chế upsert version hiện có.
 
-**Xóa mức giá nhập sai, 26/11/2026:** Trong tab Học phí → Tùy chọn → Lịch sử học phí, nút **Xóa** mở xác nhận có ngày áp dụng và cả hai mức giá. `DELETE /api/classes/:classId/price-history/:priceVersionId` kiểm JWT, ownership/lớp chưa archived và version thuộc đúng teacher + class. Không xóa mức giá ban đầu, baseline hoặc giá duy nhất còn lại; có thể sửa chúng bằng cách cập nhật lại cùng ngày áp dụng. Khi xóa version đang được lưu trong Class, khôi phục giá và ngày của version còn lại mới nhất; xóa version trung gian không thay giá Class hiện tại. Response là ClassResponse để UI cập nhật ngay giá, form và dữ liệu học phí. Giá theo ngày học tiếp tục được tra từ các version còn lại; không tính lại TuitionEntry đã ghi nhận, không sửa Attendance hoặc snapshot Receipt đã phát hành.
+**Xóa mức giá nhập sai, 26/11/2026:** Trong tab Học phí → Cấu hình giá → Lịch sử học phí, nút **Xóa** mở xác nhận có ngày áp dụng và cả hai mức giá. `DELETE /api/classes/:classId/price-history/:priceVersionId` kiểm JWT, ownership/lớp chưa archived và version thuộc đúng teacher + class. Không xóa mức giá ban đầu, baseline hoặc giá duy nhất còn lại; có thể sửa chúng bằng cách cập nhật lại cùng ngày áp dụng. Khi xóa version đang được lưu trong Class, khôi phục giá và ngày của version còn lại mới nhất; xóa version trung gian không thay giá Class hiện tại. Response là ClassResponse để UI cập nhật ngay giá, form và dữ liệu học phí. Giá theo ngày học tiếp tục được tra từ các version còn lại; không tính lại TuitionEntry đã ghi nhận, không sửa Attendance hoặc snapshot Receipt đã phát hành.
 
 Thao tác xóa version và khôi phục giá Class dùng transaction khi MongoDB hỗ trợ. Với MongoDB standalone, fallback tuần tự và khôi phục version vừa xóa nếu cập nhật Class thất bại (upsert chỉ khi version chưa được tạo lại), không khẳng định atomicity giữa nhiều instance. Cập nhật Class có điều kiện theo giá/ngày vừa đọc để không ghi đè thay đổi đồng thời; nếu dữ liệu đổi, trả lỗi để tải lại. UI khóa thao tác trong lúc xóa, giữ danh sách và hiện lỗi khi thất bại; mở lại lịch sử luôn tải mới.
 
@@ -789,11 +789,11 @@ Payment state hiện là trạng thái hiện tại, không phải sổ giao d�
 
 ### 11.9 UI học phí
 
-`class-tuition-tab.tsx` quản lý overview/candidates/history, filter, selected student/class scope, xuất receipt, preview, comments, template, payment/proof, download/retry/cancel và giá theo ngày.
+`class-tuition-tab.tsx` quản lý overview/candidates/history, selected student/class scope, xuất receipt, preview, comments, template, payment/proof, download/retry/cancel và giá theo ngày.
 
 Presentation tách ở `tuition/billing-student-list.tsx`, `receipt-history.tsx`, `receipt-dialogs.tsx`, `tuition-metric.tsx`.
 
-**Thu gọn công cụ, 09/10/2026:** bộ lọc `Từ ngày`/`Đến ngày` mặc định ẩn, mở/đóng bằng nút **Lọc**; **Xóa bộ lọc** bỏ cả hai ngày. Khi đóng bộ lọc, khoảng ngày vẫn áp dụng và được hiển thị bằng nhãn tóm tắt trên toolbar; overview, lịch sử hóa đơn và form xuất hóa đơn vẫn dùng cùng filter state. Nút **Tải lại** luôn ở toolbar. **Tùy chọn → Lịch sử học phí** mở `tuition/price-history-modal.tsx`, chỉ tải API mức giá khi mở, có loading/error/retry, mở lại tải dữ liệu mới. Menu `tuition/tuition-options.tsx` đóng khi bấm ngoài hoặc Escape. Lịch sử hóa đơn hiện có vẫn ở phần riêng của tab; không đổi nghiệp vụ tính tiền/phát hành.
+**Công cụ học phí, cập nhật 26/11/2026:** Khung **Học sinh cần xuất hóa đơn** chỉ giữ icon **Tải lại dữ liệu học phí** ở góc phải tiêu đề, có tooltip và nhãn truy cập. Đã bỏ icon lọc, form lọc ngày, nhãn khoảng ngày và state lọc chung của tab. Overview và danh sách hóa đơn được tải không kèm `fromDate`/`toDate` ở cấp tab; giáo viên vẫn chọn kỳ trong modal xuất hóa đơn. Khung và icon giữ nguyên khi đang tải, chỉ thay phần danh sách bằng loading; icon tải lại xoay và bị khóa trong lúc tải để tránh gửi lặp. **Lịch sử học phí** nằm trực tiếp trong khung **Cấu hình giá**, cạnh nút **Cập nhật giá** (điều chỉnh 26/11/2026). Hai nút nằm cùng hàng trên desktop và xếp dọc toàn chiều rộng trên mobile. Ba trường giá thường, giá học kèm và ngày áp dụng nằm phía trên. Nút lịch sử mở `tuition/price-history-modal.tsx`, chỉ tải API mức giá khi mở, có loading/error/retry, mở lại tải dữ liệu mới. Đã bỏ menu Tùy chọn và component `tuition/tuition-options.tsx` khi menu không còn thao tác. Lịch sử hóa đơn hiện có vẫn ở phần riêng của tab; không đổi nghiệp vụ tính tiền/phát hành.
 
 Wizard chọn kỳ/lớp → chọn buổi (10 đầu/tất cả/từng buổi) → exam/remarks/comments/payment note → preview → confirm issue. templateRevision gửi theo preview khi template vẫn cùng ID để BE phát hiện bản mẫu vừa đổi.
 
@@ -1497,6 +1497,23 @@ Không coi các kết quả này là mới chạy lại sau mọi chỉnh sửa.
 - **3 MongoDB integration tests pass** trong `test/class-price-delete.integration-spec.ts`: MongoDB standalone tại `127.0.0.1:27017`, database `edutrack_price_test_<pid>_<uuid>` riêng được dọn sau suite; không đọc env hoặc dữ liệu ứng dụng. Xác minh dữ liệu Class/price history thật, xóa rồi nhập lại cùng ngày, bảo vệ ownership/giá ban đầu, giữ nguyên tuition/attendance/receipt mẫu và phục hồi version nếu ghi Class thất bại. Nhánh bù dữ liệu tắt automatic timestamps để giữ timestamps gốc, tránh xung đột `updatedAt` giữa `$set` và `$setOnInsert`. Chạy bằng `node node_modules/jest/bin/jest.js --runInBand --config test/jest-schedule-integration.json --testMatch '**/class-price-delete.integration-spec.ts'`; chưa kiểm rollback trên replica set thật.
 - **3 Playwright tests pass** trong `tuition-price-delete.spec.ts` với API mocks: desktop 1440px/mobile 390px, hủy xác nhận không gửi DELETE, xóa thành công cập nhật form/giá, mở lại lịch sử, nhập lại giá đúng, hiển thị lỗi và thử lại. Đã xem ảnh lịch sử và xác nhận xóa; modal không tràn ngang.
 - Production build BE/FE, TypeScript và lint file thay đổi pass. FE build còn cảnh báo `metadataBase` có sẵn. Guide, chỉ mục và source snapshot đã cập nhật; `project-index.cjs --check` không còn source thay đổi chưa ghi nhận.
+
+### 18.15 Xác minh vị trí lịch sử học phí ngày 26/11/2026
+
+- Nút **Lịch sử học phí** được đưa vào khung **Cấu hình giá**, cạnh **Cập nhật giá**; toolbar danh sách giữ **Lọc** và **Tải lại**. Đã bỏ component menu Tùy chọn không còn sử dụng.
+- **3 Playwright regression tests pass** trong `tuition-price-delete.spec.ts`, mở lịch sử trực tiếp từ khung cấu hình và kiểm tra luồng xem/xóa/hủy/thử lại/nhập lại giá ở 1440px và 390px. Đã xem ảnh desktop/mobile: ba trường nhập nằm trên, hai nút nằm dưới và xếp dọc toàn chiều rộng trên mobile.
+- FE TypeScript, lint file thay đổi và production build pass; cảnh báo `metadataBase` có sẵn. Guide và chỉ mục/snapshot đã cập nhật, `project-index.cjs --check` rỗng.
+
+### 18.16 Xác minh icon lọc/tải lại trong khung học sinh ngày 26/11/2026
+
+- Đưa hai nút lọc/tải lại vào góc phải tiêu đề **Học sinh cần xuất hóa đơn** dưới dạng icon 44px; bộ lọc ngày và tóm tắt khoảng ngày nằm trong cùng khung. Có tooltip, nhãn truy cập, trạng thái mở/đóng và màu khi bộ lọc đang áp dụng; icon tải lại xoay/khóa trong lúc tải. Khung và form lọc không bị tháo ra khi request đang chạy.
+- Browser QA với API mocks ở **1440px/390px/320px** pass: mở/đóng/giữ ngày/xóa lọc, gửi đúng `fromDate`/`toDate`, icon lọc phản ánh trạng thái, tải lại giữ header/icon trong lúc request chờ và trở lại khả dụng khi xong; khung không tràn ngang. Đã xem ảnh desktop và mobile khi mở/đóng bộ lọc.
+- **3 Playwright regression tests pass** cho luồng lịch sử/xóa/nhập lại giá. FE lint file thay đổi, TypeScript và production build pass; cảnh báo `metadataBase` có sẵn. Guide và chỉ mục/snapshot đã cập nhật, `project-index.cjs --check` rỗng.
+
+### 18.17 Xác minh bỏ lọc cấp tab học phí ngày 26/11/2026
+
+- Đã bỏ icon lọc, form chọn ngày, nhãn khoảng ngày và state/query lọc chung của tab; khung **Học sinh cần xuất hóa đơn** giữ icon tải lại. Modal xuất hóa đơn vẫn có phần chọn kỳ riêng.
+- Browser QA với API mocks ở 1440px/390px/320px pass: khung không còn nút lọc/trường ngày, tải lại gửi request mới không có query ngày, bố cục không tràn ngang; đã xem ảnh mobile. FE lint file thay đổi, TypeScript và production build pass; cảnh báo `metadataBase` có sẵn. Guide và chỉ mục/snapshot đã cập nhật, `project-index.cjs --check` rỗng.
 
 ## 19. Công thức thay đổi và các bất biến
 

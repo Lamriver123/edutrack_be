@@ -1,8 +1,8 @@
 {
   "surveyedAt": "2026-11-26",
   "commits": {
-    "backend": "7bcd3a80a0859c042b2c7a51fc0450ddddbc4eff",
-    "frontend": "e5fd3ca23f92239465e59d95e5d50aadfe9b5728"
+    "backend": "f09b3d0631711e1ab46b0016f697df1cf6c892dc",
+    "frontend": "5f8bc09b92198c1cc2cbd81e2c6c83f68b94d4d0"
   },
   "files": [
     {
@@ -27181,12 +27181,12 @@
     },
     {
       "file": "edutrack_fe/components/classes/class-tuition-tab.tsx",
-      "lines": 1190,
-      "sha256": "6bf7902f147865687100f261718ea99350b6128db03dbe7b59498de805b02069",
+      "lines": 1138,
+      "sha256": "2d607e76db465d5273cf44be6dfcd09aa8d2f08739c378877058a0a1544ffcf3",
       "imports": [
         {
           "from": "lucide-react",
-          "bindings": "{ CalendarDays, CheckCircle2, Coins, FileText, Filter, LoaderCircle, RefreshCw, Save, }"
+          "bindings": "{ CalendarDays, CheckCircle2, Coins, FileText, History, LoaderCircle, RefreshCw, Save, }"
         },
         {
           "from": "react",
@@ -27217,16 +27217,12 @@
           "bindings": "{ TuitionMetric }"
         },
         {
-          "from": "./tuition/tuition-options",
-          "bindings": "{ TuitionOptions }"
-        },
-        {
           "from": "./tuition/price-history-modal",
           "bindings": "{ PriceHistoryModal }"
         },
         {
           "from": "./tuition/receipt-dialogs",
-          "bindings": "{ BULK_RECEIPT_DOWNLOAD_ID, CurrencyField, IssueReceiptModal, PaymentModal, buildPriceForm, formatDateInput, getReceiptPreviewErrorHtml, getTuitionEntriesPeriod, initialFilters, initialIssueForm, toDateInputValue, type BillingFilterState, type IssueFormState, type IssueMode, type PaymentFormState, type PriceFormState, }"
+          "bindings": "{ BULK_RECEIPT_DOWNLOAD_ID, CurrencyField, IssueReceiptModal, PaymentModal, buildPriceForm, formatDateInput, getReceiptPreviewErrorHtml, getTuitionEntriesPeriod, initialIssueForm, toDateInputValue, type IssueFormState, type IssueMode, type PaymentFormState, type PriceFormState, }"
         },
         {
           "from": "@/types/school",
@@ -27238,7 +27234,7 @@
         },
         {
           "from": "./classroom-ui",
-          "bindings": "{ ConfirmDialog, InlineLoading, PrimaryAction, SecondaryAction, TextInput, }"
+          "bindings": "{ ConfirmDialog, InlineLoading, PrimaryAction, SecondaryAction, }"
         },
         {
           "from": "@/components/ui/notice-provider",
@@ -27248,7 +27244,7 @@
       "exports": [
         {
           "name": "ClassTuitionTab",
-          "line": 97
+          "line": 93
         }
       ],
       "classes": [],
@@ -27256,27 +27252,27 @@
         {
           "name": "downloadBlobFile",
           "signature": "downloadBlobFile(blob: Blob, fileName: string, fallbackMimeType: string, extension: string)",
-          "line": 70
+          "line": 66
         },
         {
           "name": "ClassTuitionTab",
           "signature": "ClassTuitionTab({ classroom, initialIssueMode = \"class\", initialIssueStudent, onClassUpdated, onInitialIssueHandled, }: { classroom: ClassroomDetail; initialIssueMode?: IssueMode; initialIssueStudent?: Student | null; onClassUpdated?: (classroom: Classroom) => void; onInitialIssueHandled?: () => void; })",
-          "line": 97
+          "line": 93
         },
         {
           "name": "ReceiptPreviewDialog",
           "signature": "ReceiptPreviewDialog({ html, onClose, }: { html: string; onClose: () => void; })",
-          "line": 1046
+          "line": 984
         },
         {
           "name": "PriceSettingsPanel",
-          "signature": "PriceSettingsPanel({ form, isLoading, makeupPrice, onChange, onSubmit, priceEffectiveFrom, regularPrice, }: { form: PriceFormState; isLoading: boolean; makeupPrice: number; onChange: (form: PriceFormState) => void; onSubmit: () => void; priceEffectiveFrom?: string | null; regularPrice: number; })",
-          "line": 1077
+          "signature": "PriceSettingsPanel({ form, isLoading, makeupPrice, onChange, onPriceHistory, onSubmit, priceEffectiveFrom, regularPrice, }: { form: PriceFormState; isLoading: boolean; makeupPrice: number; onChange: (form: PriceFormState) => void; onPriceHistory: () => void; onSubmit: () => void; priceEffectiveFrom?: string | null; regularPrice: number; })",
+          "line": 1015
         },
         {
           "name": "PriceDateField",
           "signature": "PriceDateField({ onChange, value, }: { onChange: (value: string) => void; value: string; })",
-          "line": 1162
+          "line": 1110
         }
       ],
       "types": [],
@@ -27288,17 +27284,16 @@
         {
           "fn": "schoolApi.getBillingOverview",
           "args": [
-            "classroom.id",
-            "filters"
+            "classroom.id"
           ],
-          "line": 163
+          "line": 157
         },
         {
           "fn": "schoolApi.listReceipts",
           "args": [
-            "{ classId: classroom.id, fromDate: filters.fromDate || undefined, toDate: filters.toDate || undefined, }"
+            "{ classId: classroom.id, }"
           ],
-          "line": 164
+          "line": 158
         },
         {
           "fn": "schoolApi.getStudentBillingOverview",
@@ -27306,7 +27301,7 @@
             "student.id",
             "candidateFilters"
           ],
-          "line": 298
+          "line": 286
         },
         {
           "fn": "schoolApi.getStudentBillingCandidates",
@@ -27314,7 +27309,7 @@
             "student.id",
             "{ ...candidateFilters, classIds: effectiveClassIds, }"
           ],
-          "line": 313
+          "line": 301
         },
         {
           "fn": "schoolApi.getBillingCandidates",
@@ -27323,7 +27318,7 @@
             "student.id",
             "candidateFilters"
           ],
-          "line": 323
+          "line": 311
         },
         {
           "fn": "schoolApi.previewStudentReceipt",
@@ -27331,7 +27326,7 @@
             "selectedStudent.id",
             "payload"
           ],
-          "line": 391
+          "line": 379
         },
         {
           "fn": "schoolApi.previewReceipt",
@@ -27340,7 +27335,7 @@
             "selectedStudent.id",
             "payload"
           ],
-          "line": 392
+          "line": 380
         },
         {
           "fn": "schoolApi.issueStudentReceipt",
@@ -27348,7 +27343,7 @@
             "selectedStudent.id",
             "payload"
           ],
-          "line": 425
+          "line": 413
         },
         {
           "fn": "schoolApi.issueReceipt",
@@ -27357,42 +27352,42 @@
             "selectedStudent.id",
             "payload"
           ],
-          "line": 426
+          "line": 414
         },
         {
           "fn": "schoolApi.getReceiptDownload",
           "args": [
             "receipt.id"
           ],
-          "line": 499
+          "line": 487
         },
         {
           "fn": "schoolApi.getReceiptDownload",
           "args": [
             "receipt.id"
           ],
-          "line": 517
+          "line": 505
         },
         {
           "fn": "schoolApi.downloadReceipts",
           "args": [
             "{ receiptIds: selectedReceipts.map((receipt) => receipt.id), }"
           ],
-          "line": 537
+          "line": 525
         },
         {
           "fn": "schoolApi.retryReceiptPdf",
           "args": [
             "receipt.id"
           ],
-          "line": 562
+          "line": 550
         },
         {
           "fn": "schoolApi.cancelReceipt",
           "args": [
             "receiptToCancel.id"
           ],
-          "line": 582
+          "line": 570
         },
         {
           "fn": "schoolApi.uploadReceiptPaymentProof",
@@ -27400,7 +27395,7 @@
             "paymentReceipt.id",
             "paymentForm.proofFile"
           ],
-          "line": 646
+          "line": 634
         },
         {
           "fn": "schoolApi.updateReceiptPayment",
@@ -27408,7 +27403,7 @@
             "paymentReceipt.id",
             "{ paymentStatus: paymentForm.paymentStatus, paidAmount: paymentForm.paymentStatus === \"partially_paid\" ? parsedPaidAmount : undefined, paidAt: paymentForm.paymentStatus === \"unpaid"
           ],
-          "line": 652
+          "line": 640
         },
         {
           "fn": "schoolApi.updateClass",
@@ -27416,7 +27411,7 @@
             "classroom.id",
             "{ regularPrice, makeupPrice, priceEffectiveFrom: priceForm.priceEffectiveFrom, }"
           ],
-          "line": 757
+          "line": 745
         }
       ],
       "headings": []
@@ -29748,42 +29743,6 @@
           "definition": "type TuitionMetricTone = \"primary\" | \"info\" | \"warning\" | \"success\";"
         }
       ],
-      "objects": [],
-      "tests": [],
-      "routes": [],
-      "indexes": [],
-      "calls": [],
-      "headings": []
-    },
-    {
-      "file": "edutrack_fe/components/classes/tuition/tuition-options.tsx",
-      "lines": 57,
-      "sha256": "e47a1e31c362dbd2a19ba7860bf86f76ed24fe5ee5606d27c601b089b77b12e3",
-      "imports": [
-        {
-          "from": "lucide-react",
-          "bindings": "{ ChevronDown, History, Settings2 }"
-        },
-        {
-          "from": "react",
-          "bindings": "{ useEffect, useRef }"
-        }
-      ],
-      "exports": [
-        {
-          "name": "TuitionOptions",
-          "line": 6
-        }
-      ],
-      "classes": [],
-      "functions": [
-        {
-          "name": "TuitionOptions",
-          "signature": "TuitionOptions({ onPriceHistory, }: { onPriceHistory: () => void; })",
-          "line": 6
-        }
-      ],
-      "types": [],
       "objects": [],
       "tests": [],
       "routes": [],
@@ -36728,8 +36687,8 @@
     },
     {
       "file": "edutrack_fe/tests/tuition-price-delete.spec.ts",
-      "lines": 223,
-      "sha256": "88e307a2e21c4019a01ca9f693d2d727409b9bfa24ca7e3e66dd7ed309f7f100",
+      "lines": 228,
+      "sha256": "7d74b2ecb890bd10d70d5d0985dfc3d84934b99ad37a9cd363271a6644bd1825",
       "imports": [
         {
           "from": "@playwright/test",
@@ -36755,7 +36714,7 @@
       "tests": [
         {
           "label": "keeps the price after a failed deletion and allows retrying",
-          "line": 197
+          "line": 202
         }
       ],
       "routes": [],
