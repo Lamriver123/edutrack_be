@@ -49,4 +49,11 @@ export class QueryStudentsDto {
   @Min(1)
   @Max(200)
   limit?: number = 20;
+
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @Min(0)
+  @Max(100000)
+  offset?: number = 0;
 }

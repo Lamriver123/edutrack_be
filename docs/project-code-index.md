@@ -2,9 +2,9 @@
 
 Sinh từ mã nguồn bằng node scripts/project-index.cjs trong backend. Đọc [project-guide.md](project-guide.md) trước, rồi tìm đúng đường dẫn hoặc symbol trong file này. Chỉ mục ghi cấu trúc tĩnh; kiểu trả về suy luận và nghiệp vụ cần đọc hướng dẫn hoặc method đích.
 
-Mốc sinh chỉ mục: 2026-11-30 (Việt Nam). Backend: f09b3d0631711e1ab46b0016f697df1cf6c892dc. Frontend: 5e2b26b6bdec35d99ffddd8e9c7fe45a18f67711.
+Mốc sinh chỉ mục: 2026-12-11 (Việt Nam). Backend: 9f92d4edb8f64452ee523808d691c301bd10d418. Frontend: ed3256040498e65aa255c3a783ec4ff02497b3c3.
 
-Phạm vi: 387 file mã/cấu hình/style/tài nguyên văn bản, 76350 dòng. Loại trừ dependency, build/cache, log, credential JSON, .env runtime và dữ liệu backup; .env.example chỉ chứa mẫu cấu hình. Không đọc/ghi DB hoặc gọi dịch vụ ngoài.
+Phạm vi: 399 file mã/cấu hình/style/tài nguyên văn bản, 78046 dòng. Loại trừ dependency, build/cache, log, credential JSON, .env runtime và dữ liệu backup; .env.example chỉ chứa mẫu cấu hình. Không đọc/ghi DB hoặc gọi dịch vụ ngoài.
 
 ## Cách tra cứu
 
@@ -98,9 +98,11 @@ Phạm vi: 387 file mã/cấu hình/style/tài nguyên văn bản, 76350 dòng. 
 | [edutrack_be/src/modules/classes/listeners/class-enrollment.listener.ts](../src/modules/classes/listeners/class-enrollment.listener.ts) | 53 | ClassEnrollmentListener |
 | [edutrack_be/src/modules/cloudinary/cloudinary.module.ts](../src/modules/cloudinary/cloudinary.module.ts) | 9 | CloudinaryModule |
 | [edutrack_be/src/modules/cloudinary/cloudinary.service.ts](../src/modules/cloudinary/cloudinary.service.ts) | 276 | CloudinaryService, UploadImageFile, CloudinaryUploadResponse |
+| [edutrack_be/src/modules/dashboard/dashboard-revenue.ts](../src/modules/dashboard/dashboard-revenue.ts) | 203 | normalizeMoney, statsGroup, buildDashboardRevenuePipeline, toDashboardRevenueSummary, DashboardRevenuePeriod, DashboardRevenueAggregate |
 | [edutrack_be/src/modules/dashboard/dashboard.controller.ts](../src/modules/dashboard/dashboard.controller.ts) | 17 | DashboardController |
 | [edutrack_be/src/modules/dashboard/dashboard.module.ts](../src/modules/dashboard/dashboard.module.ts) | 13 | DashboardModule |
-| [edutrack_be/src/modules/dashboard/dashboard.service.ts](../src/modules/dashboard/dashboard.service.ts) | 443 | DashboardService |
+| [edutrack_be/src/modules/dashboard/dashboard.service.spec.ts](../src/modules/dashboard/dashboard.service.spec.ts) | 101 | fixture |
+| [edutrack_be/src/modules/dashboard/dashboard.service.ts](../src/modules/dashboard/dashboard.service.ts) | 352 | DashboardService |
 | [edutrack_be/src/modules/invoice-template/constants/default-invoice-template.ts](../src/modules/invoice-template/constants/default-invoice-template.ts) | 36 | SYSTEM_INVOICE_TEMPLATE_ID, SYSTEM_INVOICE_TEMPLATE_VERSION, SYSTEM_INVOICE_TEMPLATE_HTML, SYSTEM_INVOICE_TEMPLATE_CSS, SYSTEM_INVOICE_TEMPLATE_EDITOR_DATA, SYSTEM_INVOICE_TEMPLATE |
 | [edutrack_be/src/modules/invoice-template/constants/invoice-fields.ts](../src/modules/invoice-template/constants/invoice-fields.ts) | 124 | InvoiceFieldFormatter, InvoiceDynamicField, INVOICE_DYNAMIC_FIELDS, INVOICE_DYNAMIC_FIELD_MAP |
 | [edutrack_be/src/modules/invoice-template/constants/invoice-regions.ts](../src/modules/invoice-template/constants/invoice-regions.ts) | 58 | invoiceRegionPlaceholder, INVOICE_REGIONS, InvoiceRegionKey, INVOICE_REGION_KEYS, INVOICE_REGION_CSS |
@@ -143,15 +145,18 @@ Phạm vi: 387 file mã/cấu hình/style/tài nguyên văn bản, 76350 dòng. 
 | [edutrack_be/src/modules/receipts/receipt-design.service.spec.ts](../src/modules/receipts/receipt-design.service.spec.ts) | 194 |  |
 | [edutrack_be/src/modules/receipts/receipt-design.service.ts](../src/modules/receipts/receipt-design.service.ts) | 153 | ReceiptDesignService, record |
 | [edutrack_be/src/modules/receipts/receipt-image-policy.ts](../src/modules/receipts/receipt-image-policy.ts) | 46 | receiptBuiltInImagePath, isReceiptCloudImage, isReceiptBrowserRequestAllowed, isAllowedHttpsHost |
+| [edutrack_be/src/modules/receipts/receipt-pdf-download.spec.ts](../src/modules/receipts/receipt-pdf-download.spec.ts) | 123 |  |
+| [edutrack_be/src/modules/receipts/receipt-pdf-download.ts](../src/modules/receipts/receipt-pdf-download.ts) | 107 | ReceiptPdfDownloadCache, isReceiptPdf, downloadStoredReceiptPdf |
 | [edutrack_be/src/modules/receipts/receipt-pdf.service.spec.ts](../src/modules/receipts/receipt-pdf.service.spec.ts) | 52 |  |
 | [edutrack_be/src/modules/receipts/receipt-pdf.service.ts](../src/modules/receipts/receipt-pdf.service.ts) | 1388 | ReceiptPdfService |
 | [edutrack_be/src/modules/receipts/receipt-template.layout.ts](../src/modules/receipts/receipt-template.layout.ts) | 66 | renderReceiptPage, commentCard, ReceiptPageContent |
 | [edutrack_be/src/modules/receipts/receipt-template.service.ts](../src/modules/receipts/receipt-template.service.ts) | 791 | ReceiptTemplateService, record |
 | [edutrack_be/src/modules/receipts/receipt-template.styles.ts](../src/modules/receipts/receipt-template.styles.ts) | 392 | RECEIPT_TEMPLATE_CSS |
+| [edutrack_be/src/modules/receipts/receipts-download.spec.ts](../src/modules/receipts/receipts-download.spec.ts) | 137 | fixture |
 | [edutrack_be/src/modules/receipts/receipts-template-flow.spec.ts](../src/modules/receipts/receipts-template-flow.spec.ts) | 232 |  |
 | [edutrack_be/src/modules/receipts/receipts.controller.ts](../src/modules/receipts/receipts.controller.ts) | 282 | ReceiptsController |
 | [edutrack_be/src/modules/receipts/receipts.module.ts](../src/modules/receipts/receipts.module.ts) | 31 | ReceiptsModule |
-| [edutrack_be/src/modules/receipts/receipts.service.ts](../src/modules/receipts/receipts.service.ts) | 2993 | ReceiptsService |
+| [edutrack_be/src/modules/receipts/receipts.service.ts](../src/modules/receipts/receipts.service.ts) | 3018 | ReceiptsService |
 | [edutrack_be/src/modules/schedules/dto/check-schedule.dto.ts](../src/modules/schedules/dto/check-schedule.dto.ts) | 71 | CheckFixedScheduleDto, CheckTemporaryScheduleDto, ScheduleAvailabilityDto |
 | [edutrack_be/src/modules/schedules/dto/query-teacher-week-schedule.dto.ts](../src/modules/schedules/dto/query-teacher-week-schedule.dto.ts) | 8 | QueryTeacherWeekScheduleDto |
 | [edutrack_be/src/modules/schedules/push-reminder-store.service.ts](../src/modules/schedules/push-reminder-store.service.ts) | 63 | PushReminderStore |
@@ -205,11 +210,12 @@ Phạm vi: 387 file mã/cấu hình/style/tài nguyên văn bản, 76350 dòng. 
 | [edutrack_be/src/modules/students/dto/bulk-delete-students.dto.ts](../src/modules/students/dto/bulk-delete-students.dto.ts) | 20 | BulkDeleteStudentsDto |
 | [edutrack_be/src/modules/students/dto/create-student.dto.ts](../src/modules/students/dto/create-student.dto.ts) | 86 | StudentParentDto, CreateStudentDto |
 | [edutrack_be/src/modules/students/dto/delete-student.dto.ts](../src/modules/students/dto/delete-student.dto.ts) | 13 | DeleteStudentDto, DeleteStudentMode |
-| [edutrack_be/src/modules/students/dto/query-students.dto.ts](../src/modules/students/dto/query-students.dto.ts) | 53 | QueryStudentsDto, STUDENT_SORT_FIELDS, SORT_ORDERS, StudentSortField, SortOrder |
+| [edutrack_be/src/modules/students/dto/query-students.dto.ts](../src/modules/students/dto/query-students.dto.ts) | 60 | QueryStudentsDto, STUDENT_SORT_FIELDS, SORT_ORDERS, StudentSortField, SortOrder |
 | [edutrack_be/src/modules/students/dto/update-student.dto.ts](../src/modules/students/dto/update-student.dto.ts) | 67 | UpdateStudentDto |
+| [edutrack_be/src/modules/students/students-pagination.spec.ts](../src/modules/students/students-pagination.spec.ts) | 75 |  |
 | [edutrack_be/src/modules/students/students.controller.ts](../src/modules/students/students.controller.ts) | 147 | StudentsController |
 | [edutrack_be/src/modules/students/students.module.ts](../src/modules/students/students.module.ts) | 14 | StudentsModule |
-| [edutrack_be/src/modules/students/students.service.ts](../src/modules/students/students.service.ts) | 1888 | StudentsService, StudentResponse, StudentImportError, StudentImportResult, StudentBulkDeleteError, StudentBulkDeleteResult, StudentImportFile |
+| [edutrack_be/src/modules/students/students.service.ts](../src/modules/students/students.service.ts) | 1889 | StudentsService, StudentResponse, StudentImportError, StudentImportResult, StudentBulkDeleteError, StudentBulkDeleteResult, StudentImportFile |
 | [edutrack_be/src/modules/users/bank-directory.service.spec.ts](../src/modules/users/bank-directory.service.spec.ts) | 202 |  |
 | [edutrack_be/src/modules/users/bank-directory.service.ts](../src/modules/users/bank-directory.service.ts) | 370 | BankDirectoryService, normalizeBank, isAllowedBankLogoUrl, isRecord, stringValue, maskAccountNumber, quotedLogValue, safeEndpoint, PaymentBank, BankAccountLookup |
 | [edutrack_be/src/modules/users/dto/change-password.dto.ts](../src/modules/users/dto/change-password.dto.ts) | 14 | ChangePasswordDto |
@@ -232,6 +238,7 @@ Phạm vi: 387 file mã/cấu hình/style/tài nguyên văn bản, 76350 dòng. 
 | [edutrack_be/src/modules/users/utils/vietqr-parser.ts](../src/modules/users/utils/vietqr-parser.ts) | 137 | parseVietQrPaymentInfo, parseVietQrQuickLink, normalizeAccountName, parseTlv, findField, VietQrPaymentInfo |
 | [edutrack_be/test/app.e2e-spec.ts](../test/app.e2e-spec.ts) | 30 |  |
 | [edutrack_be/test/class-price-delete.integration-spec.ts](../test/class-price-delete.integration-spec.ts) | 202 |  |
+| [edutrack_be/test/dashboard-revenue.integration-spec.ts](../test/dashboard-revenue.integration-spec.ts) | 248 | legacySummary |
 | [edutrack_be/test/jest-e2e.json](../test/jest-e2e.json) | 10 |  |
 | [edutrack_be/test/jest-push-integration.json](../test/jest-push-integration.json) | 23 |  |
 | [edutrack_be/test/jest-schedule-integration.json](../test/jest-schedule-integration.json) | 25 |  |
@@ -283,9 +290,9 @@ Phạm vi: 387 file mã/cấu hình/style/tài nguyên văn bản, 76350 dòng. 
 | [edutrack_fe/components/classes/class-schedule-parts.tsx](../../edutrack_fe/components/classes/class-schedule-parts.tsx) | 1508 | SummaryItem, CurrentFixedSchedule, WeekCalendar, DayHeader, PeriodHeader, CalendarCell, ScheduleEventCard, TemporarySchedulePanel, LessonAdjustmentControls, CalendarSkeleton, SelectField, DateField, TimeField, buildFixedFormFromSchedule, buildTemporaryFormFromSchedule, buildTemporaryFormFromEvent, validateFixedSchedule, buildTemporaryPayload, formatTemporarySchedule, getActionLabel, getTemporaryIcon, getEventStyle, getEventIcon, getEventLabel, formatTimeRange, getLessonContent, getCalendarCellKey, compareEventsByStartTime, getTimeOrderValue, getSessionPeriod, getSessionPeriodIcon, mapEventTypeToScheduleType, isStandaloneTemporaryAction, getTemporaryScheduleIdFromEvent, isTemporaryScheduleInWeek, buildWeekDays, formatDate, toDateInputValue, normalizeTimeInput, normalizeTimeOnBlur, getCurrentWeekStartKey, getWeekStartKey, addDaysToDateKey, isToday, parseVietnamDateKey, getVietnamDayOfWeek, toVietnamDateKey, addDays, getDayLabel, FixedScheduleForm, TemporaryScheduleForm, LessonContentForm, ScheduleConfirmAction, SelectOption, SessionPeriodValue, SchedulePeriod, emptySlot, initialFixedForm, initialTemporaryForm, initialLessonForm, dayOptions, actionOptions, calendarPeriods, unknownPeriod |
 | [edutrack_fe/components/classes/class-schedule-tab.module.css](../../edutrack_fe/components/classes/class-schedule-tab.module.css) | 1296 |  |
 | [edutrack_fe/components/classes/class-schedule-tab.tsx](../../edutrack_fe/components/classes/class-schedule-tab.tsx) | 1598 | ClassScheduleTab |
-| [edutrack_fe/components/classes/class-tuition-tab.tsx](../../edutrack_fe/components/classes/class-tuition-tab.tsx) | 1138 | downloadBlobFile, ClassTuitionTab, ReceiptPreviewDialog, PriceSettingsPanel, PriceDateField |
-| [edutrack_fe/components/classes/classroom-detail-page.tsx](../../edutrack_fe/components/classes/classroom-detail-page.tsx) | 529 | ClassroomDetailPage, buildClassFormFromClass, buildClassColorUsages |
-| [edutrack_fe/components/classes/classroom-detail-tabs.tsx](../../edutrack_fe/components/classes/classroom-detail-tabs.tsx) | 765 | ClassroomDetailTabs, StudentActionMenu, StudentsTab, StudentIdentity, FutureTab |
+| [edutrack_fe/components/classes/class-tuition-tab.tsx](../../edutrack_fe/components/classes/class-tuition-tab.tsx) | 1140 | downloadBlobFile, ClassTuitionTab, ReceiptPreviewDialog, PriceSettingsPanel, PriceDateField |
+| [edutrack_fe/components/classes/classroom-detail-page.tsx](../../edutrack_fe/components/classes/classroom-detail-page.tsx) | 546 | ClassroomDetailPage, buildClassFormFromClass, buildClassColorUsages |
+| [edutrack_fe/components/classes/classroom-detail-tabs.tsx](../../edutrack_fe/components/classes/classroom-detail-tabs.tsx) | 791 | ClassroomDetailTabs, StudentActionMenu, StudentsTab, StudentIdentity, FutureTab |
 | [edutrack_fe/components/classes/classroom-manager.module.css](../../edutrack_fe/components/classes/classroom-manager.module.css) | 1507 |  |
 | [edutrack_fe/components/classes/classroom-types.ts](../../edutrack_fe/components/classes/classroom-types.ts) | 125 | buildStudentPayload, buildStudentFormFromStudent, toDateInputValue, Notice, ClassFormState, StudentFormState, initialClassForm, initialStudentForm |
 | [edutrack_fe/components/classes/classroom-ui.tsx](../../edutrack_fe/components/classes/classroom-ui.tsx) | 400 | Modal, ConfirmDialog, NoticeBanner, getNoticeToastConfig, InlineLoading, EmptyState, TextInput, TextArea, PrimaryAction, SecondaryAction, StudentAvatar |
@@ -310,7 +317,7 @@ Phạm vi: 387 file mã/cấu hình/style/tài nguyên văn bản, 76350 dòng. 
 | [edutrack_fe/components/classes/tuition/tuition-metric.tsx](../../edutrack_fe/components/classes/tuition/tuition-metric.tsx) | 66 | TuitionMetric |
 | [edutrack_fe/components/classes/use-deferred-class-image-upload.ts](../../edutrack_fe/components/classes/use-deferred-class-image-upload.ts) | 95 | useDeferredClassImageUpload |
 | [edutrack_fe/components/classes/use-deferred-student-avatar-upload.ts](../../edutrack_fe/components/classes/use-deferred-student-avatar-upload.ts) | 79 | useDeferredStudentAvatarUpload |
-| [edutrack_fe/components/dashboard/dashboard-overview.tsx](../../edutrack_fe/components/dashboard/dashboard-overview.tsx) | 937 | DashboardOverview, StatsGrid, TodayLessonsPanel, TodayLessonItem, RevenuePanel, RevenueMetric, PendingPaymentsPanel, PendingPaymentItem, PanelHeader, StatusBadge, EmptyState, ErrorPanel, DashboardSkeleton, getLessonStatusTone, getPaymentLabel, getPaymentTone, formatDate, formatCurrentMonthLabel, getInitial |
+| [edutrack_fe/components/dashboard/dashboard-overview.tsx](../../edutrack_fe/components/dashboard/dashboard-overview.tsx) | 939 | DashboardOverview, StatsGrid, TodayLessonsPanel, TodayLessonItem, RevenuePanel, RevenueMetric, PendingPaymentsPanel, PendingPaymentItem, PanelHeader, StatusBadge, EmptyState, ErrorPanel, DashboardSkeleton, getLessonStatusTone, getPaymentLabel, getPaymentTone, formatDate, formatCurrentMonthLabel, getInitial |
 | [edutrack_fe/components/dashboard/dashboard-welcome-panel.tsx](../../edutrack_fe/components/dashboard/dashboard-welcome-panel.tsx) | 159 | WelcomePanel |
 | [edutrack_fe/components/dashboard/feature-placeholder.tsx](../../edutrack_fe/components/dashboard/feature-placeholder.tsx) | 50 | FeaturePlaceholder |
 | [edutrack_fe/components/dashboard/yearly-revenue-chart.tsx](../../edutrack_fe/components/dashboard/yearly-revenue-chart.tsx) | 297 | YearlyRevenueChart, getChartAxisMax, formatAxisMoney, formatCompactMoney, trimDecimal |
@@ -329,7 +336,7 @@ Phạm vi: 387 file mã/cấu hình/style/tài nguyên văn bản, 76350 dòng. 
 | [edutrack_fe/components/invoice-designer/property-panel.tsx](../../edutrack_fe/components/invoice-designer/property-panel.tsx) | 364 | PropertyPanel |
 | [edutrack_fe/components/invoice-designer/template-preview-dialog.tsx](../../edutrack_fe/components/invoice-designer/template-preview-dialog.tsx) | 54 | TemplatePreviewDialog |
 | [edutrack_fe/components/invoice-designer/use-invoice-designer.ts](../../edutrack_fe/components/invoice-designer/use-invoice-designer.ts) | 346 | errorMessage, sortTemplates, useInvoiceDesigner |
-| [edutrack_fe/components/layout/dashboard-shell.tsx](../../edutrack_fe/components/layout/dashboard-shell.tsx) | 813 | useDashboardUser, useDashboardSession, DashboardShell, MobileBottomNavigation, isUnauthorized, Sidebar, SidebarGroup, useScrollDirection, Header, formatHeaderDate |
+| [edutrack_fe/components/layout/dashboard-shell.tsx](../../edutrack_fe/components/layout/dashboard-shell.tsx) | 853 | useDashboardUser, useDashboardSession, DashboardShell, MobileBottomNavigation, isUnauthorized, Sidebar, SidebarGroup, useScrollDirection, Header, formatHeaderDate |
 | [edutrack_fe/components/media/media-history.tsx](../../edutrack_fe/components/media/media-history.tsx) | 118 | MediaHistory |
 | [edutrack_fe/components/media/media-trim-slider.tsx](../../edutrack_fe/components/media/media-trim-slider.tsx) | 110 | formatDuration, MediaTrimSlider |
 | [edutrack_fe/components/media/media-upload-board.tsx](../../edutrack_fe/components/media/media-upload-board.tsx) | 525 | formatFileSize, writeString, encodeWav, MediaUploadBoard |
@@ -344,8 +351,10 @@ Phạm vi: 387 file mã/cấu hình/style/tài nguyên văn bản, 76350 dòng. 
 | [edutrack_fe/components/public/information-page.tsx](../../edutrack_fe/components/public/information-page.tsx) | 25 | InformationPage |
 | [edutrack_fe/components/pwa/install-prompt.tsx](../../edutrack_fe/components/pwa/install-prompt.tsx) | 181 | PWAInstallPrompt |
 | [edutrack_fe/components/pwa/service-worker-registration.tsx](../../edutrack_fe/components/pwa/service-worker-registration.tsx) | 28 | ServiceWorkerRegistration |
+| [edutrack_fe/components/schedule/ai-schedule-chat-button.tsx](../../edutrack_fe/components/schedule/ai-schedule-chat-button.tsx) | 98 | AiScheduleChatButton |
+| [edutrack_fe/components/schedule/ai-schedule-chat-position.ts](../../edutrack_fe/components/schedule/ai-schedule-chat-position.ts) | 2 | fabPosition |
 | [edutrack_fe/components/schedule/ai-schedule-chat.module.css](../../edutrack_fe/components/schedule/ai-schedule-chat.module.css) | 611 |  |
-| [edutrack_fe/components/schedule/ai-schedule-chat.tsx](../../edutrack_fe/components/schedule/ai-schedule-chat.tsx) | 647 | AiScheduleChatButton, AiScheduleChat |
+| [edutrack_fe/components/schedule/ai-schedule-chat.tsx](../../edutrack_fe/components/schedule/ai-schedule-chat.tsx) | 556 | AiScheduleChat |
 | [edutrack_fe/components/schedule/schedule-availability-picker.tsx](../../edutrack_fe/components/schedule/schedule-availability-picker.tsx) | 197 | maskTime, ScheduleAvailabilityPicker |
 | [edutrack_fe/components/schedule/schedule-conflict-feedback.tsx](../../edutrack_fe/components/schedule/schedule-conflict-feedback.tsx) | 94 | useScheduleCheck, ScheduleConflictFeedback |
 | [edutrack_fe/components/schedule/schedule-planning.module.css](../../edutrack_fe/components/schedule/schedule-planning.module.css) | 177 |  |
@@ -354,7 +363,8 @@ Phạm vi: 387 file mã/cấu hình/style/tài nguyên văn bản, 76350 dòng. 
 | [edutrack_fe/components/schedule/teacher-schedule-calendar.tsx](../../edutrack_fe/components/schedule/teacher-schedule-calendar.tsx) | 394 | TeacherScheduleCalendar |
 | [edutrack_fe/components/schedule/teacher-schedule-parts.tsx](../../edutrack_fe/components/schedule/teacher-schedule-parts.tsx) | 1134 | SummaryItem, ClassLegend, WeekCalendar, DayHeader, PeriodHeader, CalendarCell, ScheduleEventCard, ScheduleEventModal, InfoBlock, DateField, TimeField, CalendarSkeleton, EmptyScheduleState, getEventStyle, getEventIcon, getEventLabel, formatTimeRange, getLessonContent, buildTemporaryFormFromEvent, buildTemporaryPayload, getTemporaryScheduleIdFromEvent, getCalendarCellKey, compareEventsByStartTime, getTimeOrderValue, getSessionPeriod, getSessionPeriodIcon, getSkeletonDays, getDayLabel, formatDate, getCurrentWeekStartKey, getWeekStartKey, addDaysToDateKey, isToday, parseVietnamDateKey, getVietnamDayOfWeek, toVietnamDateKey, addDays, normalizeTimeInput, normalizeTimeOnBlur, getErrorMessage, SessionPeriodValue, SchedulePeriod, calendarPeriods, unknownPeriod, TemporaryScheduleForm, initialTemporaryForm |
 | [edutrack_fe/components/students/student-directory-parts.tsx](../../edutrack_fe/components/students/student-directory-parts.tsx) | 472 | BulkStudentActionMenu, FilterSelect, ImportStudentsModal, ImportMetric, StudentDirectoryIdentity, buildStudentUpdatePayload, DeleteStudentModal |
-| [edutrack_fe/components/students/student-directory.tsx](../../edutrack_fe/components/students/student-directory.tsx) | 1182 | StudentDirectory, CompactMobileSelect |
+| [edutrack_fe/components/students/student-directory.tsx](../../edutrack_fe/components/students/student-directory.tsx) | 1208 | StudentDirectory, CompactMobileSelect |
+| [edutrack_fe/components/students/use-student-directory-data.ts](../../edutrack_fe/components/students/use-student-directory-data.ts) | 153 | useStudentDirectoryData |
 | [edutrack_fe/components/ui/form-field.tsx](../../edutrack_fe/components/ui/form-field.tsx) | 81 | FormField |
 | [edutrack_fe/components/ui/notice-provider.tsx](../../edutrack_fe/components/ui/notice-provider.tsx) | 158 | NoticeProvider, useNotice |
 | [edutrack_fe/components/ui/primary-button.tsx](../../edutrack_fe/components/ui/primary-button.tsx) | 43 | PrimaryButton |
@@ -366,11 +376,11 @@ Phạm vi: 387 file mã/cấu hình/style/tài nguyên văn bản, 76350 dòng. 
 | [edutrack_fe/lib/api/invoice-images.ts](../../edutrack_fe/lib/api/invoice-images.ts) | 29 | invoiceImagesApi |
 | [edutrack_fe/lib/api/invoice-template.ts](../../edutrack_fe/lib/api/invoice-template.ts) | 63 | invoiceTemplateApi |
 | [edutrack_fe/lib/api/profile.ts](../../edutrack_fe/lib/api/profile.ts) | 218 | getToken, pushRequest, refreshForBinaryRequest, readBinaryError, fetchPaymentQrBlob, profileApi |
-| [edutrack_fe/lib/api/school.ts](../../edutrack_fe/lib/api/school.ts) | 756 | getToken, buildQuery, schoolApi |
+| [edutrack_fe/lib/api/school.ts](../../edutrack_fe/lib/api/school.ts) | 770 | getToken, buildQuery, schoolApi |
 | [edutrack_fe/lib/api/url.ts](../../edutrack_fe/lib/api/url.ts) | 15 | getApiBaseUrl, getApiRequestUrl |
 | [edutrack_fe/lib/auth/access-token.ts](../../edutrack_fe/lib/auth/access-token.ts) | 55 | getAccessTokenPayload, getAccessTokenExpiresAt, getAccessTokenSubject, isAccessTokenExpired, shouldRefreshAccessToken |
 | [edutrack_fe/lib/auth/token-storage.ts](../../edutrack_fe/lib/auth/token-storage.ts) | 181 | removeSession, AUTH_ACCESS_TOKEN_STORAGE_KEY, AUTH_USER_STORAGE_KEY, AUTH_SESSION_EXPIRED_EVENT, AUTH_SESSION_CHANGED_EVENT, PendingOtpState, tokenStorage |
-| [edutrack_fe/lib/files/open-pdf-in-new-tab.ts](../../edutrack_fe/lib/files/open-pdf-in-new-tab.ts) | 33 | openPdfInNewTab |
+| [edutrack_fe/lib/files/open-pdf-in-new-tab.ts](../../edutrack_fe/lib/files/open-pdf-in-new-tab.ts) | 104 | openPdfInNewTab, showPdfStatus |
 | [edutrack_fe/lib/push/browser.ts](../../edutrack_fe/lib/push/browser.ts) | 56 | getPushDeviceType, supportsPush, pushSupportMessage, decodePublicKey, subscriptionMatchesKey, readyPushRegistration |
 | [edutrack_fe/next.config.ts](../../edutrack_fe/next.config.ts) | 45 | normalizeApiUrl |
 | [edutrack_fe/package.json](../../edutrack_fe/package.json) | 39 |  |
@@ -391,18 +401,20 @@ Phạm vi: 387 file mã/cấu hình/style/tài nguyên văn bản, 76350 dòng. 
 | [edutrack_fe/tests/attendance-reset.spec.ts](../../edutrack_fe/tests/attendance-reset.spec.ts) | 254 | setup |
 | [edutrack_fe/tests/class-color-suggestions.test.mjs](../../edutrack_fe/tests/class-color-suggestions.test.mjs) | 74 | getHslLightness |
 | [edutrack_fe/tests/invoice-designer.spec.ts](../../edutrack_fe/tests/invoice-designer.spec.ts) | 1083 | renderReceiptReference, mockApi, saveTemplate, openDesigner |
+| [edutrack_fe/tests/page-loading.spec.ts](../../edutrack_fe/tests/page-loading.spec.ts) | 137 | setup |
 | [edutrack_fe/tests/push-notifications.spec.ts](../../edutrack_fe/tests/push-notifications.spec.ts) | 258 | setup |
 | [edutrack_fe/tests/push-worker.test.mjs](../../edutrack_fe/tests/push-worker.test.mjs) | 111 | harness |
+| [edutrack_fe/tests/receipt-pdf-viewer.spec.ts](../../edutrack_fe/tests/receipt-pdf-viewer.spec.ts) | 170 | makePdf, setup, openPdf |
 | [edutrack_fe/tests/receipt-template-selection.spec.ts](../../edutrack_fe/tests/receipt-template-selection.spec.ts) | 261 | setup, chooseTemplate |
 | [edutrack_fe/tests/schedule-resume.spec.ts](../../edutrack_fe/tests/schedule-resume.spec.ts) | 130 | setup, editSlots, confirmEditedResume |
-| [edutrack_fe/tests/session-persistence.spec.ts](../../edutrack_fe/tests/session-persistence.spec.ts) | 559 | seedSession, fulfillDashboard |
+| [edutrack_fe/tests/session-persistence.spec.ts](../../edutrack_fe/tests/session-persistence.spec.ts) | 651 | seedSession, fulfillDashboard |
 | [edutrack_fe/tests/session-routing.test.mjs](../../edutrack_fe/tests/session-routing.test.mjs) | 60 |  |
 | [edutrack_fe/tests/temporary-schedule-content.spec.ts](../../edutrack_fe/tests/temporary-schedule-content.spec.ts) | 104 | setup, confirmCreation |
 | [edutrack_fe/tests/tuition-price-delete.spec.ts](../../edutrack_fe/tests/tuition-price-delete.spec.ts) | 228 | setup, openHistory |
 | [edutrack_fe/tsconfig.json](../../edutrack_fe/tsconfig.json) | 35 |  |
 | [edutrack_fe/types/auth.ts](../../edutrack_fe/types/auth.ts) | 70 | RegisterPayload, LoginPayload, VerifyOtpPayload, ForgotPasswordPayload, ResetPasswordPayload, ResendOtpPayload, ResendPasswordResetOtpPayload, AuthResponse, RegisterResponse, ResendOtpResponse, ForgotPasswordResponse, ResetPasswordResponse, LogoutResponse |
 | [edutrack_fe/types/invoice-template.ts](../../edutrack_fe/types/invoice-template.ts) | 45 | InvoiceTemplate, SaveInvoiceTemplate, TemplateSaveMode, InvoiceRegion, InvoiceRegionRegistry, InvoiceImage, InvoiceImagePage |
-| [edutrack_fe/types/school.ts](../../edutrack_fe/types/school.ts) | 823 | Gender, StudentStatus, ClassStatus, EnrollmentStatus, ClassScheduleSlot, ScheduleOverrideAction, SuspendFixedSchedulePayload, ResumeFixedSchedulePayload, UpdateEnrollmentStatusPayload, LatestFixedSchedule, ClassScheduleOverview, ClassTemporarySchedule, StudentParent, Student, CreateStudentPayload, UpdateStudentPayload, DeleteStudentMode, StudentBulkDeleteResult, StudentSortField, StudentSortOrder, StudentListFilters, StudentImportResult, Classroom, ClassroomDetail, ClassPriceHistoryEntry, CreateClassPayload, UpdateClassPayload, SaveFixedSchedulePayload, CreateTemporarySchedulePayload, UpdateTemporarySchedulePayload, ClassSessionScheduleType, SaveClassSessionContentPayload, ClassSessionContent, TeacherScheduleEventType, TeacherScheduleClass, TeacherScheduleDay, TeacherScheduleEvent, TeacherWeekSchedule, DashboardTodayLesson, DashboardRevenueStats, DashboardMonthlyRevenue, DashboardPendingPayment, DashboardOverviewData, ScheduleConflict, ScheduleConflictResult, ScheduleAvailabilityPayload, ScheduleTimeSlot, ScheduleAvailability, EnrollmentResponse, EnrollmentBulkResponse, RemoveStudentsBulkResponse, AttendanceStatus, AttendanceRecord, AttendanceResponse, TakeAttendanceRecordPayload, TakeAttendancePayload, TakeAttendanceBatchPayload, FlatAttendanceRecord, AttendanceSheetResponse, Exam, ExamScore, ExamSheetResponse, CreateExamPayload, UpdateExamPayload, TakeExamScoreEntry, TakeExamScoresBatchPayload, PaymentStatus, ReceiptPdfStatus, ReceiptScope, ReceiptTeacherSnapshot, ReceiptClassSnapshot, ReceiptStudentSnapshot, ReceiptSessionSnapshot, ReceiptExamSnapshot, ReceiptDetail, ReceiptListItem, BillingOverviewStudent, BillingOverview, StudentBillingOverviewClass, StudentBillingOverview, BillingClassSummary, BillingCandidates, IssueReceiptPayload, ReceiptPreviewResponse, FileDownloadResponse, ReceiptDownloadResponse, ReceiptBulkDownloadPayload, UpdateReceiptPaymentPayload, AiChatMessage, AiScheduleSessionResponse, AiChatResponse, AiSessionListItem, AiSessionDetail |
+| [edutrack_fe/types/school.ts](../../edutrack_fe/types/school.ts) | 824 | Gender, StudentStatus, ClassStatus, EnrollmentStatus, ClassScheduleSlot, ScheduleOverrideAction, SuspendFixedSchedulePayload, ResumeFixedSchedulePayload, UpdateEnrollmentStatusPayload, LatestFixedSchedule, ClassScheduleOverview, ClassTemporarySchedule, StudentParent, Student, CreateStudentPayload, UpdateStudentPayload, DeleteStudentMode, StudentBulkDeleteResult, StudentSortField, StudentSortOrder, StudentListFilters, StudentImportResult, Classroom, ClassroomDetail, ClassPriceHistoryEntry, CreateClassPayload, UpdateClassPayload, SaveFixedSchedulePayload, CreateTemporarySchedulePayload, UpdateTemporarySchedulePayload, ClassSessionScheduleType, SaveClassSessionContentPayload, ClassSessionContent, TeacherScheduleEventType, TeacherScheduleClass, TeacherScheduleDay, TeacherScheduleEvent, TeacherWeekSchedule, DashboardTodayLesson, DashboardRevenueStats, DashboardMonthlyRevenue, DashboardPendingPayment, DashboardOverviewData, ScheduleConflict, ScheduleConflictResult, ScheduleAvailabilityPayload, ScheduleTimeSlot, ScheduleAvailability, EnrollmentResponse, EnrollmentBulkResponse, RemoveStudentsBulkResponse, AttendanceStatus, AttendanceRecord, AttendanceResponse, TakeAttendanceRecordPayload, TakeAttendancePayload, TakeAttendanceBatchPayload, FlatAttendanceRecord, AttendanceSheetResponse, Exam, ExamScore, ExamSheetResponse, CreateExamPayload, UpdateExamPayload, TakeExamScoreEntry, TakeExamScoresBatchPayload, PaymentStatus, ReceiptPdfStatus, ReceiptScope, ReceiptTeacherSnapshot, ReceiptClassSnapshot, ReceiptStudentSnapshot, ReceiptSessionSnapshot, ReceiptExamSnapshot, ReceiptDetail, ReceiptListItem, BillingOverviewStudent, BillingOverview, StudentBillingOverviewClass, StudentBillingOverview, BillingClassSummary, BillingCandidates, IssueReceiptPayload, ReceiptPreviewResponse, FileDownloadResponse, ReceiptDownloadResponse, ReceiptBulkDownloadPayload, UpdateReceiptPaymentPayload, AiChatMessage, AiScheduleSessionResponse, AiChatResponse, AiSessionListItem, AiSessionDetail |
 | [edutrack_fe/types/user.ts](../../edutrack_fe/types/user.ts) | 77 | UserRole, PushDeviceType, PushDevice, PushStatus, PaymentBank, User, UpdateProfilePayload, PaymentQrUploadResponse, ChangePasswordPayload |
 
 ## API backend
@@ -2196,6 +2208,46 @@ API calls (trích tham số tĩnh, tối đa 180 ký tự/tham số):
 - Dòng 68: `fetch('https://api.cloudinary.com/v1_1/${cloudName}/image/destroy', { method: 'POST', body, signal: AbortSignal.timeout(30000) })`
 - Dòng 214: `fetch('https://api.cloudinary.com/v1_1/${cloudName}/${resourceType}/upload', { method: 'POST', body: formData, ...(options.timeoutMs ? { signal: AbortSignal.timeout(options.timeoutMs) } : {}), })`
 
+### edutrack_be/src/modules/dashboard/dashboard-revenue.ts
+
+[edutrack_be/src/modules/dashboard/dashboard-revenue.ts](../src/modules/dashboard/dashboard-revenue.ts) — 203 dòng.
+
+Dependencies: `mongoose`, `../school-management/enums`.
+
+Functions: `normalizeMoney(field: string)` (dòng 29); `statsGroup(): PipelineStage.Group` (dòng 58); `buildDashboardRevenuePipeline(teacherId: Types.ObjectId, period: DashboardRevenuePeriod): PipelineStage[]` (dòng 91); `toDashboardRevenueSummary(result: DashboardRevenueAggregate \| undefined, year: number)` (dòng 173).
+
+Exports: `DashboardRevenuePeriod` (15), `DashboardRevenueAggregate` (21), `buildDashboardRevenuePipeline` (91), `toDashboardRevenueSummary` (173).
+
+Type contracts / enum values (mã khai báo tại mốc khảo sát):
+
+```typescript
+// line 4
+type RevenueStats = {
+  issuedAmount: number;
+  paidAmount: number;
+  outstandingAmount: number;
+  paidReceiptCount: number;
+  pendingReceiptCount: number;
+  receiptCount: number;
+};
+// line 13
+type MonthlyTotal = { _id: number; amount: number };
+// line 15
+export type DashboardRevenuePeriod = {
+  year: number;
+  monthStartUtc: Date;
+  nextMonthStartUtc: Date;
+};
+// line 21
+export type DashboardRevenueAggregate = {
+  overall: RevenueStats[];
+  currentMonth: RevenueStats[];
+  monthlyIssued: MonthlyTotal[];
+  monthlyCollected: MonthlyTotal[];
+  collectedThisMonth: { amount: number }[];
+};
+```
+
 ### edutrack_be/src/modules/dashboard/dashboard.controller.ts
 
 [edutrack_be/src/modules/dashboard/dashboard.controller.ts](../src/modules/dashboard/dashboard.controller.ts) — 17 dòng.
@@ -2223,40 +2275,51 @@ Dependencies: `@nestjs/common`, `../school-management/school-management.module`,
 
 Exports: `DashboardModule` (7).
 
+### edutrack_be/src/modules/dashboard/dashboard.service.spec.ts
+
+[edutrack_be/src/modules/dashboard/dashboard.service.spec.ts](../src/modules/dashboard/dashboard.service.spec.ts) — 101 dòng.
+
+Dependencies: `@nestjs/common`, `mongoose`, `./dashboard.service`, `../school-management/enums`.
+
+Functions: `fixture()` (dòng 10).
+
+Test labels (khai báo, không phải kết quả thực thi):
+
+- Dòng 45: Dashboard summary data loading
+- Dòng 46: uses a teacher-scoped aggregation and only fetches at most eight pending receipts
+- Dòng 92: rejects invalid teacher IDs before querying data
+
 ### edutrack_be/src/modules/dashboard/dashboard.service.ts
 
-[edutrack_be/src/modules/dashboard/dashboard.service.ts](../src/modules/dashboard/dashboard.service.ts) — 443 dòng.
+[edutrack_be/src/modules/dashboard/dashboard.service.ts](../src/modules/dashboard/dashboard.service.ts) — 352 dòng.
 
-Dependencies: `@nestjs/common`, `@nestjs/mongoose`, `mongoose`, `../school-management/enums`, `../school-management/schemas`, `../schedules/schedules.service`.
+Dependencies: `@nestjs/common`, `@nestjs/mongoose`, `mongoose`, `../school-management/enums`, `../school-management/schemas`, `../schedules/schedules.service`, `./dashboard-revenue`.
 
-**DashboardService** (dòng 62) @Injectable()
+**DashboardService** (dòng 67) @Injectable()
 
 | Member | Dòng | Hợp đồng / loại | Validation / metadata |
 | --- | ---: | --- | --- |
-| getOverview | 76 | public getOverview(teacherIdStr: string) |  |
-| toTodayLesson | 188 | private toTodayLesson(event: TeacherScheduleEventResponse, currentMinutes: number) |  |
-| resolveLessonTitle | 200 | private resolveLessonTitle(event: TeacherScheduleEventResponse) |  |
-| resolveLessonStatus | 204 | private resolveLessonStatus(event: TeacherScheduleEventResponse, currentMinutes: number) |  |
-| resolveScheduleTypeLabel | 226 | private resolveScheduleTypeLabel(type: TeacherScheduleEventResponse['type']) |  |
-| buildRevenueStats | 250 | private buildRevenueStats(receipts: RevenueReceipt[]) |  |
-| sumPaidAmount | 285 | private sumPaidAmount(receipts: RevenueReceipt[]) |  |
-| buildMonthlyRevenue | 292 | private buildMonthlyRevenue(receipts: RevenueReceipt[], year: number) |  |
-| resolveReceiptPaidAmount | 324 | private resolveReceiptPaidAmount(receipt: RevenueReceipt) |  |
-| toPendingPaymentItem | 334 | private toPendingPaymentItem(receipt: PendingReceipt) |  |
-| getReceiptClassNames | 362 | private getReceiptClassNames(receipt: PendingReceipt) |  |
-| getReceiptClassColor | 371 | private getReceiptClassColor(receipt: PendingReceipt) |  |
-| uniqueNonEmpty | 378 | private uniqueNonEmpty(values: unknown[]) |  |
-| getVietnamNowContext | 393 | private getVietnamNowContext(now = new Date()) |  |
-| parseTimeToMinutes | 413 | private parseTimeToMinutes(time?: string) |  |
-| resolveMoney | 427 | private resolveMoney(value?: number) |  |
-| toObjectId | 435 | private toObjectId(value: string, fieldName: string) |  |
+| getOverview | 81 | public getOverview(teacherIdStr: string) |  |
+| toTodayLesson | 171 | private toTodayLesson(event: TeacherScheduleEventResponse, currentMinutes: number) |  |
+| resolveLessonTitle | 183 | private resolveLessonTitle(event: TeacherScheduleEventResponse) |  |
+| resolveLessonStatus | 187 | private resolveLessonStatus(event: TeacherScheduleEventResponse, currentMinutes: number) |  |
+| resolveScheduleTypeLabel | 209 | private resolveScheduleTypeLabel(type: TeacherScheduleEventResponse['type']) |  |
+| resolveReceiptPaidAmount | 233 | private resolveReceiptPaidAmount(receipt: RevenueReceipt) |  |
+| toPendingPaymentItem | 243 | private toPendingPaymentItem(receipt: PendingReceipt) |  |
+| getReceiptClassNames | 271 | private getReceiptClassNames(receipt: PendingReceipt) |  |
+| getReceiptClassColor | 280 | private getReceiptClassColor(receipt: PendingReceipt) |  |
+| uniqueNonEmpty | 287 | private uniqueNonEmpty(values: unknown[]) |  |
+| getVietnamNowContext | 302 | private getVietnamNowContext(now = new Date()) |  |
+| parseTimeToMinutes | 322 | private parseTimeToMinutes(time?: string) |  |
+| resolveMoney | 336 | private resolveMoney(value?: number) |  |
+| toObjectId | 344 | private toObjectId(value: string, fieldName: string) |  |
 
-Exports: `DashboardService` (62).
+Exports: `DashboardService` (67).
 
 Type contracts / enum values (mã khai báo tại mốc khảo sát):
 
 ```typescript
-// line 28
+// line 33
 type RevenueReceipt = {
   _id: Types.ObjectId;
   issuedAt?: Date;
@@ -2265,13 +2328,13 @@ type RevenueReceipt = {
   paymentStatus: PaymentStatus;
   totalAmount?: number;
 };
-// line 37
+// line 42
 type ReceiptClassSnapshotLite = {
   classId?: Types.ObjectId;
   className?: string;
   colorHex?: string;
 };
-// line 43
+// line 48
 type PendingReceipt = RevenueReceipt & {
   classId?: Types.ObjectId;
   classSnapshot?: ReceiptClassSnapshotLite;
@@ -3114,6 +3177,48 @@ Functions: `receiptBuiltInImagePath(value: string)` (dòng 8); `isReceiptCloudIm
 
 Exports: `receiptBuiltInImagePath` (8), `isReceiptCloudImage` (17), `isReceiptBrowserRequestAllowed` (21).
 
+### edutrack_be/src/modules/receipts/receipt-pdf-download.spec.ts
+
+[edutrack_be/src/modules/receipts/receipt-pdf-download.spec.ts](../src/modules/receipts/receipt-pdf-download.spec.ts) — 123 dòng.
+
+Dependencies: `./receipt-pdf-download`.
+
+Test labels (khai báo, không phải kết quả thực thi):
+
+- Dòng 9: stored receipt PDF download
+- Dòng 12: downloads an existing PDF with a deadline and without following redirects
+- Dòng 24: does not fetch an unsafe stored URL: %s
+- Dòng 38: rejects a successful non-PDF response instead of opening an empty viewer
+- Dòng 45: rejects an oversized file before buffering it
+- Dòng 54: also bounds streamed content when content-length is absent
+- Dòng 70: receipt PDF download cache
+- Dòng 73: coalesces concurrent loads and reuses successful bytes
+- Dòng 93: does not cache failed loads and allows retry
+- Dòng 104: expires entries after five minutes
+- Dòng 114: evicts old entries instead of retaining every invoice indefinitely
+
+### edutrack_be/src/modules/receipts/receipt-pdf-download.ts
+
+[edutrack_be/src/modules/receipts/receipt-pdf-download.ts](../src/modules/receipts/receipt-pdf-download.ts) — 107 dòng.
+
+**ReceiptPdfDownloadCache** (dòng 57)
+
+| Member | Dòng | Hợp đồng / loại | Validation / metadata |
+| --- | ---: | --- | --- |
+| entries | 58 | = new Map< string, { buffer: Buffer; expiresAt: number } >() |  |
+| pending | 62 | = new Map<string, Promise<Buffer>>() |  |
+| bytes | 63 | = 0 |  |
+| get | 65 | public get(key: string, load: () => Promise<Buffer>) |  |
+| remove | 101 | private remove(key: string) |  |
+
+Functions: `isReceiptPdf(buffer: Buffer)` (dòng 6); `downloadStoredReceiptPdf(value: string)` (dòng 10).
+
+Exports: `isReceiptPdf` (6), `downloadStoredReceiptPdf` (10), `ReceiptPdfDownloadCache` (57).
+
+API calls (trích tham số tĩnh, tối đa 180 ký tự/tham số):
+
+- Dòng 23: `fetch(url, { signal: AbortSignal.timeout(10_000), redirect: 'error', })`
+
 ### edutrack_be/src/modules/receipts/receipt-pdf.service.spec.ts
 
 [edutrack_be/src/modules/receipts/receipt-pdf.service.spec.ts](../src/modules/receipts/receipt-pdf.service.spec.ts) — 52 dòng.
@@ -3304,6 +3409,24 @@ type TuitionPriceNote = {
 
 Exports: `RECEIPT_TEMPLATE_CSS` (1).
 
+### edutrack_be/src/modules/receipts/receipts-download.spec.ts
+
+[edutrack_be/src/modules/receipts/receipts-download.spec.ts](../src/modules/receipts/receipts-download.spec.ts) — 137 dòng.
+
+Dependencies: `@nestjs/common`, `mongoose`, `./receipts.service`, `../school-management/enums`, `../school-management/schemas`.
+
+Functions: `fixture()` (dòng 11).
+
+Test labels (khai báo, không phải kết quả thực thi):
+
+- Dòng 46: issued receipt downloads
+- Dòng 49: uses the saved PDF and does not launch another render, including repeated views
+- Dòng 70: checks ownership again even when the file bytes are cached
+- Dòng 86: uses a new cache key after retry generates a newer PDF
+- Dòng 97: falls back to the existing snapshot when the stored file is unavailable
+- Dòng 113: keeps legacy receipts without a stored URL downloadable
+- Dòng 122: also uses stored PDFs in bulk downloads after validating all ownership
+
 ### edutrack_be/src/modules/receipts/receipts-template-flow.spec.ts
 
 [edutrack_be/src/modules/receipts/receipts-template-flow.spec.ts](../src/modules/receipts/receipts-template-flow.spec.ts) — 232 dòng.
@@ -3380,107 +3503,109 @@ Exports: `ReceiptsModule` (14).
 
 ### edutrack_be/src/modules/receipts/receipts.service.ts
 
-[edutrack_be/src/modules/receipts/receipts.service.ts](../src/modules/receipts/receipts.service.ts) — 2993 dòng.
+[edutrack_be/src/modules/receipts/receipts.service.ts](../src/modules/receipts/receipts.service.ts) — 3018 dòng.
 
-Dependencies: `@nestjs/common`, `@nestjs/mongoose`, `mongoose`, `../school-management/enums`, `../school-management/schemas`, `../users/schemas/user.schema`, `../users/bank-directory.service`, `../cloudinary/cloudinary.service`, `./dto/issue-receipt.dto`, `./dto/query-billing.dto`, `./dto/query-receipts.dto`, `./dto/update-receipt-payment.dto`, `./receipt-pdf.service`, `./receipt-template.service`, `./receipt-design.service`, `../school-management/schemas/receipt-template-snapshot.schema`.
+Dependencies: `@nestjs/common`, `@nestjs/mongoose`, `mongoose`, `../school-management/enums`, `../school-management/schemas`, `../users/schemas/user.schema`, `../users/bank-directory.service`, `../cloudinary/cloudinary.service`, `./dto/issue-receipt.dto`, `./dto/query-billing.dto`, `./dto/query-receipts.dto`, `./dto/update-receipt-payment.dto`, `./receipt-pdf.service`, `./receipt-template.service`, `./receipt-design.service`, `./receipt-pdf-download`, `../school-management/schemas/receipt-template-snapshot.schema`.
 
-**ReceiptsService** (dòng 117) @Injectable()
+**ReceiptsService** (dòng 121) @Injectable()
 
 | Member | Dòng | Hợp đồng / loại | Validation / metadata |
 | --- | ---: | --- | --- |
-| getClassBillingOverview | 151 | public getClassBillingOverview(teacherIdStr: string, classIdStr: string, query: QueryBillingDto) |  |
-| getBillingCandidates | 283 | public getBillingCandidates(teacherIdStr: string, classIdStr: string, studentIdStr: string, query: QueryBillingDto) |  |
-| getStudentBillingOverview | 300 | public getStudentBillingOverview(teacherIdStr: string, studentIdStr: string, query: QueryBillingDto) |  |
-| getStudentBillingCandidates | 438 | public getStudentBillingCandidates(teacherIdStr: string, studentIdStr: string, query: QueryBillingDto) |  |
-| getBillingCandidatesForClasses | 459 | private getBillingCandidatesForClasses(teacherId: Types.ObjectId, studentId: Types.ObjectId, classIds: Types.ObjectId[], query: QueryBillingDto) |  |
-| previewReceipt | 522 | public previewReceipt(teacherIdStr: string, classIdStr: string, studentIdStr: string, dto: IssueReceiptDto) |  |
-| previewStudentReceipt | 552 | public previewStudentReceipt(teacherIdStr: string, studentIdStr: string, dto: IssueReceiptDto) |  |
-| issueReceipt | 586 | public issueReceipt(teacherIdStr: string, classIdStr: string, studentIdStr: string, dto: IssueReceiptDto) |  |
-| issueStudentReceipt | 635 | public issueStudentReceipt(teacherIdStr: string, studentIdStr: string, dto: IssueReceiptDto) |  |
-| listReceipts | 694 | public listReceipts(teacherIdStr: string, query: QueryReceiptsDto) |  |
-| findReceiptById | 735 | public findReceiptById(teacherIdStr: string, receiptIdStr: string) |  |
-| getReceiptDownload | 744 | public getReceiptDownload(teacherIdStr: string, receiptIdStr: string) |  |
-| getReceiptsBulkDownload | 757 | public getReceiptsBulkDownload(teacherIdStr: string, receiptIdStrs: string[]) |  |
-| retryRenderPdf | 823 | public retryRenderPdf(teacherIdStr: string, receiptIdStr: string) |  |
-| validateReceiptOwnership | 829 | public validateReceiptOwnership(teacherIdStr: string, receiptIdStr: string) |  |
-| updatePayment | 835 | public updatePayment(teacherIdStr: string, receiptIdStr: string, dto: UpdateReceiptPaymentDto) |  |
-| cancelReceipt | 918 | public cancelReceipt(teacherIdStr: string, receiptIdStr: string) |  |
-| persistIssuedReceipt | 938 | private persistIssuedReceipt(teacherIdStr: string, classIdStr: string, studentIdStr: string, dto: IssueReceiptDto, session?: ClientSession) |  |
-| persistIssuedReceiptForClasses | 954 | private persistIssuedReceiptForClasses(teacherIdStr: string, classIdStrs: string[], studentIdStr: string, dto: IssueReceiptDto, session?: ClientSession) |  |
-| buildReceiptDraft | 1095 | private buildReceiptDraft(teacherIdStr: string, classIdStr: string, studentIdStr: string, dto: IssueReceiptDto, session?: ClientSession): Promise<ReceiptDraft> |  |
-| buildReceiptDraftForClasses | 1111 | private buildReceiptDraftForClasses(teacherIdStr: string, classIdStrs: string[], studentIdStr: string, dto: IssueReceiptDto, session?: ClientSession): Promise<ReceiptDraft> |  |
-| renderAndUploadReceiptPdf | 1252 | private renderAndUploadReceiptPdf(teacherIdStr: string, receiptIdStr: string) |  |
-| renderReceiptPdfBuffer | 1307 | private renderReceiptPdfBuffer(receipt: ReceiptDocument) |  |
-| cancelReceiptCore | 1365 | private cancelReceiptCore(teacherIdStr: string, receiptIdStr: string, session?: ClientSession) |  |
-| findUnbilledTuitionEntries | 1455 | private findUnbilledTuitionEntries(teacherId: Types.ObjectId, classIds: Types.ObjectId[], studentId: Types.ObjectId, range: DateRange, tuitionEntryIds?: string[], session?: ClientSession) |  |
-| findAttendanceMap | 1571 | private findAttendanceMap(teacherId: Types.ObjectId, attendanceIds: Types.ObjectId[], session?: ClientSession) |  |
-| findAttendanceBySessionStudentMap | 1598 | private findAttendanceBySessionStudentMap(teacherId: Types.ObjectId, classIds: Types.ObjectId[], studentId: Types.ObjectId, sessionIds: Types.ObjectId[], session?: ClientSession) |  |
-| resolveReceiptAttendanceIds | 1635 | private resolveReceiptAttendanceIds(teacherId: Types.ObjectId, classIds: Types.ObjectId[], studentId: Types.ObjectId, refs: ReceiptAttendanceRef[], session?: ClientSession) |  |
-| findSessionMap | 1678 | private findSessionMap(teacherId: Types.ObjectId, sessionIds: Types.ObjectId[], session?: ClientSession) |  |
-| findExamSnapshots | 1705 | private findExamSnapshots(teacherId: Types.ObjectId, classIds: Types.ObjectId[], studentId: Types.ObjectId, classMap: Map<string, ClassDocument>, periodStart: Date, periodEnd: Date, examRemarkMap: Map<string, string>, session?: ClientSession): Promise<Array<Record<string, unknown>>> |  |
-| validateBillingScope | 1786 | private validateBillingScope(teacherId: Types.ObjectId, classId: Types.ObjectId, studentId: Types.ObjectId, session?: ClientSession, includeTeacher = false) |  |
-| validateMultiClassBillingScope | 1846 | private validateMultiClassBillingScope(teacherId: Types.ObjectId, classIds: Types.ObjectId[], studentId: Types.ObjectId, session?: ClientSession, includeTeacher = false) |  |
-| findStudentForTeacherOrThrow | 1925 | private findStudentForTeacherOrThrow(teacherId: Types.ObjectId, studentId: Types.ObjectId) |  |
-| findClassesForTeacherOrThrow | 1943 | private findClassesForTeacherOrThrow(teacherId: Types.ObjectId, classIds: Types.ObjectId[], session?: ClientSession) |  |
-| resolveStudentBillingClassIds | 1973 | private resolveStudentBillingClassIds(teacherId: Types.ObjectId, studentId: Types.ObjectId, rawClassIds?: string[], session?: ClientSession) |  |
-| filterActiveClassIds | 2020 | private filterActiveClassIds(classIds: Types.ObjectId[], teacherId: Types.ObjectId, session?: ClientSession): Promise<Types.ObjectId[]> |  |
-| resolveStudentReceiptClassIds | 2047 | private resolveStudentReceiptClassIds(teacherIdStr: string, studentIdStr: string, dto: IssueReceiptDto, session?: ClientSession) |  |
-| toClassDocumentMap | 2070 | private toClassDocumentMap(classrooms: ClassDocument[]) |  |
-| withClassMetadata | 2076 | private withClassMetadata(tuitionEntries: Array<Record<string, any>>, classMap: Map<string, ClassDocument>): Array<Record<string, any>> |  |
-| getReceiptClassIds | 2109 | private getReceiptClassIds(receipt: Record<string, any>) |  |
-| getReceiptClassNames | 2119 | private getReceiptClassNames(receipt: Record<string, any>) |  |
-| getReceiptClassObjectIds | 2136 | private getReceiptClassObjectIds(receipt: Record<string, any>) |  |
-| findClassForTeacherOrThrow | 2144 | private findClassForTeacherOrThrow(teacherId: Types.ObjectId, classId: Types.ObjectId) |  |
-| findReceiptForTeacherOrThrow | 2163 | private findReceiptForTeacherOrThrow(teacherIdStr: string, receiptIdStr: string, session?: ClientSession) |  |
-| createBillingCycleFromDraft | 2188 | private createBillingCycleFromDraft(draft: ReceiptDraft, session?: ClientSession) |  |
-| generateReceiptNumber | 2226 | private generateReceiptNumber(teacherId: Types.ObjectId, session?: ClientSession) |  |
-| resolvePaidAmount | 2248 | private resolvePaidAmount(dto: UpdateReceiptPaymentDto, totalAmount: number) |  |
-| resolveDraftPeriod | 2274 | private resolveDraftPeriod(range: DateRange, tuitionEntries: Array<Record<string, any>>) |  |
-| parseDateRange | 2314 | private parseDateRange(fromDate?: string, toDate?: string): DateRange |  |
-| assignDateRangeFilter | 2334 | private assignDateRangeFilter(filter: Record<string, unknown>, field: string, range: DateRange) |  |
-| parseDate | 2354 | private parseDate(value: string, label: string) |  |
-| endOfVietnamDate | 2386 | private endOfVietnamDate(date: Date) |  |
-| toVietnamDateKey | 2395 | private toVietnamDateKey(date: Date) |  |
-| getTeacherPaymentQrDataUrl | 2404 | private getTeacherPaymentQrDataUrl(teacherId: Types.ObjectId) |  |
-| getBankLogoDataUrl | 2422 | private getBankLogoDataUrl(teacherSnapshot: Record<string, unknown>) |  |
-| renderReceiptDesign | 2432 | private renderReceiptDesign(receipt: Record<string, unknown>, template: ReceiptTemplateSnapshot, paymentQrDataUrl?: string, bankLogoDataUrl?: string) |  |
-| toBuffer | 2448 | private toBuffer(value: unknown) |  |
-| toReceiptPreviewResponse | 2489 | private toReceiptPreviewResponse(draft: ReceiptDraft) |  |
-| toReceiptListItem | 2532 | private toReceiptListItem(receipt: Record<string, any>) |  |
-| getPeriodString | 2562 | private getPeriodString(receipt: ReceiptDocument \| Record<string, any>) |  |
-| buildReceiptPdfFileName | 2579 | private buildReceiptPdfFileName(receipt: ReceiptDocument \| Record<string, any>) |  |
-| toUniqueZipFileName | 2597 | private toUniqueZipFileName(fileName: string, seenFileNames: Set<string>) |  |
-| toZipEntryFileName | 2624 | private toZipEntryFileName(fileName: string) |  |
-| buildZipArchive | 2635 | private buildZipArchive(files: Array<{ buffer: Buffer; fileName: string; modifiedAt: Date }>) |  |
-| toZipDosDateTime | 2716 | private toZipDosDateTime(value: Date) |  |
-| crc32 | 2732 | private crc32(buffer: Buffer) |  |
-| toFileNamePart | 2742 | private toFileNamePart(value: unknown, fallback: string) |  |
-| toReceiptResponse | 2761 | private toReceiptResponse(receipt: ReceiptDocument \| Record<string, any>) |  |
-| toTeacherSnapshot | 2819 | private toTeacherSnapshot(teacher: UserDocument) |  |
-| toClassSnapshot | 2838 | private toClassSnapshot(classroom: ClassDocument) |  |
-| toClassSnapshotResponse | 2848 | private toClassSnapshotResponse(snapshot?: Record<string, any>) |  |
-| toReceiptSessionSnapshotResponse | 2859 | private toReceiptSessionSnapshotResponse(item: Record<string, any>) |  |
-| toReceiptExamSnapshotResponse | 2872 | private toReceiptExamSnapshotResponse(item: Record<string, any>) |  |
-| toClassSummary | 2881 | private toClassSummary(classroom: ClassDocument) |  |
-| toStudentSnapshot | 2891 | private toStudentSnapshot(student: StudentDocument) |  |
-| toStudentResponse | 2901 | private toStudentResponse(student: StudentDocument \| Record<string, any>) |  |
-| toUniqueObjectIds | 2922 | private toUniqueObjectIds(values: unknown[]) |  |
-| toObjectId | 2947 | private toObjectId(value: string, fieldName: string) |  |
-| getErrorMessage | 2955 | private getErrorMessage(error: unknown) |  |
-| isTransactionUnsupportedError | 2963 | private isTransactionUnsupportedError(error: unknown) |  |
-| getErrorCode | 2980 | private getErrorCode(error: unknown) |  |
+| pdfDownloads | 123 |  |  |
+| getClassBillingOverview | 157 | public getClassBillingOverview(teacherIdStr: string, classIdStr: string, query: QueryBillingDto) |  |
+| getBillingCandidates | 289 | public getBillingCandidates(teacherIdStr: string, classIdStr: string, studentIdStr: string, query: QueryBillingDto) |  |
+| getStudentBillingOverview | 306 | public getStudentBillingOverview(teacherIdStr: string, studentIdStr: string, query: QueryBillingDto) |  |
+| getStudentBillingCandidates | 444 | public getStudentBillingCandidates(teacherIdStr: string, studentIdStr: string, query: QueryBillingDto) |  |
+| getBillingCandidatesForClasses | 465 | private getBillingCandidatesForClasses(teacherId: Types.ObjectId, studentId: Types.ObjectId, classIds: Types.ObjectId[], query: QueryBillingDto) |  |
+| previewReceipt | 528 | public previewReceipt(teacherIdStr: string, classIdStr: string, studentIdStr: string, dto: IssueReceiptDto) |  |
+| previewStudentReceipt | 558 | public previewStudentReceipt(teacherIdStr: string, studentIdStr: string, dto: IssueReceiptDto) |  |
+| issueReceipt | 592 | public issueReceipt(teacherIdStr: string, classIdStr: string, studentIdStr: string, dto: IssueReceiptDto) |  |
+| issueStudentReceipt | 641 | public issueStudentReceipt(teacherIdStr: string, studentIdStr: string, dto: IssueReceiptDto) |  |
+| listReceipts | 700 | public listReceipts(teacherIdStr: string, query: QueryReceiptsDto) |  |
+| findReceiptById | 741 | public findReceiptById(teacherIdStr: string, receiptIdStr: string) |  |
+| getReceiptDownload | 750 | public getReceiptDownload(teacherIdStr: string, receiptIdStr: string) |  |
+| getReceiptsBulkDownload | 763 | public getReceiptsBulkDownload(teacherIdStr: string, receiptIdStrs: string[]) |  |
+| retryRenderPdf | 829 | public retryRenderPdf(teacherIdStr: string, receiptIdStr: string) |  |
+| validateReceiptOwnership | 835 | public validateReceiptOwnership(teacherIdStr: string, receiptIdStr: string) |  |
+| updatePayment | 841 | public updatePayment(teacherIdStr: string, receiptIdStr: string, dto: UpdateReceiptPaymentDto) |  |
+| cancelReceipt | 924 | public cancelReceipt(teacherIdStr: string, receiptIdStr: string) |  |
+| persistIssuedReceipt | 944 | private persistIssuedReceipt(teacherIdStr: string, classIdStr: string, studentIdStr: string, dto: IssueReceiptDto, session?: ClientSession) |  |
+| persistIssuedReceiptForClasses | 960 | private persistIssuedReceiptForClasses(teacherIdStr: string, classIdStrs: string[], studentIdStr: string, dto: IssueReceiptDto, session?: ClientSession) |  |
+| buildReceiptDraft | 1101 | private buildReceiptDraft(teacherIdStr: string, classIdStr: string, studentIdStr: string, dto: IssueReceiptDto, session?: ClientSession): Promise<ReceiptDraft> |  |
+| buildReceiptDraftForClasses | 1117 | private buildReceiptDraftForClasses(teacherIdStr: string, classIdStrs: string[], studentIdStr: string, dto: IssueReceiptDto, session?: ClientSession): Promise<ReceiptDraft> |  |
+| renderAndUploadReceiptPdf | 1258 | private renderAndUploadReceiptPdf(teacherIdStr: string, receiptIdStr: string) |  |
+| getDownloadableReceiptPdf | 1313 | private getDownloadableReceiptPdf(receipt: ReceiptDocument) |  |
+| renderReceiptPdfBuffer | 1332 | private renderReceiptPdfBuffer(receipt: ReceiptDocument) |  |
+| cancelReceiptCore | 1390 | private cancelReceiptCore(teacherIdStr: string, receiptIdStr: string, session?: ClientSession) |  |
+| findUnbilledTuitionEntries | 1480 | private findUnbilledTuitionEntries(teacherId: Types.ObjectId, classIds: Types.ObjectId[], studentId: Types.ObjectId, range: DateRange, tuitionEntryIds?: string[], session?: ClientSession) |  |
+| findAttendanceMap | 1596 | private findAttendanceMap(teacherId: Types.ObjectId, attendanceIds: Types.ObjectId[], session?: ClientSession) |  |
+| findAttendanceBySessionStudentMap | 1623 | private findAttendanceBySessionStudentMap(teacherId: Types.ObjectId, classIds: Types.ObjectId[], studentId: Types.ObjectId, sessionIds: Types.ObjectId[], session?: ClientSession) |  |
+| resolveReceiptAttendanceIds | 1660 | private resolveReceiptAttendanceIds(teacherId: Types.ObjectId, classIds: Types.ObjectId[], studentId: Types.ObjectId, refs: ReceiptAttendanceRef[], session?: ClientSession) |  |
+| findSessionMap | 1703 | private findSessionMap(teacherId: Types.ObjectId, sessionIds: Types.ObjectId[], session?: ClientSession) |  |
+| findExamSnapshots | 1730 | private findExamSnapshots(teacherId: Types.ObjectId, classIds: Types.ObjectId[], studentId: Types.ObjectId, classMap: Map<string, ClassDocument>, periodStart: Date, periodEnd: Date, examRemarkMap: Map<string, string>, session?: ClientSession): Promise<Array<Record<string, unknown>>> |  |
+| validateBillingScope | 1811 | private validateBillingScope(teacherId: Types.ObjectId, classId: Types.ObjectId, studentId: Types.ObjectId, session?: ClientSession, includeTeacher = false) |  |
+| validateMultiClassBillingScope | 1871 | private validateMultiClassBillingScope(teacherId: Types.ObjectId, classIds: Types.ObjectId[], studentId: Types.ObjectId, session?: ClientSession, includeTeacher = false) |  |
+| findStudentForTeacherOrThrow | 1950 | private findStudentForTeacherOrThrow(teacherId: Types.ObjectId, studentId: Types.ObjectId) |  |
+| findClassesForTeacherOrThrow | 1968 | private findClassesForTeacherOrThrow(teacherId: Types.ObjectId, classIds: Types.ObjectId[], session?: ClientSession) |  |
+| resolveStudentBillingClassIds | 1998 | private resolveStudentBillingClassIds(teacherId: Types.ObjectId, studentId: Types.ObjectId, rawClassIds?: string[], session?: ClientSession) |  |
+| filterActiveClassIds | 2045 | private filterActiveClassIds(classIds: Types.ObjectId[], teacherId: Types.ObjectId, session?: ClientSession): Promise<Types.ObjectId[]> |  |
+| resolveStudentReceiptClassIds | 2072 | private resolveStudentReceiptClassIds(teacherIdStr: string, studentIdStr: string, dto: IssueReceiptDto, session?: ClientSession) |  |
+| toClassDocumentMap | 2095 | private toClassDocumentMap(classrooms: ClassDocument[]) |  |
+| withClassMetadata | 2101 | private withClassMetadata(tuitionEntries: Array<Record<string, any>>, classMap: Map<string, ClassDocument>): Array<Record<string, any>> |  |
+| getReceiptClassIds | 2134 | private getReceiptClassIds(receipt: Record<string, any>) |  |
+| getReceiptClassNames | 2144 | private getReceiptClassNames(receipt: Record<string, any>) |  |
+| getReceiptClassObjectIds | 2161 | private getReceiptClassObjectIds(receipt: Record<string, any>) |  |
+| findClassForTeacherOrThrow | 2169 | private findClassForTeacherOrThrow(teacherId: Types.ObjectId, classId: Types.ObjectId) |  |
+| findReceiptForTeacherOrThrow | 2188 | private findReceiptForTeacherOrThrow(teacherIdStr: string, receiptIdStr: string, session?: ClientSession) |  |
+| createBillingCycleFromDraft | 2213 | private createBillingCycleFromDraft(draft: ReceiptDraft, session?: ClientSession) |  |
+| generateReceiptNumber | 2251 | private generateReceiptNumber(teacherId: Types.ObjectId, session?: ClientSession) |  |
+| resolvePaidAmount | 2273 | private resolvePaidAmount(dto: UpdateReceiptPaymentDto, totalAmount: number) |  |
+| resolveDraftPeriod | 2299 | private resolveDraftPeriod(range: DateRange, tuitionEntries: Array<Record<string, any>>) |  |
+| parseDateRange | 2339 | private parseDateRange(fromDate?: string, toDate?: string): DateRange |  |
+| assignDateRangeFilter | 2359 | private assignDateRangeFilter(filter: Record<string, unknown>, field: string, range: DateRange) |  |
+| parseDate | 2379 | private parseDate(value: string, label: string) |  |
+| endOfVietnamDate | 2411 | private endOfVietnamDate(date: Date) |  |
+| toVietnamDateKey | 2420 | private toVietnamDateKey(date: Date) |  |
+| getTeacherPaymentQrDataUrl | 2429 | private getTeacherPaymentQrDataUrl(teacherId: Types.ObjectId) |  |
+| getBankLogoDataUrl | 2447 | private getBankLogoDataUrl(teacherSnapshot: Record<string, unknown>) |  |
+| renderReceiptDesign | 2457 | private renderReceiptDesign(receipt: Record<string, unknown>, template: ReceiptTemplateSnapshot, paymentQrDataUrl?: string, bankLogoDataUrl?: string) |  |
+| toBuffer | 2473 | private toBuffer(value: unknown) |  |
+| toReceiptPreviewResponse | 2514 | private toReceiptPreviewResponse(draft: ReceiptDraft) |  |
+| toReceiptListItem | 2557 | private toReceiptListItem(receipt: Record<string, any>) |  |
+| getPeriodString | 2587 | private getPeriodString(receipt: ReceiptDocument \| Record<string, any>) |  |
+| buildReceiptPdfFileName | 2604 | private buildReceiptPdfFileName(receipt: ReceiptDocument \| Record<string, any>) |  |
+| toUniqueZipFileName | 2622 | private toUniqueZipFileName(fileName: string, seenFileNames: Set<string>) |  |
+| toZipEntryFileName | 2649 | private toZipEntryFileName(fileName: string) |  |
+| buildZipArchive | 2660 | private buildZipArchive(files: Array<{ buffer: Buffer; fileName: string; modifiedAt: Date }>) |  |
+| toZipDosDateTime | 2741 | private toZipDosDateTime(value: Date) |  |
+| crc32 | 2757 | private crc32(buffer: Buffer) |  |
+| toFileNamePart | 2767 | private toFileNamePart(value: unknown, fallback: string) |  |
+| toReceiptResponse | 2786 | private toReceiptResponse(receipt: ReceiptDocument \| Record<string, any>) |  |
+| toTeacherSnapshot | 2844 | private toTeacherSnapshot(teacher: UserDocument) |  |
+| toClassSnapshot | 2863 | private toClassSnapshot(classroom: ClassDocument) |  |
+| toClassSnapshotResponse | 2873 | private toClassSnapshotResponse(snapshot?: Record<string, any>) |  |
+| toReceiptSessionSnapshotResponse | 2884 | private toReceiptSessionSnapshotResponse(item: Record<string, any>) |  |
+| toReceiptExamSnapshotResponse | 2897 | private toReceiptExamSnapshotResponse(item: Record<string, any>) |  |
+| toClassSummary | 2906 | private toClassSummary(classroom: ClassDocument) |  |
+| toStudentSnapshot | 2916 | private toStudentSnapshot(student: StudentDocument) |  |
+| toStudentResponse | 2926 | private toStudentResponse(student: StudentDocument \| Record<string, any>) |  |
+| toUniqueObjectIds | 2947 | private toUniqueObjectIds(values: unknown[]) |  |
+| toObjectId | 2972 | private toObjectId(value: string, fieldName: string) |  |
+| getErrorMessage | 2980 | private getErrorMessage(error: unknown) |  |
+| isTransactionUnsupportedError | 2988 | private isTransactionUnsupportedError(error: unknown) |  |
+| getErrorCode | 3005 | private getErrorCode(error: unknown) |  |
 
-Exports: `ReceiptsService` (117).
+Exports: `ReceiptsService` (121).
 
 Type contracts / enum values (mã khai báo tại mốc khảo sát):
 
 ```typescript
-// line 74
+// line 78
 type DateRange = {
   from?: Date;
   to?: Date;
 };
-// line 79
+// line 83
 type ReceiptDraft = {
   templateSnapshot: ReceiptTemplateSnapshot;
   teacherId: Types.ObjectId;
@@ -3513,7 +3638,7 @@ type ReceiptDraft = {
   generalComment?: string;
   paymentNote?: string;
 };
-// line 112
+// line 116
 type ReceiptAttendanceRef = {
   attendanceId?: unknown;
   sessionId?: unknown;
@@ -5141,7 +5266,7 @@ export enum DeleteStudentMode {
 
 ### edutrack_be/src/modules/students/dto/query-students.dto.ts
 
-[edutrack_be/src/modules/students/dto/query-students.dto.ts](../src/modules/students/dto/query-students.dto.ts) — 53 dòng.
+[edutrack_be/src/modules/students/dto/query-students.dto.ts](../src/modules/students/dto/query-students.dto.ts) — 60 dòng.
 
 Dependencies: `class-transformer`, `class-validator`, `../../school-management/enums`.
 
@@ -5155,6 +5280,7 @@ Dependencies: `class-transformer`, `class-validator`, `../../school-management/e
 | sortBy | 38 | StudentSortField (optional) = 'fullName' | @IsOptional() @IsIn(STUDENT_SORT_FIELDS) |
 | sortOrder | 42 | SortOrder (optional) = 'asc' | @IsOptional() @IsIn(SORT_ORDERS) |
 | limit | 46 | number (optional) = 20 | @IsOptional() @Type(() => Number) @IsInt() @Min(1) @Max(200) |
+| offset | 53 | number (optional) = 0 | @IsOptional() @Type(() => Number) @IsInt() @Min(0) @Max(100000) |
 
 Exports: `STUDENT_SORT_FIELDS` (13), `SORT_ORDERS` (20), `StudentSortField` (22), `SortOrder` (23), `QueryStudentsDto` (25).
 
@@ -5190,6 +5316,19 @@ Dependencies: `class-transformer`, `class-validator`, `../../school-management/e
 | status | 63 | StudentStatus (optional) | @IsOptional() @IsEnum(StudentStatus) |
 
 Exports: `UpdateStudentDto` (14).
+
+### edutrack_be/src/modules/students/students-pagination.spec.ts
+
+[edutrack_be/src/modules/students/students-pagination.spec.ts](../src/modules/students/students-pagination.spec.ts) — 75 dòng.
+
+Dependencies: `reflect-metadata`, `class-transformer`, `class-validator`, `mongoose`, `../school-management/enums`, `./dto/query-students.dto`, `./students.service`.
+
+Test labels (khai báo, không phải kết quả thực thi):
+
+- Dòng 9: Student directory pagination
+- Dòng 10: keeps legacy defaults and transforms a numeric offset
+- Dòng 21: rejects invalid offset %s
+- Dòng 31: scopes and paginates a %s sort with a deterministic tie breaker
 
 ### edutrack_be/src/modules/students/students.controller.ts
 
@@ -5227,7 +5366,7 @@ Exports: `StudentsModule` (7).
 
 ### edutrack_be/src/modules/students/students.service.ts
 
-[edutrack_be/src/modules/students/students.service.ts](../src/modules/students/students.service.ts) — 1888 dòng.
+[edutrack_be/src/modules/students/students.service.ts](../src/modules/students/students.service.ts) — 1889 dòng.
 
 Dependencies: `@nestjs/common`, `@nestjs/mongoose`, `crypto`, `zlib`, `mongoose`, `../school-management/enums`, `@nestjs/event-emitter`, `../school-management/schemas/student.schema`, `./dto/create-student.dto`, `./dto/delete-student.dto`, `./dto/query-students.dto`, `./dto/update-student.dto`, `../../common/utils/search-normalizer`.
 
@@ -5237,68 +5376,68 @@ Dependencies: `@nestjs/common`, `@nestjs/mongoose`, `crypto`, `zlib`, `mongoose`
 | --- | ---: | --- | --- |
 | create | 216 | public create(teacherId: string, dto: CreateStudentDto, session?: ClientSession) |  |
 | findAll | 270 | public findAll(teacherId: string, query: QueryStudentsDto) |  |
-| getImportTemplate | 315 | public getImportTemplate() |  |
-| importFromTemplate | 328 | public importFromTemplate(teacherId: string, file: StudentImportFile): Promise<StudentImportResult> |  |
-| update | 378 | public update(teacherId: string, studentId: string, dto: UpdateStudentDto) |  |
-| delete | 575 | public delete(teacherId: string, studentId: string, mode: DeleteStudentMode = DeleteStudentMode.Deactivate) |  |
-| deleteMany | 634 | public deleteMany(teacherId: string, studentIds: string[], mode: DeleteStudentMode): Promise<StudentBulkDeleteResult> |  |
-| findByIdForTeacher | 709 | public findByIdForTeacher(teacherId: string, studentId: string \| Types.ObjectId, session?: ClientSession) |  |
-| findByIdForTeacherOrThrow | 729 | public findByIdForTeacherOrThrow(teacherId: string, studentId: string \| Types.ObjectId, session?: ClientSession) |  |
-| toStudentResponse | 747 | public toStudentResponse(student: StudentDocument): StudentResponse |  |
-| buildSort | 765 | private buildSort(query: QueryStudentsDto): Record<string, 1 \| -1> |  |
-| decodeImportFile | 781 | private decodeImportFile(file: StudentImportFile): string |  |
-| parseImportRows | 810 | private parseImportRows(file: StudentImportFile): string[][] |  |
-| parseXlsxRows | 828 | private parseXlsxRows(buffer: Buffer): string[][] |  |
-| resolveFirstWorksheetPath | 860 | private resolveFirstWorksheetPath(workbookXml: string, relationshipsXml: string) |  |
-| parseSharedStrings | 906 | private parseSharedStrings(sharedStringsXml: string) |  |
-| parseXlsxWorksheetRows | 919 | private parseXlsxWorksheetRows(worksheetXml: string, sharedStrings: string[]): string[][] |  |
-| parseXlsxCellValue | 975 | private parseXlsxCellValue(cellXml: string, cellAttributes: Map<string, string>, sharedStrings: string[]) |  |
-| parseHtmlTableRows | 1000 | private parseHtmlTableRows(text: string): string[][] |  |
-| collectRegexMatches | 1030 | private collectRegexMatches(value: string, regex: RegExp): string[] |  |
-| parseDelimitedRows | 1045 | private parseDelimitedRows(text: string): string[][] |  |
-| detectDelimiter | 1097 | private detectDelimiter(text: string): string |  |
-| countChar | 1113 | private countChar(value: string, needle: string): number |  |
-| resolveImportHeaders | 1117 | private resolveImportHeaders(headerRow: string[]): Map<StudentImportColumn, number> |  |
-| parseStudentImportRow | 1150 | private parseStudentImportRow(row: string[], headers: Map<StudentImportColumn, number>): ParsedStudentRow |  |
-| getImportCell | 1215 | private getImportCell(row: string[], headers: Map<StudentImportColumn, number>, column: StudentImportColumn) |  |
-| parseImportGender | 1225 | private parseImportGender(value: string) |  |
-| parseImportStudentStatus | 1243 | private parseImportStudentStatus(value: string) |  |
-| parseImportAvatarUrl | 1257 | private parseImportAvatarUrl(value: string) |  |
-| parseImportDate | 1271 | private parseImportDate(value: string) |  |
-| formatValidDate | 1318 | private formatValidDate(year: number, month: number, day: number) |  |
-| formatDateInput | 1332 | private formatDateInput(year: number, month: number, day: number) |  |
-| normalizeOptionalCell | 1338 | private normalizeOptionalCell(value?: string) |  |
-| normalizeImportHeader | 1344 | private normalizeImportHeader(value: string) |  |
-| ensureMaxLength | 1350 | private ensureMaxLength(value: string \| undefined, maxLength: number, label: string) |  |
-| getImportErrorMessage | 1360 | private getImportErrorMessage(error: unknown) |  |
-| getStudentOperationErrorMessage | 1391 | private getStudentOperationErrorMessage(error: unknown) |  |
-| buildXlsxTemplate | 1423 | private buildXlsxTemplate(rows: string[][]) |  |
-| buildXlsxContentTypesXml | 1454 | private buildXlsxContentTypesXml() |  |
-| buildXlsxRootRelationshipsXml | 1465 | private buildXlsxRootRelationshipsXml() |  |
-| buildXlsxWorkbookXml | 1472 | private buildXlsxWorkbookXml() |  |
-| buildXlsxWorkbookRelationshipsXml | 1481 | private buildXlsxWorkbookRelationshipsXml() |  |
-| buildXlsxStylesXml | 1489 | private buildXlsxStylesXml() |  |
-| buildXlsxWorksheetXml | 1521 | private buildXlsxWorksheetXml(rows: string[][]) |  |
-| buildZipArchive | 1558 | private buildZipArchive(files: Array<{ buffer: Buffer; fileName: string }>) |  |
-| readZipEntries | 1627 | private readZipEntries(buffer: Buffer): ZipEntryMap |  |
-| findZipEndOfCentralDirectory | 1687 | private findZipEndOfCentralDirectory(buffer: Buffer) |  |
-| getZipText | 1701 | private getZipText(entries: ZipEntryMap, fileName: string) |  |
-| parseXmlAttributes | 1711 | private parseXmlAttributes(tag: string) |  |
-| extractFirstXmlText | 1723 | private extractFirstXmlText(xml: string, tagName: string) |  |
-| extractXmlTexts | 1727 | private extractXmlTexts(xml: string, tagName: string) |  |
-| columnReferenceToIndex | 1742 | private columnReferenceToIndex(reference: string) |  |
-| getColumnName | 1759 | private getColumnName(index: number) |  |
-| toZipDosDateTime | 1772 | private toZipDosDateTime(value: Date) |  |
-| crc32 | 1787 | private crc32(buffer: Buffer) |  |
-| escapeXml | 1797 | private escapeXml(value: string) |  |
-| decodeXmlText | 1806 | private decodeXmlText(value: string) |  |
-| decodeHtmlCell | 1823 | private decodeHtmlCell(value: string) |  |
-| buildStudentSearchText | 1827 | private buildStudentSearchText(student: StudentSearchInput) |  |
-| resolveAvatarUrl | 1842 | private resolveAvatarUrl(gender: Gender, avatarUrl?: string) |  |
-| cleanParent | 1852 | private cleanParent(parent?: CreateStudentDto['parent']) |  |
-| generateStudentCode | 1867 | private generateStudentCode() |  |
-| toObjectId | 1871 | private toObjectId(value: string, fieldName: string) |  |
-| isDuplicateKeyError | 1879 | private isDuplicateKeyError(error: unknown) |  |
+| getImportTemplate | 316 | public getImportTemplate() |  |
+| importFromTemplate | 329 | public importFromTemplate(teacherId: string, file: StudentImportFile): Promise<StudentImportResult> |  |
+| update | 379 | public update(teacherId: string, studentId: string, dto: UpdateStudentDto) |  |
+| delete | 576 | public delete(teacherId: string, studentId: string, mode: DeleteStudentMode = DeleteStudentMode.Deactivate) |  |
+| deleteMany | 635 | public deleteMany(teacherId: string, studentIds: string[], mode: DeleteStudentMode): Promise<StudentBulkDeleteResult> |  |
+| findByIdForTeacher | 710 | public findByIdForTeacher(teacherId: string, studentId: string \| Types.ObjectId, session?: ClientSession) |  |
+| findByIdForTeacherOrThrow | 730 | public findByIdForTeacherOrThrow(teacherId: string, studentId: string \| Types.ObjectId, session?: ClientSession) |  |
+| toStudentResponse | 748 | public toStudentResponse(student: StudentDocument): StudentResponse |  |
+| buildSort | 766 | private buildSort(query: QueryStudentsDto): Record<string, 1 \| -1> |  |
+| decodeImportFile | 782 | private decodeImportFile(file: StudentImportFile): string |  |
+| parseImportRows | 811 | private parseImportRows(file: StudentImportFile): string[][] |  |
+| parseXlsxRows | 829 | private parseXlsxRows(buffer: Buffer): string[][] |  |
+| resolveFirstWorksheetPath | 861 | private resolveFirstWorksheetPath(workbookXml: string, relationshipsXml: string) |  |
+| parseSharedStrings | 907 | private parseSharedStrings(sharedStringsXml: string) |  |
+| parseXlsxWorksheetRows | 920 | private parseXlsxWorksheetRows(worksheetXml: string, sharedStrings: string[]): string[][] |  |
+| parseXlsxCellValue | 976 | private parseXlsxCellValue(cellXml: string, cellAttributes: Map<string, string>, sharedStrings: string[]) |  |
+| parseHtmlTableRows | 1001 | private parseHtmlTableRows(text: string): string[][] |  |
+| collectRegexMatches | 1031 | private collectRegexMatches(value: string, regex: RegExp): string[] |  |
+| parseDelimitedRows | 1046 | private parseDelimitedRows(text: string): string[][] |  |
+| detectDelimiter | 1098 | private detectDelimiter(text: string): string |  |
+| countChar | 1114 | private countChar(value: string, needle: string): number |  |
+| resolveImportHeaders | 1118 | private resolveImportHeaders(headerRow: string[]): Map<StudentImportColumn, number> |  |
+| parseStudentImportRow | 1151 | private parseStudentImportRow(row: string[], headers: Map<StudentImportColumn, number>): ParsedStudentRow |  |
+| getImportCell | 1216 | private getImportCell(row: string[], headers: Map<StudentImportColumn, number>, column: StudentImportColumn) |  |
+| parseImportGender | 1226 | private parseImportGender(value: string) |  |
+| parseImportStudentStatus | 1244 | private parseImportStudentStatus(value: string) |  |
+| parseImportAvatarUrl | 1258 | private parseImportAvatarUrl(value: string) |  |
+| parseImportDate | 1272 | private parseImportDate(value: string) |  |
+| formatValidDate | 1319 | private formatValidDate(year: number, month: number, day: number) |  |
+| formatDateInput | 1333 | private formatDateInput(year: number, month: number, day: number) |  |
+| normalizeOptionalCell | 1339 | private normalizeOptionalCell(value?: string) |  |
+| normalizeImportHeader | 1345 | private normalizeImportHeader(value: string) |  |
+| ensureMaxLength | 1351 | private ensureMaxLength(value: string \| undefined, maxLength: number, label: string) |  |
+| getImportErrorMessage | 1361 | private getImportErrorMessage(error: unknown) |  |
+| getStudentOperationErrorMessage | 1392 | private getStudentOperationErrorMessage(error: unknown) |  |
+| buildXlsxTemplate | 1424 | private buildXlsxTemplate(rows: string[][]) |  |
+| buildXlsxContentTypesXml | 1455 | private buildXlsxContentTypesXml() |  |
+| buildXlsxRootRelationshipsXml | 1466 | private buildXlsxRootRelationshipsXml() |  |
+| buildXlsxWorkbookXml | 1473 | private buildXlsxWorkbookXml() |  |
+| buildXlsxWorkbookRelationshipsXml | 1482 | private buildXlsxWorkbookRelationshipsXml() |  |
+| buildXlsxStylesXml | 1490 | private buildXlsxStylesXml() |  |
+| buildXlsxWorksheetXml | 1522 | private buildXlsxWorksheetXml(rows: string[][]) |  |
+| buildZipArchive | 1559 | private buildZipArchive(files: Array<{ buffer: Buffer; fileName: string }>) |  |
+| readZipEntries | 1628 | private readZipEntries(buffer: Buffer): ZipEntryMap |  |
+| findZipEndOfCentralDirectory | 1688 | private findZipEndOfCentralDirectory(buffer: Buffer) |  |
+| getZipText | 1702 | private getZipText(entries: ZipEntryMap, fileName: string) |  |
+| parseXmlAttributes | 1712 | private parseXmlAttributes(tag: string) |  |
+| extractFirstXmlText | 1724 | private extractFirstXmlText(xml: string, tagName: string) |  |
+| extractXmlTexts | 1728 | private extractXmlTexts(xml: string, tagName: string) |  |
+| columnReferenceToIndex | 1743 | private columnReferenceToIndex(reference: string) |  |
+| getColumnName | 1760 | private getColumnName(index: number) |  |
+| toZipDosDateTime | 1773 | private toZipDosDateTime(value: Date) |  |
+| crc32 | 1788 | private crc32(buffer: Buffer) |  |
+| escapeXml | 1798 | private escapeXml(value: string) |  |
+| decodeXmlText | 1807 | private decodeXmlText(value: string) |  |
+| decodeHtmlCell | 1824 | private decodeHtmlCell(value: string) |  |
+| buildStudentSearchText | 1828 | private buildStudentSearchText(student: StudentSearchInput) |  |
+| resolveAvatarUrl | 1843 | private resolveAvatarUrl(gender: Gender, avatarUrl?: string) |  |
+| cleanParent | 1853 | private cleanParent(parent?: CreateStudentDto['parent']) |  |
+| generateStudentCode | 1868 | private generateStudentCode() |  |
+| toObjectId | 1872 | private toObjectId(value: string, fieldName: string) |  |
+| isDuplicateKeyError | 1880 | private isDuplicateKeyError(error: unknown) |  |
 
 Exports: `StudentResponse` (113), `StudentImportError` (134), `StudentImportResult` (139), `StudentBulkDeleteError` (147), `StudentBulkDeleteResult` (153), `StudentImportFile` (162), `StudentsService` (208).
 
@@ -5971,6 +6110,37 @@ Test labels (khai báo, không phải kết quả thực thi):
 - Dòng 152: keeps a later class price when removing an intermediate version and protects the initial price
 - Dòng 181: restores the removed version after a failed class update on standalone MongoDB
 
+### edutrack_be/test/dashboard-revenue.integration-spec.ts
+
+[edutrack_be/test/dashboard-revenue.integration-spec.ts](../test/dashboard-revenue.integration-spec.ts) — 248 dòng.
+
+Dependencies: `node:crypto`, `mongoose`, `../src/modules/school-management/enums`, `../src/modules/school-management/schemas`, `../src/modules/dashboard/dashboard-revenue`.
+
+Functions: `legacySummary(rows: TestReceipt[])` (dòng 34).
+
+Type contracts / enum values (mã khai báo tại mốc khảo sát):
+
+```typescript
+// line 21
+type TestReceipt = {
+  _id: Types.ObjectId;
+  teacherId: Types.ObjectId;
+  receiptNumber: string;
+  paymentStatus: PaymentStatus;
+  totalAmount?: number;
+  paidAmount?: number;
+  issuedAt?: Date;
+  paidAt?: Date;
+};
+```
+
+Test labels (khai báo, không phải kết quả thực thi):
+
+- Dòng 93: Dashboard revenue aggregation with isolated real MongoDB
+- Dòng 134: matches legacy money/date rules while excluding cancelled receipts and other teachers
+- Dòng 210: returns a fixed set of summaries rather than 1500 historical receipt documents
+- Dòng 238: returns zero amounts and all twelve empty months for a teacher without receipts
+
 ### edutrack_be/test/push-storage.integration-spec.ts
 
 [edutrack_be/test/push-storage.integration-spec.ts](../test/push-storage.integration-spec.ts) — 295 dòng.
@@ -6579,11 +6749,11 @@ API calls (trích tham số tĩnh, tối đa 180 ký tự/tham số):
 
 ### edutrack_fe/components/classes/class-tuition-tab.tsx
 
-[edutrack_fe/components/classes/class-tuition-tab.tsx](../../edutrack_fe/components/classes/class-tuition-tab.tsx) — 1138 dòng.
+[edutrack_fe/components/classes/class-tuition-tab.tsx](../../edutrack_fe/components/classes/class-tuition-tab.tsx) — 1140 dòng.
 
 Dependencies: `lucide-react`, `react`, `@/lib/api/school`, `@/lib/files/open-pdf-in-new-tab`, `@/types/invoice-template`, `./tuition/receipt-history`, `./tuition/billing-student-list`, `./tuition/tuition-metric`, `./tuition/price-history-modal`, `./tuition/receipt-dialogs`, `@/types/school`, `./classroom-utils`, `./classroom-ui`, `@/components/ui/notice-provider`.
 
-Functions: `downloadBlobFile(blob: Blob, fileName: string, fallbackMimeType: string, extension: string)` (dòng 66); `ClassTuitionTab({ classroom, initialIssueMode = "class", initialIssueStudent, onClassUpdated, onInitialIssueHandled, }: { classroom: ClassroomDetail; initialIssueMode?: IssueMode; initialIssueStudent?: Student \| null; onClassUpdated?: (classroom: Classroom) => void; onInitialIssueHandled?: () => void; })` (dòng 93); `ReceiptPreviewDialog({ html, onClose, }: { html: string; onClose: () => void; })` (dòng 984); `PriceSettingsPanel({ form, isLoading, makeupPrice, onChange, onPriceHistory, onSubmit, priceEffectiveFrom, regularPrice, }: { form: PriceFormState; isLoading: boolean; makeupPrice: number; onChange: (form: PriceFormState) => void; onPriceHistory: () => void; onSubmit: () => void; priceEffectiveFrom?: string \| null; regularPrice: number; })` (dòng 1015); `PriceDateField({ onChange, value, }: { onChange: (value: string) => void; value: string; })` (dòng 1110).
+Functions: `downloadBlobFile(blob: Blob, fileName: string, fallbackMimeType: string, extension: string)` (dòng 66); `ClassTuitionTab({ classroom, initialIssueMode = "class", initialIssueStudent, onClassUpdated, onInitialIssueHandled, }: { classroom: ClassroomDetail; initialIssueMode?: IssueMode; initialIssueStudent?: Student \| null; onClassUpdated?: (classroom: Classroom) => void; onInitialIssueHandled?: () => void; })` (dòng 93); `ReceiptPreviewDialog({ html, onClose, }: { html: string; onClose: () => void; })` (dòng 986); `PriceSettingsPanel({ form, isLoading, makeupPrice, onChange, onPriceHistory, onSubmit, priceEffectiveFrom, regularPrice, }: { form: PriceFormState; isLoading: boolean; makeupPrice: number; onChange: (form: PriceFormState) => void; onPriceHistory: () => void; onSubmit: () => void; priceEffectiveFrom?: string \| null; regularPrice: number; })` (dòng 1017); `PriceDateField({ onChange, value, }: { onChange: (value: string) => void; value: string; })` (dòng 1112).
 
 Exports: `ClassTuitionTab` (93).
 
@@ -6599,48 +6769,48 @@ API calls (trích tham số tĩnh, tối đa 180 ký tự/tham số):
 - Dòng 413: `schoolApi.issueStudentReceipt(selectedStudent.id, payload)`
 - Dòng 414: `schoolApi.issueReceipt(classroom.id, selectedStudent.id, payload)`
 - Dòng 487: `schoolApi.getReceiptDownload(receipt.id)`
-- Dòng 505: `schoolApi.getReceiptDownload(receipt.id)`
-- Dòng 525: `schoolApi.downloadReceipts({ receiptIds: selectedReceipts.map((receipt) => receipt.id), })`
-- Dòng 550: `schoolApi.retryReceiptPdf(receipt.id)`
-- Dòng 570: `schoolApi.cancelReceipt(receiptToCancel.id)`
-- Dòng 634: `schoolApi.uploadReceiptPaymentProof(paymentReceipt.id, paymentForm.proofFile)`
-- Dòng 640: `schoolApi.updateReceiptPayment(paymentReceipt.id, { paymentStatus: paymentForm.paymentStatus, paidAmount: paymentForm.paymentStatus === "partially_paid" ? parsedPaidAmount : undefined, paidAt: paymentForm.paymentStatus === "unpaid)`
-- Dòng 745: `schoolApi.updateClass(classroom.id, { regularPrice, makeupPrice, priceEffectiveFrom: priceForm.priceEffectiveFrom, })`
+- Dòng 506: `schoolApi.getReceiptDownload(receipt.id, signal)`
+- Dòng 527: `schoolApi.downloadReceipts({ receiptIds: selectedReceipts.map((receipt) => receipt.id), })`
+- Dòng 552: `schoolApi.retryReceiptPdf(receipt.id)`
+- Dòng 572: `schoolApi.cancelReceipt(receiptToCancel.id)`
+- Dòng 636: `schoolApi.uploadReceiptPaymentProof(paymentReceipt.id, paymentForm.proofFile)`
+- Dòng 642: `schoolApi.updateReceiptPayment(paymentReceipt.id, { paymentStatus: paymentForm.paymentStatus, paidAmount: paymentForm.paymentStatus === "partially_paid" ? parsedPaidAmount : undefined, paidAt: paymentForm.paymentStatus === "unpaid)`
+- Dòng 747: `schoolApi.updateClass(classroom.id, { regularPrice, makeupPrice, priceEffectiveFrom: priceForm.priceEffectiveFrom, })`
 
 ### edutrack_fe/components/classes/classroom-detail-page.tsx
 
-[edutrack_fe/components/classes/classroom-detail-page.tsx](../../edutrack_fe/components/classes/classroom-detail-page.tsx) — 529 dòng.
+[edutrack_fe/components/classes/classroom-detail-page.tsx](../../edutrack_fe/components/classes/classroom-detail-page.tsx) — 546 dòng.
 
-Dependencies: `next/link`, `lucide-react`, `next/navigation`, `react`, `react`, `@/lib/api/school`, `@/types/school`, `./classroom-detail-tabs`, `./classroom-types`, `@/components/ui/notice-provider`, `./classroom-ui`, `./classroom-utils`, `./create-class-modal`, `./student-picker-modal`, `./use-deferred-class-image-upload`.
+Dependencies: `next/link`, `next/dynamic`, `lucide-react`, `next/navigation`, `react`, `react`, `@/lib/api/school`, `@/types/school`, `./classroom-detail-tabs`, `./classroom-types`, `@/components/ui/notice-provider`, `./classroom-ui`, `./classroom-utils`, `./create-class-modal`, `./use-deferred-class-image-upload`.
 
-Functions: `ClassroomDetailPage({ classId }: { classId: string })` (dòng 38); `buildClassFormFromClass(classroom: ClassroomDetail): ClassFormState` (dòng 500); `buildClassColorUsages(classrooms: Classroom[], ignoredClassId?: string): ClassColorUsage[]` (dòng 516).
+Functions: `ClassroomDetailPage({ classId }: { classId: string })` (dòng 46); `buildClassFormFromClass(classroom: ClassroomDetail): ClassFormState` (dòng 517); `buildClassColorUsages(classrooms: Classroom[], ignoredClassId?: string): ClassColorUsage[]` (dòng 533).
 
-Exports: `ClassroomDetailPage` (38).
+Exports: `ClassroomDetailPage` (46).
 
 API calls (trích tham số tĩnh, tối đa 180 ký tự/tham số):
 
-- Dòng 73: `schoolApi.getClassDetail(classId)`
-- Dòng 104: `schoolApi.listClasses()`
-- Dòng 127: `schoolApi.removeStudentFromClass(classId, student.id)`
-- Dòng 147: `schoolApi.hardDeleteStudentFromClass(classId, student.id)`
-- Dòng 171: `schoolApi.removeStudentsFromClass(classId, students.map((student) => student.id))`
-- Dòng 279: `schoolApi.updateClass(classDetail.id, { name: classForm.name.trim(), description: classForm.description.trim(), imageUrl: uploadedImageUrl ?? (typedImageUrl \|\| undefined), colorIndex: classForm.colorIndex, colorHex: cl)`
-- Dòng 330: `schoolApi.deleteClass(classDetail.id)`
+- Dòng 81: `schoolApi.getClassDetail(classId)`
+- Dòng 110: `schoolApi.listClasses()`
+- Dòng 136: `schoolApi.removeStudentFromClass(classId, student.id)`
+- Dòng 156: `schoolApi.hardDeleteStudentFromClass(classId, student.id)`
+- Dòng 180: `schoolApi.removeStudentsFromClass(classId, students.map((student) => student.id))`
+- Dòng 288: `schoolApi.updateClass(classDetail.id, { name: classForm.name.trim(), description: classForm.description.trim(), imageUrl: uploadedImageUrl ?? (typedImageUrl \|\| undefined), colorIndex: classForm.colorIndex, colorHex: cl)`
+- Dòng 339: `schoolApi.deleteClass(classDetail.id)`
 
 ### edutrack_fe/components/classes/classroom-detail-tabs.tsx
 
-[edutrack_fe/components/classes/classroom-detail-tabs.tsx](../../edutrack_fe/components/classes/classroom-detail-tabs.tsx) — 765 dòng.
+[edutrack_fe/components/classes/classroom-detail-tabs.tsx](../../edutrack_fe/components/classes/classroom-detail-tabs.tsx) — 791 dòng.
 
-Dependencies: `lucide-react`, `react`, `react`, `@/types/school`, `./class-schedule-tab`, `./class-attendance-tab`, `./exam/class-exam-tab`, `./class-tuition-tab`, `./classroom-utils`, `./classroom-ui`, `./student-detail-modal`, `./classroom-manager.module.css`.
+Dependencies: `next/dynamic`, `lucide-react`, `react`, `react`, `@/types/school`, `./classroom-utils`, `./classroom-ui`, `./classroom-manager.module.css`.
 
-Functions: `ClassroomDetailTabs({ classroom, isLoading, initialActiveTab, initialIssueMode, initialIssueStudent, onAddStudent, onArchiveClass, onClassUpdated, onEditClass, onInitialIssueHandled, onRemoveStudent, onRemoveStudents, onDeleteStudent, onScheduleChanged, removingStudentId, removingStudentIds = [], deletingStudentId, }: { classroom: ClassroomDetail \| null; isLoading: boolean; initialActiveTab?: DetailTab; initialIssueMode?: "class" \| "multi_class"; initialIssueStudent?: Student \| null; onAddStudent: () => void; onArchiveClass?: () => void; onClassUpdated?: (classroom: Classroom) => void; onEditClass?: () => void; onInitialIssueHandled?: () => void; onRemoveStudent: (student: Student) => void; onRemoveStudents: (students: Student[]) => void; onDeleteStudent: (student: Student) => void; onScheduleChanged?: () => Promise<void> \| void; removingStudentId: string; removingStudentIds?: string[]; deletingStudentId: string; })` (dòng 55); `StudentActionMenu({ student, isRemoving, isDeleting, disabled, onRemove, onDelete, }: { student: Student; isRemoving: boolean; isDeleting: boolean; disabled: boolean; onRemove: () => void; onDelete: () => void; })` (dòng 318); `StudentsTab({ filteredStudents, onAddStudent, onRemoveStudent, onRemoveStudents, onDeleteStudent, onSelectStudent, removingStudentId, removingStudentIds, deletingStudentId, searchValue, setSearchValue, totalStudents, }: { filteredStudents: Student[]; onAddStudent: () => void; onRemoveStudent: (student: Student) => void; onRemoveStudents: (students: Student[]) => void; onDeleteStudent: (student: Student) => void; onSelectStudent: (student: Student) => void; removingStudentId: string; removingStudentIds: string[]; deletingStudentId: string; searchValue: string; setSearchValue: (value: string) => void; totalStudents: number; })` (dòng 468); `StudentIdentity({ student }: { student: Student })` (dòng 711); `FutureTab({ tab }: { tab: DetailTab })` (dòng 727).
+Functions: `ClassroomDetailTabs({ classroom, isLoading, initialActiveTab, initialIssueMode, initialIssueStudent, onAddStudent, onArchiveClass, onClassUpdated, onEditClass, onInitialIssueHandled, onRemoveStudent, onRemoveStudents, onDeleteStudent, onScheduleChanged, removingStudentId, removingStudentIds = [], deletingStudentId, }: { classroom: ClassroomDetail \| null; isLoading: boolean; initialActiveTab?: DetailTab; initialIssueMode?: "class" \| "multi_class"; initialIssueStudent?: Student \| null; onAddStudent: () => void; onArchiveClass?: () => void; onClassUpdated?: (classroom: Classroom) => void; onEditClass?: () => void; onInitialIssueHandled?: () => void; onRemoveStudent: (student: Student) => void; onRemoveStudents: (students: Student[]) => void; onDeleteStudent: (student: Student) => void; onScheduleChanged?: () => Promise<void> \| void; removingStudentId: string; removingStudentIds?: string[]; deletingStudentId: string; })` (dòng 80); `StudentActionMenu({ student, isRemoving, isDeleting, disabled, onRemove, onDelete, }: { student: Student; isRemoving: boolean; isDeleting: boolean; disabled: boolean; onRemove: () => void; onDelete: () => void; })` (dòng 342); `StudentsTab({ filteredStudents, onAddStudent, onRemoveStudent, onRemoveStudents, onDeleteStudent, onSelectStudent, removingStudentId, removingStudentIds, deletingStudentId, searchValue, setSearchValue, totalStudents, }: { filteredStudents: Student[]; onAddStudent: () => void; onRemoveStudent: (student: Student) => void; onRemoveStudents: (students: Student[]) => void; onDeleteStudent: (student: Student) => void; onSelectStudent: (student: Student) => void; removingStudentId: string; removingStudentIds: string[]; deletingStudentId: string; searchValue: string; setSearchValue: (value: string) => void; totalStudents: number; })` (dòng 496); `StudentIdentity({ student }: { student: Student })` (dòng 737); `FutureTab({ tab }: { tab: DetailTab })` (dòng 753).
 
-Exports: `ClassroomDetailTabs` (55).
+Exports: `ClassroomDetailTabs` (80).
 
 Type contracts / enum values (mã khai báo tại mốc khảo sát):
 
 ```typescript
-// line 41
+// line 66
 type DetailTab = "students" | "schedule" | "tuition" | "scores" | "attendance";
 ```
 
@@ -7126,11 +7296,11 @@ API calls (trích tham số tĩnh, tối đa 180 ký tự/tham số):
 
 ### edutrack_fe/components/dashboard/dashboard-overview.tsx
 
-[edutrack_fe/components/dashboard/dashboard-overview.tsx](../../edutrack_fe/components/dashboard/dashboard-overview.tsx) — 937 dòng.
+[edutrack_fe/components/dashboard/dashboard-overview.tsx](../../edutrack_fe/components/dashboard/dashboard-overview.tsx) — 939 dòng.
 
 Dependencies: `next/link`, `lucide-react`, `react`, `@/components/layout/dashboard-shell`, `@/components/classes/classroom-utils`, `@/lib/api/school`, `@/lib/files/open-pdf-in-new-tab`, `@/components/ui/notice-provider`, `@/components/dashboard/dashboard-welcome-panel`, `@/components/dashboard/yearly-revenue-chart`, `@/types/school`.
 
-Functions: `DashboardOverview()` (dòng 66); `StatsGrid({ overview }: { overview: DashboardOverviewData })` (dòng 180); `TodayLessonsPanel({ compact = false, lessons, today, }: { compact?: boolean; lessons: DashboardTodayLesson[]; today: string; })` (dòng 258); `TodayLessonItem({ compact = false, lesson, }: { compact?: boolean; lesson: DashboardTodayLesson; })` (dòng 314); `RevenuePanel({ revenue, }: { revenue: DashboardOverviewData["revenue"]; })` (dòng 424); `RevenueMetric({ description, icon, label, tone, value, }: { description: string; icon: React.ReactNode; label: string; tone: "amber" \| "brand" \| "emerald" \| "violet"; value: string; })` (dòng 498); `PendingPaymentsPanel({ openingReceiptId, onViewPdf, payments, }: { openingReceiptId: string; onViewPdf: (receiptId: string) => void; payments: DashboardPendingPayment[]; })` (dòng 560); `PendingPaymentItem({ isOpeningPdf, onViewPdf, payment, }: { isOpeningPdf: boolean; onViewPdf: (receiptId: string) => void; payment: DashboardPendingPayment; })` (dòng 613); `PanelHeader({ actionHref, actionLabel, compact = false, description, icon, title, }: { actionHref: string; actionLabel: string; compact?: boolean; description: string; icon: React.ReactNode; title: string; })` (dòng 713); `StatusBadge({ label, tone }: { label: string; tone: StatTone })` (dòng 758); `EmptyState({ icon, text, title, }: { icon: React.ReactNode; text: string; title: string; })` (dòng 777); `ErrorPanel({ message, onRetry, }: { message: string; onRetry: () => void; })` (dòng 803); `DashboardSkeleton()` (dòng 833); `getLessonStatusTone(label: string): StatTone` (dòng 853); `getPaymentLabel(status: PaymentStatus)` (dòng 869); `getPaymentTone(status: PaymentStatus): StatTone` (dòng 885); `formatDate(value?: string \| null)` (dòng 901); `formatCurrentMonthLabel()` (dòng 920); `getInitial(value: string)` (dòng 934).
+Functions: `DashboardOverview()` (dòng 66); `StatsGrid({ overview }: { overview: DashboardOverviewData })` (dòng 182); `TodayLessonsPanel({ compact = false, lessons, today, }: { compact?: boolean; lessons: DashboardTodayLesson[]; today: string; })` (dòng 260); `TodayLessonItem({ compact = false, lesson, }: { compact?: boolean; lesson: DashboardTodayLesson; })` (dòng 316); `RevenuePanel({ revenue, }: { revenue: DashboardOverviewData["revenue"]; })` (dòng 426); `RevenueMetric({ description, icon, label, tone, value, }: { description: string; icon: React.ReactNode; label: string; tone: "amber" \| "brand" \| "emerald" \| "violet"; value: string; })` (dòng 500); `PendingPaymentsPanel({ openingReceiptId, onViewPdf, payments, }: { openingReceiptId: string; onViewPdf: (receiptId: string) => void; payments: DashboardPendingPayment[]; })` (dòng 562); `PendingPaymentItem({ isOpeningPdf, onViewPdf, payment, }: { isOpeningPdf: boolean; onViewPdf: (receiptId: string) => void; payment: DashboardPendingPayment; })` (dòng 615); `PanelHeader({ actionHref, actionLabel, compact = false, description, icon, title, }: { actionHref: string; actionLabel: string; compact?: boolean; description: string; icon: React.ReactNode; title: string; })` (dòng 715); `StatusBadge({ label, tone }: { label: string; tone: StatTone })` (dòng 760); `EmptyState({ icon, text, title, }: { icon: React.ReactNode; text: string; title: string; })` (dòng 779); `ErrorPanel({ message, onRetry, }: { message: string; onRetry: () => void; })` (dòng 805); `DashboardSkeleton()` (dòng 835); `getLessonStatusTone(label: string): StatTone` (dòng 855); `getPaymentLabel(status: PaymentStatus)` (dòng 871); `getPaymentTone(status: PaymentStatus): StatTone` (dòng 887); `formatDate(value?: string \| null)` (dòng 903); `formatCurrentMonthLabel()` (dòng 922); `getInitial(value: string)` (dòng 936).
 
 Exports: `DashboardOverview` (66).
 
@@ -7145,7 +7315,7 @@ API calls (trích tham số tĩnh, tối đa 180 ký tự/tham số):
 
 - Dòng 79: `schoolApi.getDashboardOverview()`
 - Dòng 93: `schoolApi.getDashboardOverview()`
-- Dòng 125: `schoolApi.getReceiptDownload(receiptId)`
+- Dòng 126: `schoolApi.getReceiptDownload(receiptId, signal)`
 
 ### edutrack_fe/components/dashboard/dashboard-welcome-panel.tsx
 
@@ -7400,18 +7570,18 @@ API calls (trích tham số tĩnh, tối đa 180 ký tự/tham số):
 
 ### edutrack_fe/components/layout/dashboard-shell.tsx
 
-[edutrack_fe/components/layout/dashboard-shell.tsx](../../edutrack_fe/components/layout/dashboard-shell.tsx) — 813 dòng.
+[edutrack_fe/components/layout/dashboard-shell.tsx](../../edutrack_fe/components/layout/dashboard-shell.tsx) — 853 dòng.
 
-Dependencies: `next/image`, `next/link`, `next/navigation`, `lucide-react`, `react`, `@/lib/api/auth`, `@/lib/api/client`, `@/lib/auth/access-token`, `@/lib/auth/token-storage`, `@/types/user`, `@/components/schedule/ai-schedule-chat`, `@/hooks/use-push`.
+Dependencies: `next/image`, `next/link`, `next/dynamic`, `next/navigation`, `lucide-react`, `react`, `@/lib/api/auth`, `@/lib/api/client`, `@/lib/auth/access-token`, `@/lib/auth/token-storage`, `@/types/user`, `@/components/schedule/ai-schedule-chat-button`, `@/hooks/use-push`.
 
-Functions: `useDashboardUser()` (dòng 131); `useDashboardSession()` (dòng 141); `DashboardShell({ children }: { children: ReactNode })` (dòng 151); `MobileBottomNavigation({ activeHref, isMoreOpen, onCloseMore, onToggleMore, scrollDirection, }: { activeHref: string; isMoreOpen: boolean; onCloseMore: () => void; onToggleMore: () => void; scrollDirection: string; })` (dòng 444); `isUnauthorized(error: unknown)` (dòng 561); `Sidebar({ activeHref, isOpen, onClose, }: { activeHref: string; isOpen: boolean; onClose: () => void; })` (dòng 567); `SidebarGroup({ activeHref, className = "", items, label: groupLabel, onClose, }: { activeHref: string; className?: string; items: NavigationItem[]; label: string; onClose: () => void; })` (dòng 633); `useScrollDirection()` (dòng 684); `Header({ activeNavigation, onOpenSidebar, user, userInitial, scrollDirection, }: { activeNavigation: NavigationItem; onOpenSidebar: () => void; user: User; userInitial: string; scrollDirection: string; })` (dòng 714); `formatHeaderDate()` (dòng 803).
+Functions: `useDashboardUser()` (dòng 152); `useDashboardSession()` (dòng 162); `DashboardShell({ children }: { children: ReactNode })` (dòng 172); `MobileBottomNavigation({ activeHref, isMoreOpen, onCloseMore, onToggleMore, scrollDirection, }: { activeHref: string; isMoreOpen: boolean; onCloseMore: () => void; onToggleMore: () => void; scrollDirection: string; })` (dòng 484); `isUnauthorized(error: unknown)` (dòng 601); `Sidebar({ activeHref, isOpen, onClose, }: { activeHref: string; isOpen: boolean; onClose: () => void; })` (dòng 607); `SidebarGroup({ activeHref, className = "", items, label: groupLabel, onClose, }: { activeHref: string; className?: string; items: NavigationItem[]; label: string; onClose: () => void; })` (dòng 673); `useScrollDirection()` (dòng 724); `Header({ activeNavigation, onOpenSidebar, user, userInitial, scrollDirection, }: { activeNavigation: NavigationItem; onOpenSidebar: () => void; user: User; userInitial: string; scrollDirection: string; })` (dòng 754); `formatHeaderDate()` (dòng 843).
 
-Exports: `useDashboardUser` (131), `useDashboardSession` (141), `DashboardShell` (151).
+Exports: `useDashboardUser` (152), `useDashboardSession` (162), `DashboardShell` (172).
 
 Type contracts / enum values (mã khai báo tại mốc khảo sát):
 
 ```typescript
-// line 44
+// line 65
 type NavigationItem = {
   label: string;
   description: string;
@@ -7420,7 +7590,7 @@ type NavigationItem = {
   group: "main" | "account";
   match: (pathname: string) => boolean;
 };
-// line 120
+// line 141
 type DashboardUserContextValue = {
   updateUser: (user: User) => void;
   user: User;
@@ -7431,9 +7601,9 @@ type DashboardUserContextValue = {
 
 API calls (trích tham số tĩnh, tối đa 180 ký tự/tham số):
 
-- Dòng 267: `authApi.me(token)`
-- Dòng 279: `authApi.refresh()`
-- Dòng 330: `authApi.logout()`
+- Dòng 303: `authApi.me(token)`
+- Dòng 315: `authApi.refresh()`
+- Dòng 370: `authApi.logout()`
 
 ### edutrack_fe/components/media/media-history.tsx
 
@@ -7687,40 +7857,56 @@ Functions: `ServiceWorkerRegistration()` (dòng 5).
 
 Exports: `ServiceWorkerRegistration` (5).
 
+### edutrack_fe/components/schedule/ai-schedule-chat-button.tsx
+
+[edutrack_fe/components/schedule/ai-schedule-chat-button.tsx](../../edutrack_fe/components/schedule/ai-schedule-chat-button.tsx) — 98 dòng.
+
+Dependencies: `lucide-react`, `react`, `./ai-schedule-chat-position`, `./ai-schedule-chat.module.css`.
+
+Functions: `AiScheduleChatButton({ onClick }: { onClick: () => void })` (dòng 13).
+
+Exports: `AiScheduleChatButton` (13).
+
+### edutrack_fe/components/schedule/ai-schedule-chat-position.ts
+
+[edutrack_fe/components/schedule/ai-schedule-chat-position.ts](../../edutrack_fe/components/schedule/ai-schedule-chat-position.ts) — 2 dòng.
+
+Exports: `fabPosition` (1).
+
 ### edutrack_fe/components/schedule/ai-schedule-chat.tsx
 
-[edutrack_fe/components/schedule/ai-schedule-chat.tsx](../../edutrack_fe/components/schedule/ai-schedule-chat.tsx) — 647 dòng.
+[edutrack_fe/components/schedule/ai-schedule-chat.tsx](../../edutrack_fe/components/schedule/ai-schedule-chat.tsx) — 556 dòng.
 
-Dependencies: `lucide-react`, `react`, `@/lib/api/school`, `@/types/school`, `./ai-schedule-chat.module.css`.
+Dependencies: `lucide-react`, `react`, `@/lib/api/school`, `@/types/school`, `./ai-schedule-chat.module.css`, `./ai-schedule-chat-position`.
 
-Functions: `AiScheduleChatButton({ onClick, }: { onClick: () => void; })` (dòng 72); `AiScheduleChat({ onClose }: { onClose: () => void })` (dòng 160).
+Functions: `AiScheduleChat({ onClose }: { onClose: () => void })` (dòng 69).
 
-Exports: `AiScheduleChatButton` (72), `AiScheduleChat` (160).
+Exports: `AiScheduleChat` (69).
 
 Type contracts / enum values (mã khai báo tại mốc khảo sát):
 
 ```typescript
-// line 29
+// line 28
 type ChatState =
   | { phase: "init" }
   | { phase: "loading" }
   | { phase: "ready"; sessionId: string; greeting: string }
   | { phase: "error"; message: string };
-// line 35
+// line 34
 type SpeechRecognitionResultLike = {
   isFinal: boolean;
   0: { transcript: string };
 };
-// line 40
+// line 39
 type SpeechRecognitionEventLike = {
   resultIndex: number;
   results: ArrayLike<SpeechRecognitionResultLike>;
 };
-// line 45
+// line 44
 type SpeechRecognitionErrorLike = {
   error: string;
 };
-// line 49
+// line 48
 type SpeechRecognitionInstance = {
   continuous: boolean;
   interimResults: boolean;
@@ -7732,16 +7918,16 @@ type SpeechRecognitionInstance = {
   start: () => void;
   stop: () => void;
 };
-// line 61
+// line 60
 type SpeechRecognitionConstructor = new () => SpeechRecognitionInstance;
 ```
 
 API calls (trích tham số tĩnh, tối đa 180 ký tự/tham số):
 
-- Dòng 225: `schoolApi.createAiScheduleSession()`
-- Dòng 254: `schoolApi.getAiScheduleSession(sessionId)`
-- Dòng 297: `schoolApi.listAiScheduleSessions()`
-- Dòng 325: `schoolApi.sendAiScheduleMessage(chatState.sessionId, userMessage)`
+- Dòng 134: `schoolApi.createAiScheduleSession()`
+- Dòng 163: `schoolApi.getAiScheduleSession(sessionId)`
+- Dòng 206: `schoolApi.listAiScheduleSessions()`
+- Dòng 234: `schoolApi.sendAiScheduleMessage(chatState.sessionId, userMessage)`
 
 ### edutrack_fe/components/schedule/schedule-availability-picker.tsx
 
@@ -7854,25 +8040,50 @@ Exports: `BulkStudentActionMenu` (32), `FilterSelect` (119), `ImportStudentsModa
 
 ### edutrack_fe/components/students/student-directory.tsx
 
-[edutrack_fe/components/students/student-directory.tsx](../../edutrack_fe/components/students/student-directory.tsx) — 1182 dòng.
+[edutrack_fe/components/students/student-directory.tsx](../../edutrack_fe/components/students/student-directory.tsx) — 1208 dòng.
 
-Dependencies: `next/navigation`, `lucide-react`, `react`, `react`, `@/lib/api/school`, `@/types/school`, `@/components/classes/classroom-types`, `@/components/ui/notice-provider`, `@/components/classes/classroom-utils`, `@/components/classes/classroom-ui`, `@/components/classes/student-detail-modal`, `@/components/classes/student-form-fields`, `@/components/classes/use-deferred-student-avatar-upload`, `@/components/classes/classroom-manager.module.css`, `@/components/students/student-directory-parts`.
+Dependencies: `next/navigation`, `next/dynamic`, `lucide-react`, `react`, `react`, `@/lib/api/school`, `@/types/school`, `@/components/classes/classroom-types`, `@/components/ui/notice-provider`, `@/components/classes/classroom-utils`, `@/components/classes/classroom-ui`, `@/components/classes/use-deferred-student-avatar-upload`, `@/components/classes/classroom-manager.module.css`, `./use-student-directory-data`, `@/components/students/student-directory-parts`.
 
-Functions: `StudentDirectory()` (dòng 90); `CompactMobileSelect({ ariaLabel, isOpen, onChange, onOpenChange, options, value, }: { ariaLabel: string; isOpen: boolean; onChange: (value: string) => void; onOpenChange: (isOpen: boolean) => void; options: Array<{ label: string; value: string }>; value: string; })` (dòng 1099).
+Functions: `StudentDirectory()` (dòng 106); `CompactMobileSelect({ ariaLabel, isOpen, onChange, onOpenChange, options, value, }: { ariaLabel: string; isOpen: boolean; onChange: (value: string) => void; onOpenChange: (isOpen: boolean) => void; options: Array<{ label: string; value: string }>; value: string; })` (dòng 1120).
 
-Exports: `StudentDirectory` (90).
+Exports: `StudentDirectory` (106).
 
 API calls (trích tham số tĩnh, tối đa 180 ký tự/tham số):
 
-- Dòng 162: `schoolApi.listStudents({ gradeLevel: gradeFilter, limit: "200", search, sortBy, sortOrder, status: statusFilter === "all" ? undefined : statusFilter, })`
-- Dòng 192: `schoolApi.listStudents({ gradeLevel: gradeFilter, limit: "200", search, sortBy, sortOrder, status: statusFilter === "all" ? undefined : statusFilter, })`
-- Dòng 218: `schoolApi.downloadStudentImportTemplate()`
-- Dòng 271: `schoolApi.importStudents(importFile)`
-- Dòng 393: `schoolApi.createStudent(payload)`
-- Dòng 443: `schoolApi.updateStudent(editingStudent.id, payload)`
-- Dòng 470: `schoolApi.deleteStudent(deletingStudent.id, deleteMode)`
-- Dòng 497: `schoolApi.deleteStudents(selectedVisibleStudents.map((student) => student.id), bulkDeleteMode)`
-- Dòng 526: `schoolApi.getStudentBillingOverview(student.id)`
+- Dòng 213: `schoolApi.downloadStudentImportTemplate()`
+- Dòng 266: `schoolApi.importStudents(importFile)`
+- Dòng 388: `schoolApi.createStudent(payload)`
+- Dòng 438: `schoolApi.updateStudent(editingStudent.id, payload)`
+- Dòng 465: `schoolApi.deleteStudent(deletingStudent.id, deleteMode)`
+- Dòng 492: `schoolApi.deleteStudents(selectedVisibleStudents.map((student) => student.id), bulkDeleteMode)`
+- Dòng 521: `schoolApi.getStudentBillingOverview(student.id)`
+
+### edutrack_fe/components/students/use-student-directory-data.ts
+
+[edutrack_fe/components/students/use-student-directory-data.ts](../../edutrack_fe/components/students/use-student-directory-data.ts) — 153 dòng.
+
+Dependencies: `react`, `@/lib/api/school`, `@/types/school`.
+
+Functions: `useStudentDirectoryData({ gradeLevel, search, sortBy, sortOrder, status }: StudentListFilters, onError: (error: unknown) => void, onReset: () => void)` (dòng 17).
+
+Exports: `useStudentDirectoryData` (17).
+
+Type contracts / enum values (mã khai báo tại mốc khảo sát):
+
+```typescript
+// line 9
+type DirectoryState = {
+  queryKey: string;
+  students: Student[];
+  hasMore: boolean;
+  isLoading: boolean;
+  isLoadingMore: boolean;
+};
+```
+
+API calls (trích tham số tĩnh, tối đa 180 ký tự/tham số):
+
+- Dòng 47: `schoolApi.listStudents({ gradeLevel, search, sortBy, sortOrder, status, // One extra row determines whether another page exists without a count query. limit: String(PAGE_SIZE + 1), offset: String(offset))`
 
 ### edutrack_fe/components/ui/form-field.tsx
 
@@ -8155,7 +8366,7 @@ API calls (trích tham số tĩnh, tối đa 180 ký tự/tham số):
 
 ### edutrack_fe/lib/api/school.ts
 
-[edutrack_fe/lib/api/school.ts](../../edutrack_fe/lib/api/school.ts) — 756 dòng.
+[edutrack_fe/lib/api/school.ts](../../edutrack_fe/lib/api/school.ts) — 770 dòng.
 
 Dependencies: `@/lib/auth/token-storage`, `@/types/school`, `./client`.
 
@@ -8225,17 +8436,17 @@ Object API: **schoolApi**
 - Dòng 623: `previewStudentReceipt(studentId: string, payload: IssueReceiptPayload)`
 - Dòng 634: `issueStudentReceipt(studentId: string, payload: IssueReceiptPayload)`
 - Dòng 642: `listReceipts(filters: { classId?: string; studentId?: string; paymentStatus?: PaymentStatus; fromDate?: string; toDate?: string; } = {})`
-- Dòng 661: `getReceiptDownload(receiptId: string): Promise<ReceiptDownloadResponse>`
-- Dòng 670: `getReceiptDetail(receiptId: string)`
-- Dòng 677: `downloadReceipts(payload: ReceiptBulkDownloadPayload): Promise<ReceiptDownloadResponse>`
-- Dòng 685: `retryReceiptPdf(receiptId: string)`
-- Dòng 692: `updateReceiptPayment(receiptId: string, payload: UpdateReceiptPaymentPayload)`
-- Dòng 703: `cancelReceipt(receiptId: string)`
-- Dòng 710: `uploadReceiptPaymentProof(receiptId: string, file: File)`
-- Dòng 726: `createAiScheduleSession()`
-- Dòng 733: `sendAiScheduleMessage(sessionId: string, message: string)`
-- Dòng 741: `listAiScheduleSessions()`
-- Dòng 747: `getAiScheduleSession(sessionId: string)`
+- Dòng 661: `getReceiptDownload(receiptId: string, signal?: AbortSignal): Promise<ReceiptDownloadResponse>`
+- Dòng 684: `getReceiptDetail(receiptId: string)`
+- Dòng 691: `downloadReceipts(payload: ReceiptBulkDownloadPayload): Promise<ReceiptDownloadResponse>`
+- Dòng 699: `retryReceiptPdf(receiptId: string)`
+- Dòng 706: `updateReceiptPayment(receiptId: string, payload: UpdateReceiptPaymentPayload)`
+- Dòng 717: `cancelReceipt(receiptId: string)`
+- Dòng 724: `uploadReceiptPaymentProof(receiptId: string, file: File)`
+- Dòng 740: `createAiScheduleSession()`
+- Dòng 747: `sendAiScheduleMessage(sessionId: string, message: string)`
+- Dòng 755: `listAiScheduleSessions()`
+- Dòng 761: `getAiScheduleSession(sessionId: string)`
 
 API calls (trích tham số tĩnh, tối đa 180 ký tự/tham số):
 
@@ -8298,15 +8509,15 @@ API calls (trích tham số tĩnh, tối đa 180 ký tự/tham số):
 - Dòng 624: `apiRequest('/students/${studentId}/receipts/preview', { method: "POST", token: getToken(), body: JSON.stringify(payload), })`
 - Dòng 635: `apiRequest('/students/${studentId}/receipts', { method: "POST", token: getToken(), body: JSON.stringify(payload), })`
 - Dòng 651: `apiRequest('/receipts${buildQuery(filters)}', { token: getToken(), })`
-- Dòng 671: `apiRequest('/receipts/${receiptId}', { cache: "no-store", token: getToken(), })`
-- Dòng 686: `apiRequest('/receipts/${receiptId}/render-pdf', { method: "POST", token: getToken(), })`
-- Dòng 696: `apiRequest('/receipts/${receiptId}/payment', { method: "PATCH", token: getToken(), body: JSON.stringify(payload), })`
-- Dòng 704: `apiRequest('/receipts/${receiptId}', { method: "DELETE", token: getToken(), })`
-- Dòng 714: `apiRequest('/receipts/${receiptId}/payment-proof', { method: "POST", token: getToken(), body: formData, })`
-- Dòng 727: `apiRequest("/ai/schedule-suggest", { method: "POST", token: getToken(), })`
-- Dòng 734: `apiRequest("/ai/schedule-suggest/chat", { method: "POST", token: getToken(), body: JSON.stringify({ sessionId, message }), })`
-- Dòng 742: `apiRequest("/ai/schedule-suggest/sessions", { token: getToken(), })`
-- Dòng 748: `apiRequest('/ai/schedule-suggest/sessions/${sessionId}', { token: getToken(), })`
+- Dòng 685: `apiRequest('/receipts/${receiptId}', { cache: "no-store", token: getToken(), })`
+- Dòng 700: `apiRequest('/receipts/${receiptId}/render-pdf', { method: "POST", token: getToken(), })`
+- Dòng 710: `apiRequest('/receipts/${receiptId}/payment', { method: "PATCH", token: getToken(), body: JSON.stringify(payload), })`
+- Dòng 718: `apiRequest('/receipts/${receiptId}', { method: "DELETE", token: getToken(), })`
+- Dòng 728: `apiRequest('/receipts/${receiptId}/payment-proof', { method: "POST", token: getToken(), body: formData, })`
+- Dòng 741: `apiRequest("/ai/schedule-suggest", { method: "POST", token: getToken(), })`
+- Dòng 748: `apiRequest("/ai/schedule-suggest/chat", { method: "POST", token: getToken(), body: JSON.stringify({ sessionId, message }), })`
+- Dòng 756: `apiRequest("/ai/schedule-suggest/sessions", { token: getToken(), })`
+- Dòng 762: `apiRequest('/ai/schedule-suggest/sessions/${sessionId}', { token: getToken(), })`
 
 ### edutrack_fe/lib/api/url.ts
 
@@ -8369,9 +8580,9 @@ Object API: **tokenStorage**
 
 ### edutrack_fe/lib/files/open-pdf-in-new-tab.ts
 
-[edutrack_fe/lib/files/open-pdf-in-new-tab.ts](../../edutrack_fe/lib/files/open-pdf-in-new-tab.ts) — 33 dòng.
+[edutrack_fe/lib/files/open-pdf-in-new-tab.ts](../../edutrack_fe/lib/files/open-pdf-in-new-tab.ts) — 104 dòng.
 
-Functions: `openPdfInNewTab(loadPdf: () => Promise<PdfBlobResponse>)` (dòng 5).
+Functions: `openPdfInNewTab(loadPdf: (signal: AbortSignal) => Promise<PdfBlobResponse>)` (dòng 5); `showPdfStatus(viewer: Window, title: string, message: string, retry?: () => void)` (dòng 80).
 
 Exports: `openPdfInNewTab` (5).
 
@@ -8498,6 +8709,19 @@ Test labels (khai báo, không phải kết quả thực thi):
 - Dòng 978: image import previews locally, retries upload, stores image reference and can archive without removing canvas image
 - Dòng 1042: mobile region palette and image upload dialog fit without scrolling the page
 
+### edutrack_fe/tests/page-loading.spec.ts
+
+[edutrack_fe/tests/page-loading.spec.ts](../../edutrack_fe/tests/page-loading.spec.ts) — 137 dòng.
+
+Dependencies: `@playwright/test`.
+
+Functions: `setup(page: Page)` (dòng 20).
+
+Test labels (khai báo, không phải kết quả thực thi):
+
+- Dòng 66: the directory loads 50 students at a time, retries pages and continues past 200
+- Dòng 103: a late previous page cannot overwrite a new directory search
+
 ### edutrack_fe/tests/push-notifications.spec.ts
 
 [edutrack_fe/tests/push-notifications.spec.ts](../../edutrack_fe/tests/push-notifications.spec.ts) — 258 dòng.
@@ -8544,6 +8768,20 @@ Test labels (khai báo, không phải kết quả thực thi):
 - Dòng 100: closed tab during navigation opens a new application window
 - Dòng 106: notification without stored data opens dashboard
 
+### edutrack_fe/tests/receipt-pdf-viewer.spec.ts
+
+[edutrack_fe/tests/receipt-pdf-viewer.spec.ts](../../edutrack_fe/tests/receipt-pdf-viewer.spec.ts) — 170 dòng.
+
+Dependencies: `@playwright/test`.
+
+Functions: `makePdf()` (dòng 13); `setup(page: Page, onPdf: (route: Route) => void \| Promise<void>)` (dòng 39); `openPdf(page: Page)` (dòng 100).
+
+Test labels (khai báo, không phải kết quả thực thi):
+
+- Dòng 108: an issued PDF shows loading content immediately instead of a blank tab
+- Dòng 124: an invalid PDF shows an error and can retry in the same tab
+- Dòng 146: a stalled PDF is cancellable, shows a timeout error and can retry
+
 ### edutrack_fe/tests/receipt-template-selection.spec.ts
 
 [edutrack_fe/tests/receipt-template-selection.spec.ts](../../edutrack_fe/tests/receipt-template-selection.spec.ts) — 261 dòng.
@@ -8573,7 +8811,7 @@ Test labels (khai báo, không phải kết quả thực thi):
 
 ### edutrack_fe/tests/session-persistence.spec.ts
 
-[edutrack_fe/tests/session-persistence.spec.ts](../../edutrack_fe/tests/session-persistence.spec.ts) — 559 dòng.
+[edutrack_fe/tests/session-persistence.spec.ts](../../edutrack_fe/tests/session-persistence.spec.ts) — 651 dòng.
 
 Dependencies: `@playwright/test`.
 
@@ -8581,17 +8819,20 @@ Functions: `seedSession(page: Page, accessToken = "stored-access-token")` (dòng
 
 Test labels (khai báo, không phải kết quả thực thi):
 
-- Dòng 69: a stalled refresh times out and can be retried without losing the stored token
-- Dòng 108: a stalled profile request falls back to the stored user without signing out
-- Dòng 133: a held refresh lock times out without bypassing it and can recover
-- Dòng 183: a late refresh body cannot overwrite the recovered session
-- Dòng 263: an expired refresh session clears old credentials and returns to login
-- Dòng 293: reopening the installed app restores the stored session from the root URL
-- Dòng 341: an expired access token uses one same-origin refresh and persists the rotated token
-- Dòng 395: a temporary backend failure does not erase a locally stored session
-- Dòng 431: a device without a session is sent to login
-- Dòng 447: the login route shows the form immediately without an access token
-- Dòng 505: the dashboard route still restores a valid refresh-cookie session
+- Dòng 69: a valid matching cached session opens without waiting for auth requests
+- Dòng 96: an expired cached session opens the shell while one shared refresh unlocks data
+- Dòng 137: a cached profile for another token identity is not shown while validating
+- Dòng 161: a stalled refresh times out and can be retried without losing the stored token
+- Dòng 200: a stalled profile request falls back to the stored user without signing out
+- Dòng 225: a held refresh lock times out without bypassing it and can recover
+- Dòng 275: a late refresh body cannot overwrite the recovered session
+- Dòng 355: an expired refresh session clears old credentials and returns to login
+- Dòng 385: reopening the installed app restores the stored session from the root URL
+- Dòng 433: an expired access token uses one same-origin refresh and persists the rotated token
+- Dòng 487: a temporary backend failure does not erase a locally stored session
+- Dòng 523: a device without a session is sent to login
+- Dòng 539: the login route shows the form immediately without an access token
+- Dòng 597: the dashboard route still restores a valid refresh-cookie session
 
 ### edutrack_fe/tests/session-routing.test.mjs
 
@@ -8772,9 +9013,9 @@ export type InvoiceImagePage = {
 
 ### edutrack_fe/types/school.ts
 
-[edutrack_fe/types/school.ts](../../edutrack_fe/types/school.ts) — 823 dòng.
+[edutrack_fe/types/school.ts](../../edutrack_fe/types/school.ts) — 824 dòng.
 
-Exports: `Gender` (1), `StudentStatus` (3), `ClassStatus` (5), `EnrollmentStatus` (7), `ClassScheduleSlot` (9), `ScheduleOverrideAction` (15), `SuspendFixedSchedulePayload` (21), `ResumeFixedSchedulePayload` (25), `UpdateEnrollmentStatusPayload` (30), `LatestFixedSchedule` (34), `ClassScheduleOverview` (43), `ClassTemporarySchedule` (50), `StudentParent` (63), `Student` (70), `CreateStudentPayload` (86), `UpdateStudentPayload` (100), `DeleteStudentMode` (104), `StudentBulkDeleteResult` (106), `StudentSortField` (119), `StudentSortOrder` (125), `StudentListFilters` (127), `StudentImportResult` (136), `Classroom` (147), `ClassroomDetail` (163), `ClassPriceHistoryEntry` (167), `CreateClassPayload` (174), `UpdateClassPayload` (185), `SaveFixedSchedulePayload` (189), `CreateTemporarySchedulePayload` (194), `UpdateTemporarySchedulePayload` (207), `ClassSessionScheduleType` (212), `SaveClassSessionContentPayload` (219), `ClassSessionContent` (228), `TeacherScheduleEventType` (240), `TeacherScheduleClass` (248), `TeacherScheduleDay` (256), `TeacherScheduleEvent` (261), `TeacherWeekSchedule` (282), `DashboardTodayLesson` (290), `DashboardRevenueStats` (296), `DashboardMonthlyRevenue` (305), `DashboardPendingPayment` (311), `DashboardOverviewData` (334), `ScheduleConflict` (355), `ScheduleConflictResult` (360), `ScheduleAvailabilityPayload` (364), `ScheduleTimeSlot` (370), `ScheduleAvailability` (371), `EnrollmentResponse` (373), `EnrollmentBulkResponse` (383), `RemoveStudentsBulkResponse` (395), `AttendanceStatus` (407), `AttendanceRecord` (409), `AttendanceResponse` (420), `TakeAttendanceRecordPayload` (435), `TakeAttendancePayload` (441), `TakeAttendanceBatchPayload` (449), `FlatAttendanceRecord` (453), `AttendanceSheetResponse` (462), `Exam` (467), `ExamScore` (477), `ExamSheetResponse` (486), `CreateExamPayload` (492), `UpdateExamPayload` (501), `TakeExamScoreEntry` (503), `TakeExamScoresBatchPayload` (511), `PaymentStatus` (515), `ReceiptPdfStatus` (521), `ReceiptScope` (522), `ReceiptTeacherSnapshot` (524), `ReceiptClassSnapshot` (539), `ReceiptStudentSnapshot` (547), `ReceiptSessionSnapshot` (555), `ReceiptExamSnapshot` (582), `ReceiptDetail` (597), `ReceiptListItem` (640), `BillingOverviewStudent` (664), `BillingOverview` (674), `StudentBillingOverviewClass` (688), `StudentBillingOverview` (704), `BillingClassSummary` (715), `BillingCandidates` (723), `IssueReceiptPayload` (740), `ReceiptPreviewResponse` (764), `FileDownloadResponse` (770), `ReceiptDownloadResponse` (776), `ReceiptBulkDownloadPayload` (778), `UpdateReceiptPaymentPayload` (782), `AiChatMessage` (793), `AiScheduleSessionResponse` (799), `AiChatResponse` (805), `AiSessionListItem` (809), `AiSessionDetail` (817).
+Exports: `Gender` (1), `StudentStatus` (3), `ClassStatus` (5), `EnrollmentStatus` (7), `ClassScheduleSlot` (9), `ScheduleOverrideAction` (15), `SuspendFixedSchedulePayload` (21), `ResumeFixedSchedulePayload` (25), `UpdateEnrollmentStatusPayload` (30), `LatestFixedSchedule` (34), `ClassScheduleOverview` (43), `ClassTemporarySchedule` (50), `StudentParent` (63), `Student` (70), `CreateStudentPayload` (86), `UpdateStudentPayload` (100), `DeleteStudentMode` (104), `StudentBulkDeleteResult` (106), `StudentSortField` (119), `StudentSortOrder` (125), `StudentListFilters` (127), `StudentImportResult` (137), `Classroom` (148), `ClassroomDetail` (164), `ClassPriceHistoryEntry` (168), `CreateClassPayload` (175), `UpdateClassPayload` (186), `SaveFixedSchedulePayload` (190), `CreateTemporarySchedulePayload` (195), `UpdateTemporarySchedulePayload` (208), `ClassSessionScheduleType` (213), `SaveClassSessionContentPayload` (220), `ClassSessionContent` (229), `TeacherScheduleEventType` (241), `TeacherScheduleClass` (249), `TeacherScheduleDay` (257), `TeacherScheduleEvent` (262), `TeacherWeekSchedule` (283), `DashboardTodayLesson` (291), `DashboardRevenueStats` (297), `DashboardMonthlyRevenue` (306), `DashboardPendingPayment` (312), `DashboardOverviewData` (335), `ScheduleConflict` (356), `ScheduleConflictResult` (361), `ScheduleAvailabilityPayload` (365), `ScheduleTimeSlot` (371), `ScheduleAvailability` (372), `EnrollmentResponse` (374), `EnrollmentBulkResponse` (384), `RemoveStudentsBulkResponse` (396), `AttendanceStatus` (408), `AttendanceRecord` (410), `AttendanceResponse` (421), `TakeAttendanceRecordPayload` (436), `TakeAttendancePayload` (442), `TakeAttendanceBatchPayload` (450), `FlatAttendanceRecord` (454), `AttendanceSheetResponse` (463), `Exam` (468), `ExamScore` (478), `ExamSheetResponse` (487), `CreateExamPayload` (493), `UpdateExamPayload` (502), `TakeExamScoreEntry` (504), `TakeExamScoresBatchPayload` (512), `PaymentStatus` (516), `ReceiptPdfStatus` (522), `ReceiptScope` (523), `ReceiptTeacherSnapshot` (525), `ReceiptClassSnapshot` (540), `ReceiptStudentSnapshot` (548), `ReceiptSessionSnapshot` (556), `ReceiptExamSnapshot` (583), `ReceiptDetail` (598), `ReceiptListItem` (641), `BillingOverviewStudent` (665), `BillingOverview` (675), `StudentBillingOverviewClass` (689), `StudentBillingOverview` (705), `BillingClassSummary` (716), `BillingCandidates` (724), `IssueReceiptPayload` (741), `ReceiptPreviewResponse` (765), `FileDownloadResponse` (771), `ReceiptDownloadResponse` (777), `ReceiptBulkDownloadPayload` (779), `UpdateReceiptPaymentPayload` (783), `AiChatMessage` (794), `AiScheduleSessionResponse` (800), `AiChatResponse` (806), `AiSessionListItem` (810), `AiSessionDetail` (818).
 
 Type contracts / enum values (mã khai báo tại mốc khảo sát):
 
@@ -8913,8 +9154,9 @@ export type StudentListFilters = {
   sortBy?: StudentSortField;
   sortOrder?: StudentSortOrder;
   limit?: string;
+  offset?: string;
 };
-// line 136
+// line 137
 export type StudentImportResult = {
   totalRows: number;
   successCount: number;
@@ -8925,7 +9167,7 @@ export type StudentImportResult = {
     message: string;
   }>;
 };
-// line 147
+// line 148
 export type Classroom = {
   id: string;
   teacherId: string;
@@ -8941,18 +9183,18 @@ export type Classroom = {
   studentCount: number;
   latestFixedSchedule: LatestFixedSchedule | null;
 };
-// line 163
+// line 164
 export type ClassroomDetail = Classroom & {
   students: Student[];
 };
-// line 167
+// line 168
 export type ClassPriceHistoryEntry = {
   id: string | null;
   regularPrice: number;
   makeupPrice: number;
   effectiveFrom: string | null;
 };
-// line 174
+// line 175
 export type CreateClassPayload = {
   name: string;
   description?: string;
@@ -8963,16 +9205,16 @@ export type CreateClassPayload = {
   makeupPrice: number;
   priceEffectiveFrom?: string;
 };
-// line 185
+// line 186
 export type UpdateClassPayload = Partial<CreateClassPayload> & {
   status?: ClassStatus;
 };
-// line 189
+// line 190
 export type SaveFixedSchedulePayload = {
   effectiveFrom: string;
   schedules: ClassScheduleSlot[];
 };
-// line 194
+// line 195
 export type CreateTemporarySchedulePayload = {
   action: ScheduleOverrideAction;
   originalDate?: string;
@@ -8985,19 +9227,19 @@ export type CreateTemporarySchedulePayload = {
   topic?: string;
   content?: string;
 };
-// line 207
+// line 208
 export type UpdateTemporarySchedulePayload = Omit<
   CreateTemporarySchedulePayload,
   "topic" | "content"
 >;
-// line 212
+// line 213
 export type ClassSessionScheduleType =
   | "fixed"
   | "temporary"
   | "extra"
   | "one_on_one"
   | "manual";
-// line 219
+// line 220
 export type SaveClassSessionContentPayload = {
   date: string;
   startTime: string;
@@ -9006,7 +9248,7 @@ export type SaveClassSessionContentPayload = {
   topic?: string;
   content?: string;
 };
-// line 228
+// line 229
 export type ClassSessionContent = {
   id: string;
   classId: string;
@@ -9018,7 +9260,7 @@ export type ClassSessionContent = {
   topic?: string;
   content?: string;
 };
-// line 240
+// line 241
 export type TeacherScheduleEventType =
   | "fixed"
   | "extra"
@@ -9026,7 +9268,7 @@ export type TeacherScheduleEventType =
   | "reschedule"
   | "cancel"
   | "manual";
-// line 248
+// line 249
 export type TeacherScheduleClass = {
   id: string;
   name: string;
@@ -9034,12 +9276,12 @@ export type TeacherScheduleClass = {
   colorIndex: number;
   colorHex?: string;
 };
-// line 256
+// line 257
 export type TeacherScheduleDay = {
   date: string;
   dayOfWeek: number;
 };
-// line 261
+// line 262
 export type TeacherScheduleEvent = {
   id: string;
   classId: string;
@@ -9060,7 +9302,7 @@ export type TeacherScheduleEvent = {
   content?: string;
   lessonContent?: string;
 };
-// line 282
+// line 283
 export type TeacherWeekSchedule = {
   weekStart: string;
   weekEnd: string;
@@ -9068,13 +9310,13 @@ export type TeacherWeekSchedule = {
   classes: TeacherScheduleClass[];
   events: TeacherScheduleEvent[];
 };
-// line 290
+// line 291
 export type DashboardTodayLesson = TeacherScheduleEvent & {
   displayTitle: string;
   statusLabel: string;
   typeLabel: string;
 };
-// line 296
+// line 297
 export type DashboardRevenueStats = {
   issuedAmount: number;
   paidAmount: number;
@@ -9083,13 +9325,13 @@ export type DashboardRevenueStats = {
   pendingReceiptCount: number;
   receiptCount: number;
 };
-// line 305
+// line 306
 export type DashboardMonthlyRevenue = {
   month: number;
   issuedAmount: number;
   collectedAmount: number;
 };
-// line 311
+// line 312
 export type DashboardPendingPayment = {
   id: string;
   classId?: string;
@@ -9112,7 +9354,7 @@ export type DashboardPendingPayment = {
   studentName: string;
   totalAmount: number;
 };
-// line 334
+// line 335
 export type DashboardOverviewData = {
   generatedAt: string;
   today: string;
@@ -9133,29 +9375,29 @@ export type DashboardOverviewData = {
   todayLessons: DashboardTodayLesson[];
   pendingPayments: DashboardPendingPayment[];
 };
-// line 355
+// line 356
 export type ScheduleConflict = {
   classId: string; className: string; scheduleId: string;
   date: string; startTime: string; endTime: string;
   type: "fixed" | "temporary"; message: string;
 };
-// line 360
+// line 361
 export type ScheduleConflictResult = {
   blockingConflicts: ScheduleConflict[];
   warnings: ScheduleConflict[];
 };
-// line 364
+// line 365
 export type ScheduleAvailabilityPayload = {
   classId: string; mode: "fixed" | "temporary"; date: string;
   dayOfWeek?: number; duration: number; startTime: string; endTime: string;
   ignoreOverrideId?: string; originalDate?: string;
   originalStartTime?: string; originalEndTime?: string;
 };
-// line 370
-export type ScheduleTimeSlot = { startTime: string; endTime: string };
 // line 371
+export type ScheduleTimeSlot = { startTime: string; endTime: string };
+// line 372
 export type ScheduleAvailability = { slots: ScheduleTimeSlot[]; warnings: ScheduleConflict[] };
-// line 373
+// line 374
 export type EnrollmentResponse = {
   id: string;
   classId: string;
@@ -9165,7 +9407,7 @@ export type EnrollmentResponse = {
   leftAt?: string | null;
   student: Student;
 };
-// line 383
+// line 384
 export type EnrollmentBulkResponse = {
   totalCount: number;
   successCount: number;
@@ -9177,7 +9419,7 @@ export type EnrollmentBulkResponse = {
     message: string;
   }>;
 };
-// line 395
+// line 396
 export type RemoveStudentsBulkResponse = {
   totalCount: number;
   successCount: number;
@@ -9189,9 +9431,9 @@ export type RemoveStudentsBulkResponse = {
     message: string;
   }>;
 };
-// line 407
+// line 408
 export type AttendanceStatus = "present" | "absent" | "excused" | "late";
-// line 409
+// line 410
 export type AttendanceRecord = {
   id: string;
   studentId: string;
@@ -9202,7 +9444,7 @@ export type AttendanceRecord = {
   note?: string;
   isBilled?: boolean;
 };
-// line 420
+// line 421
 export type AttendanceResponse = {
   sessionId: string | null;
   classId: string;
@@ -9217,13 +9459,13 @@ export type AttendanceResponse = {
     excused: number;
   };
 };
-// line 435
+// line 436
 export interface TakeAttendanceRecordPayload {
   studentId: string;
   status?: AttendanceStatus | null;
   note?: string;
 }
-// line 441
+// line 442
 export type TakeAttendancePayload = {
   date: string;
   startTime: string;
@@ -9231,11 +9473,11 @@ export type TakeAttendancePayload = {
   scheduleEventType?: Exclude<TeacherScheduleEventType, "cancel"> | "manual";
   records: TakeAttendanceRecordPayload[];
 };
-// line 449
+// line 450
 export type TakeAttendanceBatchPayload = {
   sessions: TakeAttendancePayload[];
 };
-// line 453
+// line 454
 export type FlatAttendanceRecord = {
   id: string;
   sessionId: string;
@@ -9244,12 +9486,12 @@ export type FlatAttendanceRecord = {
   note: string;
   isBilled?: boolean;
 };
-// line 462
+// line 463
 export type AttendanceSheetResponse = {
   sessions: TeacherScheduleEvent[];
   records: FlatAttendanceRecord[];
 };
-// line 467
+// line 468
 export type Exam = {
   id: string;
   title: string;
@@ -9259,7 +9501,7 @@ export type Exam = {
   fileUrl?: string;
   fileName?: string;
 };
-// line 477
+// line 478
 export type ExamScore = {
   id: string;
   examId: string;
@@ -9268,13 +9510,13 @@ export type ExamScore = {
   note?: string;
   evidenceImages?: string[];
 };
-// line 486
+// line 487
 export type ExamSheetResponse = {
   students: Student[];
   exams: Exam[];
   scores: ExamScore[];
 };
-// line 492
+// line 493
 export type CreateExamPayload = {
   title: string;
   testDate: string;
@@ -9283,9 +9525,9 @@ export type CreateExamPayload = {
   fileUrl?: string;
   fileName?: string;
 };
-// line 501
+// line 502
 export type UpdateExamPayload = Partial<CreateExamPayload>;
-// line 503
+// line 504
 export type TakeExamScoreEntry = {
   examId: string;
   studentId: string;
@@ -9293,21 +9535,21 @@ export type TakeExamScoreEntry = {
   note?: string;
   evidenceImages?: string[];
 };
-// line 511
+// line 512
 export type TakeExamScoresBatchPayload = {
   scores: TakeExamScoreEntry[];
 };
-// line 515
+// line 516
 export type PaymentStatus =
   | "unpaid"
   | "partially_paid"
   | "paid"
   | "cancelled";
-// line 521
-export type ReceiptPdfStatus = "pending" | "generated" | "failed";
 // line 522
+export type ReceiptPdfStatus = "pending" | "generated" | "failed";
+// line 523
 export type ReceiptScope = "class" | "multi_class";
-// line 524
+// line 525
 export type ReceiptTeacherSnapshot = {
   fullName: string;
   email: string;
@@ -9322,7 +9564,7 @@ export type ReceiptTeacherSnapshot = {
   bankLogoUrl?: string;
   hasPaymentQr: boolean;
 };
-// line 539
+// line 540
 export type ReceiptClassSnapshot = {
   classId?: string;
   className: string;
@@ -9330,7 +9572,7 @@ export type ReceiptClassSnapshot = {
   regularPrice: number;
   makeupPrice: number;
 };
-// line 547
+// line 548
 export type ReceiptStudentSnapshot = {
   studentCode?: string;
   fullName: string;
@@ -9338,7 +9580,7 @@ export type ReceiptStudentSnapshot = {
   parentName?: string;
   parentPhone?: string;
 };
-// line 555
+// line 556
 export type ReceiptSessionSnapshot = {
   tuitionEntryId: string;
   attendanceId?: string;
@@ -9365,7 +9607,7 @@ export type ReceiptSessionSnapshot = {
   amount: number;
   note?: string;
 };
-// line 582
+// line 583
 export type ReceiptExamSnapshot = {
   examId?: string;
   examScoreId?: string;
@@ -9380,7 +9622,7 @@ export type ReceiptExamSnapshot = {
   evidenceImages?: string[];
   teacherRemark?: string;
 };
-// line 597
+// line 598
 export type ReceiptDetail = {
   template?: { id: string; name: string; version: number; revision: string };
   id: string;
@@ -9423,7 +9665,7 @@ export type ReceiptDetail = {
   pdfGeneratedAt?: string | null;
   pdfFailedReason?: string | null;
 };
-// line 640
+// line 641
 export type ReceiptListItem = {
   id: string;
   classId: string;
@@ -9447,7 +9689,7 @@ export type ReceiptListItem = {
   pdfStatus: ReceiptPdfStatus;
   pdfUrl?: string | null;
 };
-// line 664
+// line 665
 export type BillingOverviewStudent = {
   student: Student;
   unbilledLessonCount: number;
@@ -9457,7 +9699,7 @@ export type BillingOverviewStudent = {
   reachedSuggestedCycle: boolean;
   latestReceipt?: ReceiptListItem | null;
 };
-// line 674
+// line 675
 export type BillingOverview = {
   classId: string;
   className: string;
@@ -9471,7 +9713,7 @@ export type BillingOverview = {
   };
   students: BillingOverviewStudent[];
 };
-// line 688
+// line 689
 export type StudentBillingOverviewClass = {
   class: {
     id: string;
@@ -9487,7 +9729,7 @@ export type StudentBillingOverviewClass = {
   reachedSuggestedCycle: boolean;
   latestReceipt?: ReceiptListItem | null;
 };
-// line 704
+// line 705
 export type StudentBillingOverview = {
   student: Student;
   classes: StudentBillingOverviewClass[];
@@ -9498,7 +9740,7 @@ export type StudentBillingOverview = {
     readyToIssueCount: number;
   };
 };
-// line 715
+// line 716
 export type BillingClassSummary = {
   id: string;
   name: string;
@@ -9506,7 +9748,7 @@ export type BillingClassSummary = {
   regularPrice: number;
   makeupPrice: number;
 };
-// line 723
+// line 724
 export type BillingCandidates = {
   class: BillingClassSummary;
   classes?: BillingClassSummary[];
@@ -9523,7 +9765,7 @@ export type BillingCandidates = {
     examCount: number;
   };
 };
-// line 740
+// line 741
 export type IssueReceiptPayload = {
   templateId?: string;
   templateRevision?: string;
@@ -9547,25 +9789,25 @@ export type IssueReceiptPayload = {
     teacherRemark: string;
   }>;
 };
-// line 764
+// line 765
 export type ReceiptPreviewResponse = {
   template: { id: string; name: string; version: number; revision: string };
   receipt: ReceiptDetail;
   html: string;
 };
-// line 770
+// line 771
 export type FileDownloadResponse = {
   blob: Blob;
   contentType?: string;
   fileName: string;
 };
-// line 776
+// line 777
 export type ReceiptDownloadResponse = FileDownloadResponse;
-// line 778
+// line 779
 export type ReceiptBulkDownloadPayload = {
   receiptIds: string[];
 };
-// line 782
+// line 783
 export type UpdateReceiptPaymentPayload = {
   paymentStatus: Exclude<PaymentStatus, "cancelled">;
   paidAmount?: number;
@@ -9574,23 +9816,23 @@ export type UpdateReceiptPaymentPayload = {
   paymentProofUrl?: string;
   paymentProofPublicId?: string;
 };
-// line 793
+// line 794
 export type AiChatMessage = {
   role: "user" | "ai";
   text: string;
   timestamp: string;
 };
-// line 799
+// line 800
 export type AiScheduleSessionResponse = {
   sessionId: string;
   scheduleContext: string;
   greeting: string;
 };
-// line 805
+// line 806
 export type AiChatResponse = {
   reply: string;
 };
-// line 809
+// line 810
 export type AiSessionListItem = {
   sessionId: string;
   messageCount: number;
@@ -9598,7 +9840,7 @@ export type AiSessionListItem = {
   createdAt: string;
   preview: string;
 };
-// line 817
+// line 818
 export type AiSessionDetail = {
   sessionId: string;
   messages: AiChatMessage[];

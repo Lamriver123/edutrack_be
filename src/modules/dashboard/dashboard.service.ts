@@ -21,6 +21,11 @@ import {
   SchedulesService,
   TeacherScheduleEventResponse,
 } from '../schedules/schedules.service';
+import {
+  buildDashboardRevenuePipeline,
+  DashboardRevenueAggregate,
+  toDashboardRevenueSummary,
+} from './dashboard-revenue';
 
 const VIETNAM_TIMEZONE_OFFSET_MS = 7 * 60 * 60 * 1000;
 const DEFAULT_PENDING_LIMIT = 8;
@@ -86,7 +91,7 @@ export class DashboardService {
       activeStudentCount,
       unreadNotificationCount,
       weekSchedule,
-      revenueReceipts,
+      revenueSummary,
       pendingReceipts,
     ] = await Promise.all([
       this.classModel
@@ -100,9 +105,9 @@ export class DashboardService {
         .exec(),
       weekSchedulePromise,
       this.receiptModel
-        .find({ teacherId, paymentStatus: { $ne: PaymentStatus.Cancelled } })
-        .select('issuedAt paidAmount paidAt paymentStatus totalAmount')
-        .lean<RevenueReceipt[]>()
+        .aggregate<DashboardRevenueAggregate>(
+          buildDashboardRevenuePipeline(teacherId, vietnamNow),
+        )
         .exec(),
       this.receiptModel
         .find({
@@ -140,17 +145,8 @@ export class DashboardService {
       .filter((event) => event.date === vietnamNow.todayKey)
       .filter((event) => event.type !== 'cancel')
       .map((event) => this.toTodayLesson(event, vietnamNow.currentMinutes));
-    const currentMonthRevenue = this.buildRevenueStats(
-      revenueReceipts.filter(
-        (receipt) =>
-          receipt.issuedAt &&
-          receipt.issuedAt >= vietnamNow.monthStartUtc &&
-          receipt.issuedAt < vietnamNow.nextMonthStartUtc,
-      ),
-    );
-    const overallRevenue = this.buildRevenueStats(revenueReceipts);
-    const monthlyRevenue = this.buildMonthlyRevenue(
-      revenueReceipts,
+    const revenue = toDashboardRevenueSummary(
+      revenueSummary[0],
       vietnamNow.year,
     );
 
@@ -162,22 +158,9 @@ export class DashboardService {
         activeStudentCount,
         todaySessionCount: todayLessons.length,
         unreadNotificationCount,
-        pendingPaymentCount: overallRevenue.pendingReceiptCount,
+        pendingPaymentCount: revenue.overall.pendingReceiptCount,
       },
-      revenue: {
-        year: vietnamNow.year,
-        monthly: monthlyRevenue,
-        currentMonth: currentMonthRevenue,
-        collectedThisMonth: this.sumPaidAmount(
-          revenueReceipts.filter(
-            (receipt) =>
-              receipt.paidAt &&
-              receipt.paidAt >= vietnamNow.monthStartUtc &&
-              receipt.paidAt < vietnamNow.nextMonthStartUtc,
-          ),
-        ),
-        overall: overallRevenue,
-      },
+      revenue,
       todayLessons,
       pendingPayments: pendingReceipts.map((receipt) =>
         this.toPendingPaymentItem(receipt),
@@ -245,80 +228,6 @@ export class DashboardService {
     }
 
     return 'Cố định';
-  }
-
-  private buildRevenueStats(receipts: RevenueReceipt[]) {
-    const issuedAmount = receipts.reduce(
-      (sum, receipt) => sum + this.resolveMoney(receipt.totalAmount),
-      0,
-    );
-    const paidAmount = this.sumPaidAmount(receipts);
-    const pendingReceiptCount = receipts.filter((receipt) =>
-      [PaymentStatus.Unpaid, PaymentStatus.PartiallyPaid].includes(
-        receipt.paymentStatus,
-      ),
-    ).length;
-    const paidReceiptCount = receipts.filter(
-      (receipt) => receipt.paymentStatus === PaymentStatus.Paid,
-    ).length;
-    const outstandingAmount = receipts.reduce(
-      (sum, receipt) =>
-        sum +
-        Math.max(
-          0,
-          this.resolveMoney(receipt.totalAmount) -
-            this.resolveReceiptPaidAmount(receipt),
-        ),
-      0,
-    );
-
-    return {
-      issuedAmount,
-      paidAmount,
-      outstandingAmount,
-      paidReceiptCount,
-      pendingReceiptCount,
-      receiptCount: receipts.length,
-    };
-  }
-
-  private sumPaidAmount(receipts: RevenueReceipt[]) {
-    return receipts.reduce(
-      (sum, receipt) => sum + this.resolveReceiptPaidAmount(receipt),
-      0,
-    );
-  }
-
-  private buildMonthlyRevenue(receipts: RevenueReceipt[], year: number) {
-    return Array.from({ length: 12 }, (_, monthIndex) => {
-      const monthStartUtc = new Date(
-        Date.UTC(year, monthIndex, 1) - VIETNAM_TIMEZONE_OFFSET_MS,
-      );
-      const nextMonthStartUtc = new Date(
-        Date.UTC(year, monthIndex + 1, 1) - VIETNAM_TIMEZONE_OFFSET_MS,
-      );
-      const issuedReceipts = receipts.filter(
-        (receipt) =>
-          receipt.issuedAt &&
-          receipt.issuedAt >= monthStartUtc &&
-          receipt.issuedAt < nextMonthStartUtc,
-      );
-      const paidReceipts = receipts.filter(
-        (receipt) =>
-          receipt.paidAt &&
-          receipt.paidAt >= monthStartUtc &&
-          receipt.paidAt < nextMonthStartUtc,
-      );
-
-      return {
-        month: monthIndex + 1,
-        issuedAmount: issuedReceipts.reduce(
-          (sum, receipt) => sum + this.resolveMoney(receipt.totalAmount),
-          0,
-        ),
-        collectedAmount: this.sumPaidAmount(paidReceipts),
-      };
-    });
   }
 
   private resolveReceiptPaidAmount(receipt: RevenueReceipt) {

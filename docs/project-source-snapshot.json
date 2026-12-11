@@ -1,8 +1,8 @@
 {
-  "surveyedAt": "2026-11-30",
+  "surveyedAt": "2026-12-11",
   "commits": {
-    "backend": "f09b3d0631711e1ab46b0016f697df1cf6c892dc",
-    "frontend": "5e2b26b6bdec35d99ffddd8e9c7fe45a18f67711"
+    "backend": "9f92d4edb8f64452ee523808d691c301bd10d418",
+    "frontend": "ed3256040498e65aa255c3a783ec4ff02497b3c3"
   },
   "files": [
     {
@@ -7698,6 +7698,90 @@
       "headings": []
     },
     {
+      "file": "edutrack_be/src/modules/dashboard/dashboard-revenue.ts",
+      "lines": 203,
+      "sha256": "760048c5e799585be63c08fb443df84a17f0c31e4142471d02f3b5c8f8666ada",
+      "imports": [
+        {
+          "from": "mongoose",
+          "bindings": "{ PipelineStage, Types }"
+        },
+        {
+          "from": "../school-management/enums",
+          "bindings": "{ PaymentStatus }"
+        }
+      ],
+      "exports": [
+        {
+          "name": "DashboardRevenuePeriod",
+          "line": 15
+        },
+        {
+          "name": "DashboardRevenueAggregate",
+          "line": 21
+        },
+        {
+          "name": "buildDashboardRevenuePipeline",
+          "line": 91
+        },
+        {
+          "name": "toDashboardRevenueSummary",
+          "line": 173
+        }
+      ],
+      "classes": [],
+      "functions": [
+        {
+          "name": "normalizeMoney",
+          "signature": "normalizeMoney(field: string)",
+          "line": 29
+        },
+        {
+          "name": "statsGroup",
+          "signature": "statsGroup(): PipelineStage.Group",
+          "line": 58
+        },
+        {
+          "name": "buildDashboardRevenuePipeline",
+          "signature": "buildDashboardRevenuePipeline(teacherId: Types.ObjectId, period: DashboardRevenuePeriod): PipelineStage[]",
+          "line": 91
+        },
+        {
+          "name": "toDashboardRevenueSummary",
+          "signature": "toDashboardRevenueSummary(result: DashboardRevenueAggregate | undefined, year: number)",
+          "line": 173
+        }
+      ],
+      "types": [
+        {
+          "name": "RevenueStats",
+          "line": 4,
+          "definition": "type RevenueStats = {\n  issuedAmount: number;\n  paidAmount: number;\n  outstandingAmount: number;\n  paidReceiptCount: number;\n  pendingReceiptCount: number;\n  receiptCount: number;\n};"
+        },
+        {
+          "name": "MonthlyTotal",
+          "line": 13,
+          "definition": "type MonthlyTotal = { _id: number; amount: number };"
+        },
+        {
+          "name": "DashboardRevenuePeriod",
+          "line": 15,
+          "definition": "export type DashboardRevenuePeriod = {\n  year: number;\n  monthStartUtc: Date;\n  nextMonthStartUtc: Date;\n};"
+        },
+        {
+          "name": "DashboardRevenueAggregate",
+          "line": 21,
+          "definition": "export type DashboardRevenueAggregate = {\n  overall: RevenueStats[];\n  currentMonth: RevenueStats[];\n  monthlyIssued: MonthlyTotal[];\n  monthlyCollected: MonthlyTotal[];\n  collectedThisMonth: { amount: number }[];\n};"
+        }
+      ],
+      "objects": [],
+      "tests": [],
+      "routes": [],
+      "indexes": [],
+      "calls": [],
+      "headings": []
+    },
+    {
       "file": "edutrack_be/src/modules/dashboard/dashboard.controller.ts",
       "lines": 17,
       "sha256": "3d22ee8bdcf12e4dacd6a341c45faea0738dae5f20c6ae7017098bc2a8627945",
@@ -7821,9 +7905,61 @@
       "headings": []
     },
     {
+      "file": "edutrack_be/src/modules/dashboard/dashboard.service.spec.ts",
+      "lines": 101,
+      "sha256": "d5e0137bdadb048b0b04c78bfda3d3fdac477c790e19a9c33f0e5d7c6e995ae5",
+      "imports": [
+        {
+          "from": "@nestjs/common",
+          "bindings": "{ BadRequestException }"
+        },
+        {
+          "from": "mongoose",
+          "bindings": "{ Types }"
+        },
+        {
+          "from": "./dashboard.service",
+          "bindings": "{ DashboardService }"
+        },
+        {
+          "from": "../school-management/enums",
+          "bindings": "{ ClassStatus, PaymentStatus, StudentStatus, }"
+        }
+      ],
+      "exports": [],
+      "classes": [],
+      "functions": [
+        {
+          "name": "fixture",
+          "signature": "fixture()",
+          "line": 10
+        }
+      ],
+      "types": [],
+      "objects": [],
+      "tests": [
+        {
+          "label": "Dashboard summary data loading",
+          "line": 45
+        },
+        {
+          "label": "uses a teacher-scoped aggregation and only fetches at most eight pending receipts",
+          "line": 46
+        },
+        {
+          "label": "rejects invalid teacher IDs before querying data",
+          "line": 92
+        }
+      ],
+      "routes": [],
+      "indexes": [],
+      "calls": [],
+      "headings": []
+    },
+    {
       "file": "edutrack_be/src/modules/dashboard/dashboard.service.ts",
-      "lines": 443,
-      "sha256": "7a5b7656ffcbf54a0c2277ab2af99931a98b46c34fce4a1f62ed1107e4cb1580",
+      "lines": 352,
+      "sha256": "bbe038846546c6954b68866da28c6ba56240ffb17db93deafd74b36b53e41944",
       "imports": [
         {
           "from": "@nestjs/common",
@@ -7848,12 +7984,16 @@
         {
           "from": "../schedules/schedules.service",
           "bindings": "{ SchedulesService, TeacherScheduleEventResponse, }"
+        },
+        {
+          "from": "./dashboard-revenue",
+          "bindings": "{ buildDashboardRevenuePipeline, DashboardRevenueAggregate, toDashboardRevenueSummary, }"
         }
       ],
       "exports": [
         {
           "name": "DashboardService",
-          "line": 62
+          "line": 67
         }
       ],
       "classes": [
@@ -7862,123 +8002,102 @@
           "decorators": [
             "@Injectable()"
           ],
-          "line": 62,
+          "line": 67,
           "members": [
             {
               "name": "getOverview",
-              "line": 76,
+              "line": 81,
               "decorators": [],
               "signature": "getOverview(teacherIdStr: string)",
               "visibility": "public"
             },
             {
               "name": "toTodayLesson",
-              "line": 188,
+              "line": 171,
               "decorators": [],
               "signature": "toTodayLesson(event: TeacherScheduleEventResponse, currentMinutes: number)",
               "visibility": "private"
             },
             {
               "name": "resolveLessonTitle",
-              "line": 200,
+              "line": 183,
               "decorators": [],
               "signature": "resolveLessonTitle(event: TeacherScheduleEventResponse)",
               "visibility": "private"
             },
             {
               "name": "resolveLessonStatus",
-              "line": 204,
+              "line": 187,
               "decorators": [],
               "signature": "resolveLessonStatus(event: TeacherScheduleEventResponse, currentMinutes: number)",
               "visibility": "private"
             },
             {
               "name": "resolveScheduleTypeLabel",
-              "line": 226,
+              "line": 209,
               "decorators": [],
               "signature": "resolveScheduleTypeLabel(type: TeacherScheduleEventResponse['type'])",
               "visibility": "private"
             },
             {
-              "name": "buildRevenueStats",
-              "line": 250,
-              "decorators": [],
-              "signature": "buildRevenueStats(receipts: RevenueReceipt[])",
-              "visibility": "private"
-            },
-            {
-              "name": "sumPaidAmount",
-              "line": 285,
-              "decorators": [],
-              "signature": "sumPaidAmount(receipts: RevenueReceipt[])",
-              "visibility": "private"
-            },
-            {
-              "name": "buildMonthlyRevenue",
-              "line": 292,
-              "decorators": [],
-              "signature": "buildMonthlyRevenue(receipts: RevenueReceipt[], year: number)",
-              "visibility": "private"
-            },
-            {
               "name": "resolveReceiptPaidAmount",
-              "line": 324,
+              "line": 233,
               "decorators": [],
               "signature": "resolveReceiptPaidAmount(receipt: RevenueReceipt)",
               "visibility": "private"
             },
             {
               "name": "toPendingPaymentItem",
-              "line": 334,
+              "line": 243,
               "decorators": [],
               "signature": "toPendingPaymentItem(receipt: PendingReceipt)",
               "visibility": "private"
             },
             {
               "name": "getReceiptClassNames",
-              "line": 362,
+              "line": 271,
               "decorators": [],
               "signature": "getReceiptClassNames(receipt: PendingReceipt)",
               "visibility": "private"
             },
             {
               "name": "getReceiptClassColor",
-              "line": 371,
+              "line": 280,
               "decorators": [],
               "signature": "getReceiptClassColor(receipt: PendingReceipt)",
               "visibility": "private"
             },
             {
               "name": "uniqueNonEmpty",
-              "line": 378,
+              "line": 287,
               "decorators": [],
               "signature": "uniqueNonEmpty(values: unknown[])",
               "visibility": "private"
             },
             {
               "name": "getVietnamNowContext",
-              "line": 393,
+              "line": 302,
               "decorators": [],
               "signature": "getVietnamNowContext(now = new Date())",
               "visibility": "private"
             },
             {
               "name": "parseTimeToMinutes",
-              "line": 413,
+              "line": 322,
               "decorators": [],
               "signature": "parseTimeToMinutes(time?: string)",
               "visibility": "private"
             },
             {
               "name": "resolveMoney",
-              "line": 427,
+              "line": 336,
               "decorators": [],
               "signature": "resolveMoney(value?: number)",
               "visibility": "private"
             },
             {
               "name": "toObjectId",
-              "line": 435,
+              "line": 344,
               "decorators": [],
               "signature": "toObjectId(value: string, fieldName: string)",
               "visibility": "private"
@@ -7990,18 +8109,18 @@
       "types": [
         {
           "name": "RevenueReceipt",
-          "line": 28,
-          "definition": "type RevenueReceipt = {\r\n  _id: Types.ObjectId;\r\n  issuedAt?: Date;\r\n  paidAmount?: number;\r\n  paidAt?: Date;\r\n  paymentStatus: PaymentStatus;\r\n  totalAmount?: number;\r\n};"
+          "line": 33,
+          "definition": "type RevenueReceipt = {\n  _id: Types.ObjectId;\n  issuedAt?: Date;\n  paidAmount?: number;\n  paidAt?: Date;\n  paymentStatus: PaymentStatus;\n  totalAmount?: number;\n};"
         },
         {
           "name": "ReceiptClassSnapshotLite",
-          "line": 37,
-          "definition": "type ReceiptClassSnapshotLite = {\r\n  classId?: Types.ObjectId;\r\n  className?: string;\r\n  colorHex?: string;\r\n};"
+          "line": 42,
+          "definition": "type ReceiptClassSnapshotLite = {\n  classId?: Types.ObjectId;\n  className?: string;\n  colorHex?: string;\n};"
         },
         {
           "name": "PendingReceipt",
-          "line": 43,
-          "definition": "type PendingReceipt = RevenueReceipt & {\r\n  classId?: Types.ObjectId;\r\n  classSnapshot?: ReceiptClassSnapshotLite;\r\n  classSnapshots?: ReceiptClassSnapshotLite[];\r\n  dueDate?: Date;\r\n  lessonCount?: number;\r\n  periodEnd?: Date;\r\n  periodStart?: Date;\r\n  pdfStatus?: ReceiptPdfStatus;\r\n  receiptNumber?: string;\r\n  studentId?: Types.ObjectId;\r\n  studentSnapshot?: {\r\n    fullName?: string;\r\n    parentName?: string;\r\n    parentPhone?: string;\r\n    studentCode?: string;\r\n  };\r\n};"
+          "line": 48,
+          "definition": "type PendingReceipt = RevenueReceipt & {\n  classId?: Types.ObjectId;\n  classSnapshot?: ReceiptClassSnapshotLite;\n  classSnapshots?: ReceiptClassSnapshotLite[];\n  dueDate?: Date;\n  lessonCount?: number;\n  periodEnd?: Date;\n  periodStart?: Date;\n  pdfStatus?: ReceiptPdfStatus;\n  receiptNumber?: string;\n  studentId?: Types.ObjectId;\n  studentSnapshot?: {\n    fullName?: string;\n    parentName?: string;\n    parentPhone?: string;\n    studentCode?: string;\n  };\n};"
         }
       ],
       "objects": [],
@@ -12073,6 +12192,167 @@
       "headings": []
     },
     {
+      "file": "edutrack_be/src/modules/receipts/receipt-pdf-download.spec.ts",
+      "lines": 123,
+      "sha256": "aa20c5b455c76ac9deb630b6e5b561480558788a2238c5f79371d1bf3edaf357",
+      "imports": [
+        {
+          "from": "./receipt-pdf-download",
+          "bindings": "{ downloadStoredReceiptPdf, ReceiptPdfDownloadCache, }"
+        }
+      ],
+      "exports": [],
+      "classes": [],
+      "functions": [],
+      "types": [],
+      "objects": [],
+      "tests": [
+        {
+          "label": "stored receipt PDF download",
+          "line": 9
+        },
+        {
+          "label": "downloads an existing PDF with a deadline and without following redirects",
+          "line": 12
+        },
+        {
+          "label": "does not fetch an unsafe stored URL: %s",
+          "line": 24
+        },
+        {
+          "label": "rejects a successful non-PDF response instead of opening an empty viewer",
+          "line": 38
+        },
+        {
+          "label": "rejects an oversized file before buffering it",
+          "line": 45
+        },
+        {
+          "label": "also bounds streamed content when content-length is absent",
+          "line": 54
+        },
+        {
+          "label": "receipt PDF download cache",
+          "line": 70
+        },
+        {
+          "label": "coalesces concurrent loads and reuses successful bytes",
+          "line": 73
+        },
+        {
+          "label": "does not cache failed loads and allows retry",
+          "line": 93
+        },
+        {
+          "label": "expires entries after five minutes",
+          "line": 104
+        },
+        {
+          "label": "evicts old entries instead of retaining every invoice indefinitely",
+          "line": 114
+        }
+      ],
+      "routes": [],
+      "indexes": [],
+      "calls": [],
+      "headings": []
+    },
+    {
+      "file": "edutrack_be/src/modules/receipts/receipt-pdf-download.ts",
+      "lines": 107,
+      "sha256": "11b5d7fd9cb13e96377ba056fe8bfdc80876251151d268373e0a1d6b728ee692",
+      "imports": [],
+      "exports": [
+        {
+          "name": "isReceiptPdf",
+          "line": 6
+        },
+        {
+          "name": "downloadStoredReceiptPdf",
+          "line": 10
+        },
+        {
+          "name": "ReceiptPdfDownloadCache",
+          "line": 57
+        }
+      ],
+      "classes": [
+        {
+          "name": "ReceiptPdfDownloadCache",
+          "decorators": [],
+          "line": 57,
+          "members": [
+            {
+              "name": "entries",
+              "line": 58,
+              "decorators": [],
+              "type": "",
+              "optional": false,
+              "initializer": "new Map< string, { buffer: Buffer; expiresAt: number } >()"
+            },
+            {
+              "name": "pending",
+              "line": 62,
+              "decorators": [],
+              "type": "",
+              "optional": false,
+              "initializer": "new Map<string, Promise<Buffer>>()"
+            },
+            {
+              "name": "bytes",
+              "line": 63,
+              "decorators": [],
+              "type": "",
+              "optional": false,
+              "initializer": "0"
+            },
+            {
+              "name": "get",
+              "line": 65,
+              "decorators": [],
+              "signature": "get(key: string, load: () => Promise<Buffer>)",
+              "visibility": "public"
+            },
+            {
+              "name": "remove",
+              "line": 101,
+              "decorators": [],
+              "signature": "remove(key: string)",
+              "visibility": "private"
+            }
+          ]
+        }
+      ],
+      "functions": [
+        {
+          "name": "isReceiptPdf",
+          "signature": "isReceiptPdf(buffer: Buffer)",
+          "line": 6
+        },
+        {
+          "name": "downloadStoredReceiptPdf",
+          "signature": "downloadStoredReceiptPdf(value: string)",
+          "line": 10
+        }
+      ],
+      "types": [],
+      "objects": [],
+      "tests": [],
+      "routes": [],
+      "indexes": [],
+      "calls": [
+        {
+          "fn": "fetch",
+          "args": [
+            "url",
+            "{ signal: AbortSignal.timeout(10_000), redirect: 'error', }"
+          ],
+          "line": 23
+        }
+      ],
+      "headings": []
+    },
+    {
       "file": "edutrack_be/src/modules/receipts/receipt-pdf.service.spec.ts",
       "lines": 52,
       "sha256": "0430dc4fae670506b974544f041661967eca13d1c78c8201093356545bfacf8e",
@@ -12873,6 +13153,78 @@
       "headings": []
     },
     {
+      "file": "edutrack_be/src/modules/receipts/receipts-download.spec.ts",
+      "lines": 137,
+      "sha256": "b65ba41b2340f69b16a68a9751cae391c13626c9174424e657ee7348d233724e",
+      "imports": [
+        {
+          "from": "@nestjs/common",
+          "bindings": "{ NotFoundException }"
+        },
+        {
+          "from": "mongoose",
+          "bindings": "{ Types }"
+        },
+        {
+          "from": "./receipts.service",
+          "bindings": "{ ReceiptsService }"
+        },
+        {
+          "from": "../school-management/enums",
+          "bindings": "{ ReceiptPdfStatus }"
+        },
+        {
+          "from": "../school-management/schemas",
+          "bindings": "{ ReceiptDocument }"
+        }
+      ],
+      "exports": [],
+      "classes": [],
+      "functions": [
+        {
+          "name": "fixture",
+          "signature": "fixture()",
+          "line": 11
+        }
+      ],
+      "types": [],
+      "objects": [],
+      "tests": [
+        {
+          "label": "issued receipt downloads",
+          "line": 46
+        },
+        {
+          "label": "uses the saved PDF and does not launch another render, including repeated views",
+          "line": 49
+        },
+        {
+          "label": "checks ownership again even when the file bytes are cached",
+          "line": 70
+        },
+        {
+          "label": "uses a new cache key after retry generates a newer PDF",
+          "line": 86
+        },
+        {
+          "label": "falls back to the existing snapshot when the stored file is unavailable",
+          "line": 97
+        },
+        {
+          "label": "keeps legacy receipts without a stored URL downloadable",
+          "line": 113
+        },
+        {
+          "label": "also uses stored PDFs in bulk downloads after validating all ownership",
+          "line": 122
+        }
+      ],
+      "routes": [],
+      "indexes": [],
+      "calls": [],
+      "headings": []
+    },
+    {
       "file": "edutrack_be/src/modules/receipts/receipts-template-flow.spec.ts",
       "lines": 232,
       "sha256": "5fae23dce17ccca4848b79b36a26eb7fc1c89585d419d947c71510b358cd4f63",
@@ -13404,8 +13756,8 @@
     },
     {
       "file": "edutrack_be/src/modules/receipts/receipts.service.ts",
-      "lines": 2993,
-      "sha256": "98a8723bbe2ab4d821d5adb585c22c518abbcae6841f77cecb8f55269c703179",
+      "lines": 3018,
+      "sha256": "be102861ff3f3bd5c7f7ec2b8df61f3598ab1631c5c9d1569e17e361d625f2c3",
       "imports": [
         {
           "from": "@nestjs/common",
@@ -13468,6 +13820,10 @@
           "bindings": "{ ReceiptDesignService }"
         },
         {
+          "from": "./receipt-pdf-download",
+          "bindings": "{ downloadStoredReceiptPdf, ReceiptPdfDownloadCache, }"
+        },
+        {
           "from": "../school-management/schemas/receipt-template-snapshot.schema",
           "bindings": "{ ReceiptTemplateSnapshot }"
         }
@@ -13475,7 +13831,7 @@
       "exports": [
         {
           "name": "ReceiptsService",
-          "line": 117
+          "line": 121
         }
       ],
       "classes": [
@@ -13484,571 +13840,586 @@
           "decorators": [
             "@Injectable()"
           ],
-          "line": 117,
+          "line": 121,
           "members": [
             {
+              "name": "pdfDownloads",
+              "line": 123,
+              "decorators": [],
+              "type": "",
+              "optional": false,
+              "initializer": ""
+            },
+            {
               "name": "getClassBillingOverview",
-              "line": 151,
+              "line": 157,
               "decorators": [],
               "signature": "getClassBillingOverview(teacherIdStr: string, classIdStr: string, query: QueryBillingDto)",
               "visibility": "public"
             },
             {
               "name": "getBillingCandidates",
-              "line": 283,
+              "line": 289,
               "decorators": [],
               "signature": "getBillingCandidates(teacherIdStr: string, classIdStr: string, studentIdStr: string, query: QueryBillingDto)",
               "visibility": "public"
             },
             {
               "name": "getStudentBillingOverview",
-              "line": 300,
+              "line": 306,
               "decorators": [],
               "signature": "getStudentBillingOverview(teacherIdStr: string, studentIdStr: string, query: QueryBillingDto)",
               "visibility": "public"
             },
             {
               "name": "getStudentBillingCandidates",
-              "line": 438,
+              "line": 444,
               "decorators": [],
               "signature": "getStudentBillingCandidates(teacherIdStr: string, studentIdStr: string, query: QueryBillingDto)",
               "visibility": "public"
             },
             {
               "name": "getBillingCandidatesForClasses",
-              "line": 459,
+              "line": 465,
               "decorators": [],
               "signature": "getBillingCandidatesForClasses(teacherId: Types.ObjectId, studentId: Types.ObjectId, classIds: Types.ObjectId[], query: QueryBillingDto)",
               "visibility": "private"
             },
             {
               "name": "previewReceipt",
-              "line": 522,
+              "line": 528,
               "decorators": [],
               "signature": "previewReceipt(teacherIdStr: string, classIdStr: string, studentIdStr: string, dto: IssueReceiptDto)",
               "visibility": "public"
             },
             {
               "name": "previewStudentReceipt",
-              "line": 552,
+              "line": 558,
               "decorators": [],
               "signature": "previewStudentReceipt(teacherIdStr: string, studentIdStr: string, dto: IssueReceiptDto)",
               "visibility": "public"
             },
             {
               "name": "issueReceipt",
-              "line": 586,
+              "line": 592,
               "decorators": [],
               "signature": "issueReceipt(teacherIdStr: string, classIdStr: string, studentIdStr: string, dto: IssueReceiptDto)",
               "visibility": "public"
             },
             {
               "name": "issueStudentReceipt",
-              "line": 635,
+              "line": 641,
               "decorators": [],
               "signature": "issueStudentReceipt(teacherIdStr: string, studentIdStr: string, dto: IssueReceiptDto)",
               "visibility": "public"
             },
             {
               "name": "listReceipts",
-              "line": 694,
+              "line": 700,
               "decorators": [],
               "signature": "listReceipts(teacherIdStr: string, query: QueryReceiptsDto)",
               "visibility": "public"
             },
             {
               "name": "findReceiptById",
-              "line": 735,
+              "line": 741,
               "decorators": [],
               "signature": "findReceiptById(teacherIdStr: string, receiptIdStr: string)",
               "visibility": "public"
             },
             {
               "name": "getReceiptDownload",
-              "line": 744,
+              "line": 750,
               "decorators": [],
               "signature": "getReceiptDownload(teacherIdStr: string, receiptIdStr: string)",
               "visibility": "public"
             },
             {
               "name": "getReceiptsBulkDownload",
-              "line": 757,
+              "line": 763,
               "decorators": [],
               "signature": "getReceiptsBulkDownload(teacherIdStr: string, receiptIdStrs: string[])",
               "visibility": "public"
             },
             {
               "name": "retryRenderPdf",
-              "line": 823,
+              "line": 829,
               "decorators": [],
               "signature": "retryRenderPdf(teacherIdStr: string, receiptIdStr: string)",
               "visibility": "public"
             },
             {
               "name": "validateReceiptOwnership",
-              "line": 829,
+              "line": 835,
               "decorators": [],
               "signature": "validateReceiptOwnership(teacherIdStr: string, receiptIdStr: string)",
               "visibility": "public"
             },
             {
               "name": "updatePayment",
-              "line": 835,
+              "line": 841,
               "decorators": [],
               "signature": "updatePayment(teacherIdStr: string, receiptIdStr: string, dto: UpdateReceiptPaymentDto)",
               "visibility": "public"
             },
             {
               "name": "cancelReceipt",
-              "line": 918,
+              "line": 924,
               "decorators": [],
               "signature": "cancelReceipt(teacherIdStr: string, receiptIdStr: string)",
               "visibility": "public"
             },
             {
               "name": "persistIssuedReceipt",
-              "line": 938,
+              "line": 944,
               "decorators": [],
               "signature": "persistIssuedReceipt(teacherIdStr: string, classIdStr: string, studentIdStr: string, dto: IssueReceiptDto, session?: ClientSession)",
               "visibility": "private"
             },
             {
               "name": "persistIssuedReceiptForClasses",
-              "line": 954,
+              "line": 960,
               "decorators": [],
               "signature": "persistIssuedReceiptForClasses(teacherIdStr: string, classIdStrs: string[], studentIdStr: string, dto: IssueReceiptDto, session?: ClientSession)",
               "visibility": "private"
             },
             {
               "name": "buildReceiptDraft",
-              "line": 1095,
+              "line": 1101,
               "decorators": [],
               "signature": "buildReceiptDraft(teacherIdStr: string, classIdStr: string, studentIdStr: string, dto: IssueReceiptDto, session?: ClientSession): Promise<ReceiptDraft>",
               "visibility": "private"
             },
             {
               "name": "buildReceiptDraftForClasses",
-              "line": 1111,
+              "line": 1117,
               "decorators": [],
               "signature": "buildReceiptDraftForClasses(teacherIdStr: string, classIdStrs: string[], studentIdStr: string, dto: IssueReceiptDto, session?: ClientSession): Promise<ReceiptDraft>",
               "visibility": "private"
             },
             {
               "name": "renderAndUploadReceiptPdf",
-              "line": 1252,
+              "line": 1258,
               "decorators": [],
               "signature": "renderAndUploadReceiptPdf(teacherIdStr: string, receiptIdStr: string)",
               "visibility": "private"
             },
             {
+              "name": "getDownloadableReceiptPdf",
+              "line": 1313,
+              "decorators": [],
+              "signature": "getDownloadableReceiptPdf(receipt: ReceiptDocument)",
+              "visibility": "private"
+            },
+            {
               "name": "renderReceiptPdfBuffer",
-              "line": 1307,
+              "line": 1332,
               "decorators": [],
               "signature": "renderReceiptPdfBuffer(receipt: ReceiptDocument)",
               "visibility": "private"
             },
             {
               "name": "cancelReceiptCore",
-              "line": 1365,
+              "line": 1390,
               "decorators": [],
               "signature": "cancelReceiptCore(teacherIdStr: string, receiptIdStr: string, session?: ClientSession)",
               "visibility": "private"
             },
             {
               "name": "findUnbilledTuitionEntries",
-              "line": 1455,
+              "line": 1480,
               "decorators": [],
               "signature": "findUnbilledTuitionEntries(teacherId: Types.ObjectId, classIds: Types.ObjectId[], studentId: Types.ObjectId, range: DateRange, tuitionEntryIds?: string[], session?: ClientSession)",
               "visibility": "private"
             },
             {
               "name": "findAttendanceMap",
-              "line": 1571,
+              "line": 1596,
               "decorators": [],
               "signature": "findAttendanceMap(teacherId: Types.ObjectId, attendanceIds: Types.ObjectId[], session?: ClientSession)",
               "visibility": "private"
             },
             {
               "name": "findAttendanceBySessionStudentMap",
-              "line": 1598,
+              "line": 1623,
               "decorators": [],
               "signature": "findAttendanceBySessionStudentMap(teacherId: Types.ObjectId, classIds: Types.ObjectId[], studentId: Types.ObjectId, sessionIds: Types.ObjectId[], session?: ClientSession)",
               "visibility": "private"
             },
             {
               "name": "resolveReceiptAttendanceIds",
-              "line": 1635,
+              "line": 1660,
               "decorators": [],
               "signature": "resolveReceiptAttendanceIds(teacherId: Types.ObjectId, classIds: Types.ObjectId[], studentId: Types.ObjectId, refs: ReceiptAttendanceRef[], session?: ClientSession)",
               "visibility": "private"
             },
             {
               "name": "findSessionMap",
-              "line": 1678,
+              "line": 1703,
               "decorators": [],
               "signature": "findSessionMap(teacherId: Types.ObjectId, sessionIds: Types.ObjectId[], session?: ClientSession)",
               "visibility": "private"
             },
             {
               "name": "findExamSnapshots",
-              "line": 1705,
+              "line": 1730,
               "decorators": [],
               "signature": "findExamSnapshots(teacherId: Types.ObjectId, classIds: Types.ObjectId[], studentId: Types.ObjectId, classMap: Map<string, ClassDocument>, periodStart: Date, periodEnd: Date, examRemarkMap: Map<string, string>, session?: ClientSession): Promise<Array<Record<string, unknown>>>",
               "visibility": "private"
             },
             {
               "name": "validateBillingScope",
-              "line": 1786,
+              "line": 1811,
               "decorators": [],
               "signature": "validateBillingScope(teacherId: Types.ObjectId, classId: Types.ObjectId, studentId: Types.ObjectId, session?: ClientSession, includeTeacher = false)",
               "visibility": "private"
             },
             {
               "name": "validateMultiClassBillingScope",
-              "line": 1846,
+              "line": 1871,
               "decorators": [],
               "signature": "validateMultiClassBillingScope(teacherId: Types.ObjectId, classIds: Types.ObjectId[], studentId: Types.ObjectId, session?: ClientSession, includeTeacher = false)",
               "visibility": "private"
             },
             {
               "name": "findStudentForTeacherOrThrow",
-              "line": 1925,
+              "line": 1950,
               "decorators": [],
               "signature": "findStudentForTeacherOrThrow(teacherId: Types.ObjectId, studentId: Types.ObjectId)",
               "visibility": "private"
             },
             {
               "name": "findClassesForTeacherOrThrow",
-              "line": 1943,
+              "line": 1968,
               "decorators": [],
               "signature": "findClassesForTeacherOrThrow(teacherId: Types.ObjectId, classIds: Types.ObjectId[], session?: ClientSession)",
               "visibility": "private"
             },
             {
               "name": "resolveStudentBillingClassIds",
-              "line": 1973,
+              "line": 1998,
               "decorators": [],
               "signature": "resolveStudentBillingClassIds(teacherId: Types.ObjectId, studentId: Types.ObjectId, rawClassIds?: string[], session?: ClientSession)",
               "visibility": "private"
             },
             {
               "name": "filterActiveClassIds",
-              "line": 2020,
+              "line": 2045,
               "decorators": [],
               "signature": "filterActiveClassIds(classIds: Types.ObjectId[], teacherId: Types.ObjectId, session?: ClientSession): Promise<Types.ObjectId[]>",
               "visibility": "private"
             },
             {
               "name": "resolveStudentReceiptClassIds",
-              "line": 2047,
+              "line": 2072,
               "decorators": [],
               "signature": "resolveStudentReceiptClassIds(teacherIdStr: string, studentIdStr: string, dto: IssueReceiptDto, session?: ClientSession)",
               "visibility": "private"
             },
             {
               "name": "toClassDocumentMap",
-              "line": 2070,
+              "line": 2095,
               "decorators": [],
               "signature": "toClassDocumentMap(classrooms: ClassDocument[])",
               "visibility": "private"
             },
             {
               "name": "withClassMetadata",
-              "line": 2076,
+              "line": 2101,
               "decorators": [],
               "signature": "withClassMetadata(tuitionEntries: Array<Record<string, any>>, classMap: Map<string, ClassDocument>): Array<Record<string, any>>",
               "visibility": "private"
             },
             {
               "name": "getReceiptClassIds",
-              "line": 2109,
+              "line": 2134,
               "decorators": [],
               "signature": "getReceiptClassIds(receipt: Record<string, any>)",
               "visibility": "private"
             },
             {
               "name": "getReceiptClassNames",
-              "line": 2119,
+              "line": 2144,
               "decorators": [],
               "signature": "getReceiptClassNames(receipt: Record<string, any>)",
               "visibility": "private"
             },
             {
               "name": "getReceiptClassObjectIds",
-              "line": 2136,
+              "line": 2161,
               "decorators": [],
               "signature": "getReceiptClassObjectIds(receipt: Record<string, any>)",
               "visibility": "private"
             },
             {
               "name": "findClassForTeacherOrThrow",
-              "line": 2144,
+              "line": 2169,
               "decorators": [],
               "signature": "findClassForTeacherOrThrow(teacherId: Types.ObjectId, classId: Types.ObjectId)",
               "visibility": "private"
             },
             {
               "name": "findReceiptForTeacherOrThrow",
-              "line": 2163,
+              "line": 2188,
               "decorators": [],
               "signature": "findReceiptForTeacherOrThrow(teacherIdStr: string, receiptIdStr: string, session?: ClientSession)",
               "visibility": "private"
             },
             {
               "name": "createBillingCycleFromDraft",
-              "line": 2188,
+              "line": 2213,
               "decorators": [],
               "signature": "createBillingCycleFromDraft(draft: ReceiptDraft, session?: ClientSession)",
               "visibility": "private"
             },
             {
               "name": "generateReceiptNumber",
-              "line": 2226,
+              "line": 2251,
               "decorators": [],
               "signature": "generateReceiptNumber(teacherId: Types.ObjectId, session?: ClientSession)",
               "visibility": "private"
             },
             {
               "name": "resolvePaidAmount",
-              "line": 2248,
+              "line": 2273,
               "decorators": [],
               "signature": "resolvePaidAmount(dto: UpdateReceiptPaymentDto, totalAmount: number)",
               "visibility": "private"
             },
             {
               "name": "resolveDraftPeriod",
-              "line": 2274,
+              "line": 2299,
               "decorators": [],
               "signature": "resolveDraftPeriod(range: DateRange, tuitionEntries: Array<Record<string, any>>)",
               "visibility": "private"
             },
             {
               "name": "parseDateRange",
-              "line": 2314,
+              "line": 2339,
               "decorators": [],
               "signature": "parseDateRange(fromDate?: string, toDate?: string): DateRange",
               "visibility": "private"
             },
             {
               "name": "assignDateRangeFilter",
-              "line": 2334,
+              "line": 2359,
               "decorators": [],
               "signature": "assignDateRangeFilter(filter: Record<string, unknown>, field: string, range: DateRange)",
               "visibility": "private"
             },
             {
               "name": "parseDate",
-              "line": 2354,
+              "line": 2379,
               "decorators": [],
               "signature": "parseDate(value: string, label: string)",
               "visibility": "private"
             },
             {
               "name": "endOfVietnamDate",
-              "line": 2386,
+              "line": 2411,
               "decorators": [],
               "signature": "endOfVietnamDate(date: Date)",
               "visibility": "private"
             },
             {
               "name": "toVietnamDateKey",
-              "line": 2395,
+              "line": 2420,
               "decorators": [],
               "signature": "toVietnamDateKey(date: Date)",
               "visibility": "private"
             },
             {
               "name": "getTeacherPaymentQrDataUrl",
-              "line": 2404,
+              "line": 2429,
               "decorators": [],
               "signature": "getTeacherPaymentQrDataUrl(teacherId: Types.ObjectId)",
               "visibility": "private"
             },
             {
               "name": "getBankLogoDataUrl",
-              "line": 2422,
+              "line": 2447,
               "decorators": [],
               "signature": "getBankLogoDataUrl(teacherSnapshot: Record<string, unknown>)",
               "visibility": "private"
             },
             {
               "name": "renderReceiptDesign",
-              "line": 2432,
+              "line": 2457,
               "decorators": [],
               "signature": "renderReceiptDesign(receipt: Record<string, unknown>, template: ReceiptTemplateSnapshot, paymentQrDataUrl?: string, bankLogoDataUrl?: string)",
               "visibility": "private"
             },
             {
               "name": "toBuffer",
-              "line": 2448,
+              "line": 2473,
               "decorators": [],
               "signature": "toBuffer(value: unknown)",
               "visibility": "private"
             },
             {
               "name": "toReceiptPreviewResponse",
-              "line": 2489,
+              "line": 2514,
               "decorators": [],
               "signature": "toReceiptPreviewResponse(draft: ReceiptDraft)",
               "visibility": "private"
             },
             {
               "name": "toReceiptListItem",
-              "line": 2532,
+              "line": 2557,
               "decorators": [],
               "signature": "toReceiptListItem(receipt: Record<string, any>)",
               "visibility": "private"
             },
             {
               "name": "getPeriodString",
-              "line": 2562,
+              "line": 2587,
               "decorators": [],
               "signature": "getPeriodString(receipt: ReceiptDocument | Record<string, any>)",
               "visibility": "private"
             },
             {
               "name": "buildReceiptPdfFileName",
-              "line": 2579,
+              "line": 2604,
               "decorators": [],
               "signature": "buildReceiptPdfFileName(receipt: ReceiptDocument | Record<string, any>)",
               "visibility": "private"
             },
             {
               "name": "toUniqueZipFileName",
-              "line": 2597,
+              "line": 2622,
               "decorators": [],
               "signature": "toUniqueZipFileName(fileName: string, seenFileNames: Set<string>)",
               "visibility": "private"
             },
             {
               "name": "toZipEntryFileName",
-              "line": 2624,
+              "line": 2649,
               "decorators": [],
               "signature": "toZipEntryFileName(fileName: string)",
               "visibility": "private"
             },
             {
               "name": "buildZipArchive",
-              "line": 2635,
+              "line": 2660,
               "decorators": [],
               "signature": "buildZipArchive(files: Array<{ buffer: Buffer; fileName: string; modifiedAt: Date }>)",
               "visibility": "private"
             },
             {
               "name": "toZipDosDateTime",
-              "line": 2716,
+              "line": 2741,
               "decorators": [],
               "signature": "toZipDosDateTime(value: Date)",
               "visibility": "private"
             },
             {
               "name": "crc32",
-              "line": 2732,
+              "line": 2757,
               "decorators": [],
               "signature": "crc32(buffer: Buffer)",
               "visibility": "private"
             },
             {
               "name": "toFileNamePart",
-              "line": 2742,
+              "line": 2767,
               "decorators": [],
               "signature": "toFileNamePart(value: unknown, fallback: string)",
               "visibility": "private"
             },
             {
               "name": "toReceiptResponse",
-              "line": 2761,
+              "line": 2786,
               "decorators": [],
               "signature": "toReceiptResponse(receipt: ReceiptDocument | Record<string, any>)",
               "visibility": "private"
             },
             {
               "name": "toTeacherSnapshot",
-              "line": 2819,
+              "line": 2844,
               "decorators": [],
               "signature": "toTeacherSnapshot(teacher: UserDocument)",
               "visibility": "private"
             },
             {
               "name": "toClassSnapshot",
-              "line": 2838,
+              "line": 2863,
               "decorators": [],
               "signature": "toClassSnapshot(classroom: ClassDocument)",
               "visibility": "private"
             },
             {
               "name": "toClassSnapshotResponse",
-              "line": 2848,
+              "line": 2873,
               "decorators": [],
               "signature": "toClassSnapshotResponse(snapshot?: Record<string, any>)",
               "visibility": "private"
             },
             {
               "name": "toReceiptSessionSnapshotResponse",
-              "line": 2859,
+              "line": 2884,
               "decorators": [],
               "signature": "toReceiptSessionSnapshotResponse(item: Record<string, any>)",
               "visibility": "private"
             },
             {
               "name": "toReceiptExamSnapshotResponse",
-              "line": 2872,
+              "line": 2897,
               "decorators": [],
               "signature": "toReceiptExamSnapshotResponse(item: Record<string, any>)",
               "visibility": "private"
             },
             {
               "name": "toClassSummary",
-              "line": 2881,
+              "line": 2906,
               "decorators": [],
               "signature": "toClassSummary(classroom: ClassDocument)",
               "visibility": "private"
             },
             {
               "name": "toStudentSnapshot",
-              "line": 2891,
+              "line": 2916,
               "decorators": [],
               "signature": "toStudentSnapshot(student: StudentDocument)",
               "visibility": "private"
             },
             {
               "name": "toStudentResponse",
-              "line": 2901,
+              "line": 2926,
               "decorators": [],
               "signature": "toStudentResponse(student: StudentDocument | Record<string, any>)",
               "visibility": "private"
             },
             {
               "name": "toUniqueObjectIds",
-              "line": 2922,
+              "line": 2947,
               "decorators": [],
               "signature": "toUniqueObjectIds(values: unknown[])",
               "visibility": "private"
             },
             {
               "name": "toObjectId",
-              "line": 2947,
+              "line": 2972,
               "decorators": [],
               "signature": "toObjectId(value: string, fieldName: string)",
               "visibility": "private"
             },
             {
               "name": "getErrorMessage",
-              "line": 2955,
+              "line": 2980,
               "decorators": [],
               "signature": "getErrorMessage(error: unknown)",
               "visibility": "private"
             },
             {
               "name": "isTransactionUnsupportedError",
-              "line": 2963,
+              "line": 2988,
               "decorators": [],
               "signature": "isTransactionUnsupportedError(error: unknown)",
               "visibility": "private"
             },
             {
               "name": "getErrorCode",
-              "line": 2980,
+              "line": 3005,
               "decorators": [],
               "signature": "getErrorCode(error: unknown)",
               "visibility": "private"
@@ -14060,18 +14431,18 @@
       "types": [
         {
           "name": "DateRange",
-          "line": 74,
-          "definition": "type DateRange = {\r\n  from?: Date;\r\n  to?: Date;\r\n};"
+          "line": 78,
+          "definition": "type DateRange = {\n  from?: Date;\n  to?: Date;\n};"
         },
         {
           "name": "ReceiptDraft",
-          "line": 79,
-          "definition": "type ReceiptDraft = {\r\n  templateSnapshot: ReceiptTemplateSnapshot;\r\n  teacherId: Types.ObjectId;\r\n  classId: Types.ObjectId;\r\n  classIds: Types.ObjectId[];\r\n  primaryClassId: Types.ObjectId;\r\n  scopeType: ReceiptScope;\r\n  studentId: Types.ObjectId;\r\n  periodStart: Date;\r\n  periodEnd: Date;\r\n  dueDate?: Date;\r\n  reason: ReceiptReason;\r\n  teacherSnapshot: Record<string, unknown>;\r\n  classSnapshot: Record<string, unknown>;\r\n  classSnapshots: Array<Record<string, unknown>>;\r\n  studentSnapshot: Record<string, unknown>;\r\n  sessions: Array<Record<string, unknown>>;\r\n  exams: Array<Record<string, unknown>>;\r\n  selectedTuitionEntryIds: Types.ObjectId[];\r\n  selectedAttendanceIds: Types.ObjectId[];\r\n  lessonCount: number;\r\n  subtotal: number;\r\n  discountAmount: number;\r\n  adjustmentAmount: number;\r\n  totalAmount: number;\r\n  note?: string;\r\n  teacherComment?: string;\r\n  strengthsComment?: string;\r\n  improvementsComment?: string;\r\n  generalComment?: string;\r\n  paymentNote?: string;\r\n};"
+          "line": 83,
+          "definition": "type ReceiptDraft = {\n  templateSnapshot: ReceiptTemplateSnapshot;\n  teacherId: Types.ObjectId;\n  classId: Types.ObjectId;\n  classIds: Types.ObjectId[];\n  primaryClassId: Types.ObjectId;\n  scopeType: ReceiptScope;\n  studentId: Types.ObjectId;\n  periodStart: Date;\n  periodEnd: Date;\n  dueDate?: Date;\n  reason: ReceiptReason;\n  teacherSnapshot: Record<string, unknown>;\n  classSnapshot: Record<string, unknown>;\n  classSnapshots: Array<Record<string, unknown>>;\n  studentSnapshot: Record<string, unknown>;\n  sessions: Array<Record<string, unknown>>;\n  exams: Array<Record<string, unknown>>;\n  selectedTuitionEntryIds: Types.ObjectId[];\n  selectedAttendanceIds: Types.ObjectId[];\n  lessonCount: number;\n  subtotal: number;\n  discountAmount: number;\n  adjustmentAmount: number;\n  totalAmount: number;\n  note?: string;\n  teacherComment?: string;\n  strengthsComment?: string;\n  improvementsComment?: string;\n  generalComment?: string;\n  paymentNote?: string;\n};"
         },
         {
           "name": "ReceiptAttendanceRef",
-          "line": 112,
-          "definition": "type ReceiptAttendanceRef = {\r\n  attendanceId?: unknown;\r\n  sessionId?: unknown;\r\n};"
+          "line": 116,
+          "definition": "type ReceiptAttendanceRef = {\n  attendanceId?: unknown;\n  sessionId?: unknown;\n};"
         }
       ],
       "objects": [],
@@ -20991,8 +21362,8 @@
     },
     {
       "file": "edutrack_be/src/modules/students/dto/query-students.dto.ts",
-      "lines": 53,
-      "sha256": "9be98255ce72e4b44a75ea1959c8e8c8f5c3d71743571a586df2eb44ced2dc51",
+      "lines": 60,
+      "sha256": "a1adc542a83213f9e49b86af78646ab76c32262d726c0d3da90c105ec7099a3e",
       "imports": [
         {
           "from": "class-transformer",
@@ -21103,6 +21474,20 @@
               "type": "number",
               "optional": true,
               "initializer": "20"
+            },
+            {
+              "name": "offset",
+              "line": 53,
+              "decorators": [
+                "@IsOptional()",
+                "@Type(() => Number)",
+                "@IsInt()",
+                "@Min(0)",
+                "@Max(100000)"
+              ],
+              "type": "number",
+              "optional": true,
+              "initializer": "0"
             }
           ]
         }
@@ -21297,6 +21682,68 @@
       "types": [],
       "objects": [],
       "tests": [],
+      "routes": [],
+      "indexes": [],
+      "calls": [],
+      "headings": []
+    },
+    {
+      "file": "edutrack_be/src/modules/students/students-pagination.spec.ts",
+      "lines": 75,
+      "sha256": "93c3319e1cce6e2d85b806a43b3e8f85df9354f2f6724eb45bee6015b5e01deb",
+      "imports": [
+        {
+          "from": "reflect-metadata",
+          "bindings": ""
+        },
+        {
+          "from": "class-transformer",
+          "bindings": "{ plainToInstance }"
+        },
+        {
+          "from": "class-validator",
+          "bindings": "{ validate }"
+        },
+        {
+          "from": "mongoose",
+          "bindings": "{ Types }"
+        },
+        {
+          "from": "../school-management/enums",
+          "bindings": "{ StudentStatus }"
+        },
+        {
+          "from": "./dto/query-students.dto",
+          "bindings": "{ QueryStudentsDto }"
+        },
+        {
+          "from": "./students.service",
+          "bindings": "{ StudentsService }"
+        }
+      ],
+      "exports": [],
+      "classes": [],
+      "functions": [],
+      "types": [],
+      "objects": [],
+      "tests": [
+        {
+          "label": "Student directory pagination",
+          "line": 9
+        },
+        {
+          "label": "keeps legacy defaults and transforms a numeric offset",
+          "line": 10
+        },
+        {
+          "label": "rejects invalid offset %s",
+          "line": 21
+        },
+        {
+          "label": "scopes and paginates a %s sort with a deterministic tie breaker",
+          "line": 31
+        }
+      ],
       "routes": [],
       "indexes": [],
       "calls": [],
@@ -21587,8 +22034,8 @@
     },
     {
       "file": "edutrack_be/src/modules/students/students.service.ts",
-      "lines": 1888,
-      "sha256": "51664726795cb7df237871f3b6d60688e3a42dcae1d9ad6a79badabc451211f5",
+      "lines": 1889,
+      "sha256": "e94a4aa32f46ad0eb927598392e3ca1752b892dbe5ed4329f48929e9ee5ff0ae",
       "imports": [
         {
           "from": "@nestjs/common",
@@ -21697,434 +22144,434 @@
             },
             {
               "name": "getImportTemplate",
-              "line": 315,
+              "line": 316,
               "decorators": [],
               "signature": "getImportTemplate()",
               "visibility": "public"
             },
             {
               "name": "importFromTemplate",
-              "line": 328,
+              "line": 329,
               "decorators": [],
               "signature": "importFromTemplate(teacherId: string, file: StudentImportFile): Promise<StudentImportResult>",
               "visibility": "public"
             },
             {
               "name": "update",
-              "line": 378,
+              "line": 379,
               "decorators": [],
               "signature": "update(teacherId: string, studentId: string, dto: UpdateStudentDto)",
               "visibility": "public"
             },
             {
               "name": "delete",
-              "line": 575,
+              "line": 576,
               "decorators": [],
               "signature": "delete(teacherId: string, studentId: string, mode: DeleteStudentMode = DeleteStudentMode.Deactivate)",
               "visibility": "public"
             },
             {
               "name": "deleteMany",
-              "line": 634,
+              "line": 635,
               "decorators": [],
               "signature": "deleteMany(teacherId: string, studentIds: string[], mode: DeleteStudentMode): Promise<StudentBulkDeleteResult>",
               "visibility": "public"
             },
             {
               "name": "findByIdForTeacher",
-              "line": 709,
+              "line": 710,
               "decorators": [],
               "signature": "findByIdForTeacher(teacherId: string, studentId: string | Types.ObjectId, session?: ClientSession)",
               "visibility": "public"
             },
             {
               "name": "findByIdForTeacherOrThrow",
-              "line": 729,
+              "line": 730,
               "decorators": [],
               "signature": "findByIdForTeacherOrThrow(teacherId: string, studentId: string | Types.ObjectId, session?: ClientSession)",
               "visibility": "public"
             },
             {
               "name": "toStudentResponse",
-              "line": 747,
+              "line": 748,
               "decorators": [],
               "signature": "toStudentResponse(student: StudentDocument): StudentResponse",
               "visibility": "public"
             },
             {
               "name": "buildSort",
-              "line": 765,
+              "line": 766,
               "decorators": [],
               "signature": "buildSort(query: QueryStudentsDto): Record<string, 1 | -1>",
               "visibility": "private"
             },
             {
               "name": "decodeImportFile",
-              "line": 781,
+              "line": 782,
               "decorators": [],
               "signature": "decodeImportFile(file: StudentImportFile): string",
               "visibility": "private"
             },
             {
               "name": "parseImportRows",
-              "line": 810,
+              "line": 811,
               "decorators": [],
               "signature": "parseImportRows(file: StudentImportFile): string[][]",
               "visibility": "private"
             },
             {
               "name": "parseXlsxRows",
-              "line": 828,
+              "line": 829,
               "decorators": [],
               "signature": "parseXlsxRows(buffer: Buffer): string[][]",
               "visibility": "private"
             },
             {
               "name": "resolveFirstWorksheetPath",
-              "line": 860,
+              "line": 861,
               "decorators": [],
               "signature": "resolveFirstWorksheetPath(workbookXml: string, relationshipsXml: string)",
               "visibility": "private"
             },
             {
               "name": "parseSharedStrings",
-              "line": 906,
+              "line": 907,
               "decorators": [],
               "signature": "parseSharedStrings(sharedStringsXml: string)",
               "visibility": "private"
             },
             {
               "name": "parseXlsxWorksheetRows",
-              "line": 919,
+              "line": 920,
               "decorators": [],
               "signature": "parseXlsxWorksheetRows(worksheetXml: string, sharedStrings: string[]): string[][]",
               "visibility": "private"
             },
             {
               "name": "parseXlsxCellValue",
-              "line": 975,
+              "line": 976,
               "decorators": [],
               "signature": "parseXlsxCellValue(cellXml: string, cellAttributes: Map<string, string>, sharedStrings: string[])",
               "visibility": "private"
             },
             {
               "name": "parseHtmlTableRows",
-              "line": 1000,
+              "line": 1001,
               "decorators": [],
               "signature": "parseHtmlTableRows(text: string): string[][]",
               "visibility": "private"
             },
             {
               "name": "collectRegexMatches",
-              "line": 1030,
+              "line": 1031,
               "decorators": [],
               "signature": "collectRegexMatches(value: string, regex: RegExp): string[]",
               "visibility": "private"
             },
             {
               "name": "parseDelimitedRows",
-              "line": 1045,
+              "line": 1046,
               "decorators": [],
               "signature": "parseDelimitedRows(text: string): string[][]",
               "visibility": "private"
             },
             {
               "name": "detectDelimiter",
-              "line": 1097,
+              "line": 1098,
               "decorators": [],
               "signature": "detectDelimiter(text: string): string",
               "visibility": "private"
             },
             {
               "name": "countChar",
-              "line": 1113,
+              "line": 1114,
               "decorators": [],
               "signature": "countChar(value: string, needle: string): number",
               "visibility": "private"
             },
             {
               "name": "resolveImportHeaders",
-              "line": 1117,
+              "line": 1118,
               "decorators": [],
               "signature": "resolveImportHeaders(headerRow: string[]): Map<StudentImportColumn, number>",
               "visibility": "private"
             },
             {
               "name": "parseStudentImportRow",
-              "line": 1150,
+              "line": 1151,
               "decorators": [],
               "signature": "parseStudentImportRow(row: string[], headers: Map<StudentImportColumn, number>): ParsedStudentRow",
               "visibility": "private"
             },
             {
               "name": "getImportCell",
-              "line": 1215,
+              "line": 1216,
               "decorators": [],
               "signature": "getImportCell(row: string[], headers: Map<StudentImportColumn, number>, column: StudentImportColumn)",
               "visibility": "private"
             },
             {
               "name": "parseImportGender",
-              "line": 1225,
+              "line": 1226,
               "decorators": [],
               "signature": "parseImportGender(value: string)",
               "visibility": "private"
             },
             {
               "name": "parseImportStudentStatus",
-              "line": 1243,
+              "line": 1244,
               "decorators": [],
               "signature": "parseImportStudentStatus(value: string)",
               "visibility": "private"
             },
             {
               "name": "parseImportAvatarUrl",
-              "line": 1257,
+              "line": 1258,
               "decorators": [],
               "signature": "parseImportAvatarUrl(value: string)",
               "visibility": "private"
             },
             {
               "name": "parseImportDate",
-              "line": 1271,
+              "line": 1272,
               "decorators": [],
               "signature": "parseImportDate(value: string)",
               "visibility": "private"
             },
             {
               "name": "formatValidDate",
-              "line": 1318,
+              "line": 1319,
               "decorators": [],
               "signature": "formatValidDate(year: number, month: number, day: number)",
               "visibility": "private"
             },
             {
               "name": "formatDateInput",
-              "line": 1332,
+              "line": 1333,
               "decorators": [],
               "signature": "formatDateInput(year: number, month: number, day: number)",
               "visibility": "private"
             },
             {
               "name": "normalizeOptionalCell",
-              "line": 1338,
+              "line": 1339,
               "decorators": [],
               "signature": "normalizeOptionalCell(value?: string)",
               "visibility": "private"
             },
             {
               "name": "normalizeImportHeader",
-              "line": 1344,
+              "line": 1345,
               "decorators": [],
               "signature": "normalizeImportHeader(value: string)",
               "visibility": "private"
             },
             {
               "name": "ensureMaxLength",
-              "line": 1350,
+              "line": 1351,
               "decorators": [],
               "signature": "ensureMaxLength(value: string | undefined, maxLength: number, label: string)",
               "visibility": "private"
             },
             {
               "name": "getImportErrorMessage",
-              "line": 1360,
+              "line": 1361,
               "decorators": [],
               "signature": "getImportErrorMessage(error: unknown)",
               "visibility": "private"
             },
             {
               "name": "getStudentOperationErrorMessage",
-              "line": 1391,
+              "line": 1392,
               "decorators": [],
               "signature": "getStudentOperationErrorMessage(error: unknown)",
               "visibility": "private"
             },
             {
               "name": "buildXlsxTemplate",
-              "line": 1423,
+              "line": 1424,
               "decorators": [],
               "signature": "buildXlsxTemplate(rows: string[][])",
               "visibility": "private"
             },
             {
               "name": "buildXlsxContentTypesXml",
-              "line": 1454,
+              "line": 1455,
               "decorators": [],
               "signature": "buildXlsxContentTypesXml()",
               "visibility": "private"
             },
             {
               "name": "buildXlsxRootRelationshipsXml",
-              "line": 1465,
+              "line": 1466,
               "decorators": [],
               "signature": "buildXlsxRootRelationshipsXml()",
               "visibility": "private"
             },
             {
               "name": "buildXlsxWorkbookXml",
-              "line": 1472,
+              "line": 1473,
               "decorators": [],
               "signature": "buildXlsxWorkbookXml()",
               "visibility": "private"
             },
             {
               "name": "buildXlsxWorkbookRelationshipsXml",
-              "line": 1481,
+              "line": 1482,
               "decorators": [],
               "signature": "buildXlsxWorkbookRelationshipsXml()",
               "visibility": "private"
             },
             {
               "name": "buildXlsxStylesXml",
-              "line": 1489,
+              "line": 1490,
               "decorators": [],
               "signature": "buildXlsxStylesXml()",
               "visibility": "private"
             },
             {
               "name": "buildXlsxWorksheetXml",
-              "line": 1521,
+              "line": 1522,
               "decorators": [],
               "signature": "buildXlsxWorksheetXml(rows: string[][])",
               "visibility": "private"
             },
             {
               "name": "buildZipArchive",
-              "line": 1558,
+              "line": 1559,
               "decorators": [],
               "signature": "buildZipArchive(files: Array<{ buffer: Buffer; fileName: string }>)",
               "visibility": "private"
             },
             {
               "name": "readZipEntries",
-              "line": 1627,
+              "line": 1628,
               "decorators": [],
               "signature": "readZipEntries(buffer: Buffer): ZipEntryMap",
               "visibility": "private"
             },
             {
               "name": "findZipEndOfCentralDirectory",
-              "line": 1687,
+              "line": 1688,
               "decorators": [],
               "signature": "findZipEndOfCentralDirectory(buffer: Buffer)",
               "visibility": "private"
             },
             {
               "name": "getZipText",
-              "line": 1701,
+              "line": 1702,
               "decorators": [],
               "signature": "getZipText(entries: ZipEntryMap, fileName: string)",
               "visibility": "private"
             },
             {
               "name": "parseXmlAttributes",
-              "line": 1711,
+              "line": 1712,
               "decorators": [],
               "signature": "parseXmlAttributes(tag: string)",
               "visibility": "private"
             },
             {
               "name": "extractFirstXmlText",
-              "line": 1723,
+              "line": 1724,
               "decorators": [],
               "signature": "extractFirstXmlText(xml: string, tagName: string)",
               "visibility": "private"
             },
             {
               "name": "extractXmlTexts",
-              "line": 1727,
+              "line": 1728,
               "decorators": [],
               "signature": "extractXmlTexts(xml: string, tagName: string)",
               "visibility": "private"
             },
             {
               "name": "columnReferenceToIndex",
-              "line": 1742,
+              "line": 1743,
               "decorators": [],
               "signature": "columnReferenceToIndex(reference: string)",
               "visibility": "private"
             },
             {
               "name": "getColumnName",
-              "line": 1759,
+              "line": 1760,
               "decorators": [],
               "signature": "getColumnName(index: number)",
               "visibility": "private"
             },
             {
               "name": "toZipDosDateTime",
-              "line": 1772,
+              "line": 1773,
               "decorators": [],
               "signature": "toZipDosDateTime(value: Date)",
               "visibility": "private"
             },
             {
               "name": "crc32",
-              "line": 1787,
+              "line": 1788,
               "decorators": [],
               "signature": "crc32(buffer: Buffer)",
               "visibility": "private"
             },
             {
               "name": "escapeXml",
-              "line": 1797,
+              "line": 1798,
               "decorators": [],
               "signature": "escapeXml(value: string)",
               "visibility": "private"
             },
             {
               "name": "decodeXmlText",
-              "line": 1806,
+              "line": 1807,
               "decorators": [],
               "signature": "decodeXmlText(value: string)",
               "visibility": "private"
             },
             {
               "name": "decodeHtmlCell",
-              "line": 1823,
+              "line": 1824,
               "decorators": [],
               "signature": "decodeHtmlCell(value: string)",
               "visibility": "private"
             },
             {
               "name": "buildStudentSearchText",
-              "line": 1827,
+              "line": 1828,
               "decorators": [],
               "signature": "buildStudentSearchText(student: StudentSearchInput)",
               "visibility": "private"
             },
             {
               "name": "resolveAvatarUrl",
-              "line": 1842,
+              "line": 1843,
               "decorators": [],
               "signature": "resolveAvatarUrl(gender: Gender, avatarUrl?: string)",
               "visibility": "private"
             },
             {
               "name": "cleanParent",
-              "line": 1852,
+              "line": 1853,
               "decorators": [],
               "signature": "cleanParent(parent?: CreateStudentDto['parent'])",
               "visibility": "private"
             },
             {
               "name": "generateStudentCode",
-              "line": 1867,
+              "line": 1868,
               "decorators": [],
               "signature": "generateStudentCode()",
               "visibility": "private"
             },
             {
               "name": "toObjectId",
-              "line": 1871,
+              "line": 1872,
               "decorators": [],
               "signature": "toObjectId(value: string, fieldName: string)",
               "visibility": "private"
             },
             {
               "name": "isDuplicateKeyError",
-              "line": 1879,
+              "line": 1880,
               "decorators": [],
               "signature": "isDuplicateKeyError(error: unknown)",
               "visibility": "private"
@@ -22137,37 +22584,37 @@
         {
           "name": "StudentImportColumn",
           "line": 80,
-          "definition": "type StudentImportColumn =\r\n  | 'studentCode'\r\n  | 'fullName'\r\n  | 'gradeLevel'\r\n  | 'gender'\r\n  | 'avatarUrl'\r\n  | 'dateOfBirth'\r\n  | 'phone'\r\n  | 'parentFullName'\r\n  | 'parentPhone'\r\n  | 'parentRelation'\r\n  | 'parentNote'\r\n  | 'address'\r\n  | 'note'\r\n  | 'status';"
+          "definition": "type StudentImportColumn =\n  | 'studentCode'\n  | 'fullName'\n  | 'gradeLevel'\n  | 'gender'\n  | 'avatarUrl'\n  | 'dateOfBirth'\n  | 'phone'\n  | 'parentFullName'\n  | 'parentPhone'\n  | 'parentRelation'\n  | 'parentNote'\n  | 'address'\n  | 'note'\n  | 'status';"
         },
         {
           "name": "StudentResponse",
           "line": 113,
-          "definition": "export type StudentResponse = {\r\n  id: string;\r\n  teacherId: string;\r\n  studentCode: string;\r\n  fullName: string;\r\n  avatarUrl?: string;\r\n  dateOfBirth?: Date;\r\n  gradeLevel?: string;\r\n  gender?: Gender;\r\n  phone?: string;\r\n  parent?: {\r\n    fullName?: string;\r\n    phone?: string;\r\n    relation?: string;\r\n    note?: string;\r\n  };\r\n  address?: string;\r\n  note?: string;\r\n  status: StudentStatus;\r\n};"
+          "definition": "export type StudentResponse = {\n  id: string;\n  teacherId: string;\n  studentCode: string;\n  fullName: string;\n  avatarUrl?: string;\n  dateOfBirth?: Date;\n  gradeLevel?: string;\n  gender?: Gender;\n  phone?: string;\n  parent?: {\n    fullName?: string;\n    phone?: string;\n    relation?: string;\n    note?: string;\n  };\n  address?: string;\n  note?: string;\n  status: StudentStatus;\n};"
         },
         {
           "name": "StudentImportError",
           "line": 134,
-          "definition": "export type StudentImportError = {\r\n  row: number;\r\n  message: string;\r\n};"
+          "definition": "export type StudentImportError = {\n  row: number;\n  message: string;\n};"
         },
         {
           "name": "StudentImportResult",
           "line": 139,
-          "definition": "export type StudentImportResult = {\r\n  totalRows: number;\r\n  successCount: number;\r\n  failedCount: number;\r\n  createdStudents: StudentResponse[];\r\n  errors: StudentImportError[];\r\n};"
+          "definition": "export type StudentImportResult = {\n  totalRows: number;\n  successCount: number;\n  failedCount: number;\n  createdStudents: StudentResponse[];\n  errors: StudentImportError[];\n};"
         },
         {
           "name": "StudentBulkDeleteError",
           "line": 147,
-          "definition": "export type StudentBulkDeleteError = {\r\n  studentId: string;\r\n  studentName?: string;\r\n  message: string;\r\n};"
+          "definition": "export type StudentBulkDeleteError = {\n  studentId: string;\n  studentName?: string;\n  message: string;\n};"
         },
         {
           "name": "StudentBulkDeleteResult",
           "line": 153,
-          "definition": "export type StudentBulkDeleteResult = {\r\n  totalCount: number;\r\n  successCount: number;\r\n  failedCount: number;\r\n  mode: DeleteStudentMode;\r\n  affectedStudents: StudentResponse[];\r\n  errors: StudentBulkDeleteError[];\r\n};"
+          "definition": "export type StudentBulkDeleteResult = {\n  totalCount: number;\n  successCount: number;\n  failedCount: number;\n  mode: DeleteStudentMode;\n  affectedStudents: StudentResponse[];\n  errors: StudentBulkDeleteError[];\n};"
         },
         {
           "name": "StudentImportFile",
           "line": 162,
-          "definition": "export type StudentImportFile = {\r\n  buffer: Buffer;\r\n  mimetype: string;\r\n  originalname: string;\r\n  size: number;\r\n};"
+          "definition": "export type StudentImportFile = {\n  buffer: Buffer;\n  mimetype: string;\n  originalname: string;\n  size: number;\n};"
         },
         {
           "name": "ZipEntryMap",
@@ -22177,22 +22624,22 @@
         {
           "name": "ParsedStudentRow",
           "line": 171,
-          "definition": "type ParsedStudentRow = {\r\n  studentCode?: string;\r\n  fullName: string;\r\n  gradeLevel?: string;\r\n  gender: Gender;\r\n  avatarUrl?: string;\r\n  dateOfBirth?: string;\r\n  phone?: string;\r\n  parent?: CreateStudentDto['parent'];\r\n  address?: string;\r\n  note?: string;\r\n  status?: StudentStatus;\r\n};"
+          "definition": "type ParsedStudentRow = {\n  studentCode?: string;\n  fullName: string;\n  gradeLevel?: string;\n  gender: Gender;\n  avatarUrl?: string;\n  dateOfBirth?: string;\n  phone?: string;\n  parent?: CreateStudentDto['parent'];\n  address?: string;\n  note?: string;\n  status?: StudentStatus;\n};"
         },
         {
           "name": "StudentSearchInput",
           "line": 185,
-          "definition": "type StudentSearchInput = {\r\n  studentCode?: string;\r\n  fullName?: string;\r\n  gradeLevel?: string;\r\n  phone?: string;\r\n  parent?: {\r\n    fullName?: string;\r\n    phone?: string;\r\n  };\r\n};"
+          "definition": "type StudentSearchInput = {\n  studentCode?: string;\n  fullName?: string;\n  gradeLevel?: string;\n  phone?: string;\n  parent?: {\n    fullName?: string;\n    phone?: string;\n  };\n};"
         },
         {
           "name": "StudentTextFilter",
           "line": 196,
-          "definition": "type StudentTextFilter = {\r\n  $regex: string;\r\n  $options: string;\r\n};"
+          "definition": "type StudentTextFilter = {\n  $regex: string;\n  $options: string;\n};"
         },
         {
           "name": "StudentFilter",
           "line": 201,
-          "definition": "type StudentFilter = {\r\n  teacherId: Types.ObjectId;\r\n  status?: StudentStatus;\r\n  gradeLevel?: StudentTextFilter;\r\n  $or?: Array<Record<string, StudentTextFilter>>;\r\n};"
+          "definition": "type StudentFilter = {\n  teacherId: Types.ObjectId;\n  status?: StudentStatus;\n  gradeLevel?: StudentTextFilter;\n  $or?: Array<Record<string, StudentTextFilter>>;\n};"
         }
       ],
       "objects": [],
@@ -24484,6 +24931,72 @@
         {
           "label": "restores the removed version after a failed class update on standalone MongoDB",
           "line": 181
+        }
+      ],
+      "routes": [],
+      "indexes": [],
+      "calls": [],
+      "headings": []
+    },
+    {
+      "file": "edutrack_be/test/dashboard-revenue.integration-spec.ts",
+      "lines": 248,
+      "sha256": "9b79c7590fed98fd6a3c07b96169992f6f053280dcab2d4533cd849dd3364681",
+      "imports": [
+        {
+          "from": "node:crypto",
+          "bindings": "{ randomUUID }"
+        },
+        {
+          "from": "mongoose",
+          "bindings": "{ Connection, createConnection, Types }"
+        },
+        {
+          "from": "../src/modules/school-management/enums",
+          "bindings": "{ PaymentStatus }"
+        },
+        {
+          "from": "../src/modules/school-management/schemas",
+          "bindings": "{ Receipt, ReceiptDocument, ReceiptSchema, }"
+        },
+        {
+          "from": "../src/modules/dashboard/dashboard-revenue",
+          "bindings": "{ buildDashboardRevenuePipeline, DashboardRevenueAggregate, toDashboardRevenueSummary, }"
+        }
+      ],
+      "exports": [],
+      "classes": [],
+      "functions": [
+        {
+          "name": "legacySummary",
+          "signature": "legacySummary(rows: TestReceipt[])",
+          "line": 34
+        }
+      ],
+      "types": [
+        {
+          "name": "TestReceipt",
+          "line": 21,
+          "definition": "type TestReceipt = {\n  _id: Types.ObjectId;\n  teacherId: Types.ObjectId;\n  receiptNumber: string;\n  paymentStatus: PaymentStatus;\n  totalAmount?: number;\n  paidAmount?: number;\n  issuedAt?: Date;\n  paidAt?: Date;\n};"
+        }
+      ],
+      "objects": [],
+      "tests": [
+        {
+          "label": "Dashboard revenue aggregation with isolated real MongoDB",
+          "line": 93
+        },
+        {
+          "label": "matches legacy money/date rules while excluding cancelled receipts and other teachers",
+          "line": 134
+        },
+        {
+          "label": "returns a fixed set of summaries rather than 1500 historical receipt documents",
+          "line": 210
+        },
+        {
+          "label": "returns zero amounts and all twelve empty months for a teacher without receipts",
+          "line": 238
         }
       ],
       "routes": [],
@@ -27181,8 +27694,8 @@
     },
     {
       "file": "edutrack_fe/components/classes/class-tuition-tab.tsx",
-      "lines": 1138,
-      "sha256": "2d607e76db465d5273cf44be6dfcd09aa8d2f08739c378877058a0a1544ffcf3",
+      "lines": 1140,
+      "sha256": "21c94ea47aaed72de88ca9e81367cadcf7c406df1261e9499494355b073bc829",
       "imports": [
         {
           "from": "lucide-react",
@@ -27262,17 +27775,17 @@
         {
           "name": "ReceiptPreviewDialog",
           "signature": "ReceiptPreviewDialog({ html, onClose, }: { html: string; onClose: () => void; })",
-          "line": 984
+          "line": 986
         },
         {
           "name": "PriceSettingsPanel",
           "signature": "PriceSettingsPanel({ form, isLoading, makeupPrice, onChange, onPriceHistory, onSubmit, priceEffectiveFrom, regularPrice, }: { form: PriceFormState; isLoading: boolean; makeupPrice: number; onChange: (form: PriceFormState) => void; onPriceHistory: () => void; onSubmit: () => void; priceEffectiveFrom?: string | null; regularPrice: number; })",
-          "line": 1015
+          "line": 1017
         },
         {
           "name": "PriceDateField",
           "signature": "PriceDateField({ onChange, value, }: { onChange: (value: string) => void; value: string; })",
-          "line": 1110
+          "line": 1112
         }
       ],
       "types": [],
@@ -27364,30 +27877,31 @@
         {
           "fn": "schoolApi.getReceiptDownload",
           "args": [
-            "receipt.id"
+            "receipt.id",
+            "signal"
           ],
-          "line": 505
+          "line": 506
         },
         {
           "fn": "schoolApi.downloadReceipts",
           "args": [
             "{ receiptIds: selectedReceipts.map((receipt) => receipt.id), }"
           ],
-          "line": 525
+          "line": 527
         },
         {
           "fn": "schoolApi.retryReceiptPdf",
           "args": [
             "receipt.id"
           ],
-          "line": 550
+          "line": 552
         },
         {
           "fn": "schoolApi.cancelReceipt",
           "args": [
             "receiptToCancel.id"
           ],
-          "line": 570
+          "line": 572
         },
         {
           "fn": "schoolApi.uploadReceiptPaymentProof",
@@ -27395,7 +27909,7 @@
             "paymentReceipt.id",
             "paymentForm.proofFile"
           ],
-          "line": 634
+          "line": 636
         },
         {
           "fn": "schoolApi.updateReceiptPayment",
@@ -27403,7 +27917,7 @@
             "paymentReceipt.id",
             "{ paymentStatus: paymentForm.paymentStatus, paidAmount: paymentForm.paymentStatus === \"partially_paid\" ? parsedPaidAmount : undefined, paidAt: paymentForm.paymentStatus === \"unpaid"
           ],
-          "line": 640
+          "line": 642
         },
         {
           "fn": "schoolApi.updateClass",
@@ -27411,19 +27925,23 @@
             "classroom.id",
             "{ regularPrice, makeupPrice, priceEffectiveFrom: priceForm.priceEffectiveFrom, }"
           ],
-          "line": 745
+          "line": 747
         }
       ],
       "headings": []
     },
     {
       "file": "edutrack_fe/components/classes/classroom-detail-page.tsx",
-      "lines": 529,
-      "sha256": "70a39a9f0e8e2a471315977ae052f5933fc83a5970c08b90d9ec6bccafd27c2c",
+      "lines": 546,
+      "sha256": "166fe8d16e70cd3b507ec57fab664e40c040d8b0b77c73f9f61843340f3d7af0",
       "imports": [
         {
           "from": "next/link",
           "bindings": "Link"
+        },
+        {
+          "from": "next/dynamic",
+          "bindings": "dynamic"
         },
         {
           "from": "lucide-react",
@@ -27455,7 +27973,7 @@
         },
         {
           "from": "./classroom-types",
-          "bindings": "{ initialClassForm, type ClassFormState, }"
+          "bindings": "{ initialClassForm, type ClassFormState }"
         },
         {
           "from": "@/components/ui/notice-provider",
@@ -27463,7 +27981,7 @@
         },
         {
           "from": "./classroom-ui",
-          "bindings": "{ ConfirmDialog, EmptyState, SecondaryAction, }"
+          "bindings": "{ ConfirmDialog, EmptyState, InlineLoading, SecondaryAction, }"
         },
         {
           "from": "./classroom-utils",
@@ -27471,11 +27989,7 @@
         },
         {
           "from": "./create-class-modal",
-          "bindings": "{ EditClassModal, type ClassColorUsage, }"
-        },
-        {
-          "from": "./student-picker-modal",
-          "bindings": "{ StudentPickerModal }"
+          "bindings": "type { ClassColorUsage }"
         },
         {
           "from": "./use-deferred-class-image-upload",
@@ -27485,7 +27999,7 @@
       "exports": [
         {
           "name": "ClassroomDetailPage",
-          "line": 38
+          "line": 46
         }
       ],
       "classes": [],
@@ -27493,17 +28007,17 @@
         {
           "name": "ClassroomDetailPage",
           "signature": "ClassroomDetailPage({ classId }: { classId: string })",
-          "line": 38
+          "line": 46
         },
         {
           "name": "buildClassFormFromClass",
           "signature": "buildClassFormFromClass(classroom: ClassroomDetail): ClassFormState",
-          "line": 500
+          "line": 517
         },
         {
           "name": "buildClassColorUsages",
           "signature": "buildClassColorUsages(classrooms: Classroom[], ignoredClassId?: string): ClassColorUsage[]",
-          "line": 516
+          "line": 533
         }
       ],
       "types": [],
@@ -27517,12 +28031,12 @@
           "args": [
             "classId"
           ],
-          "line": 73
+          "line": 81
         },
         {
           "fn": "schoolApi.listClasses",
           "args": [],
-          "line": 104
+          "line": 110
         },
         {
           "fn": "schoolApi.removeStudentFromClass",
@@ -27530,7 +28044,7 @@
             "classId",
             "student.id"
           ],
-          "line": 127
+          "line": 136
         },
         {
           "fn": "schoolApi.hardDeleteStudentFromClass",
@@ -27538,7 +28052,7 @@
             "classId",
             "student.id"
           ],
-          "line": 147
+          "line": 156
         },
         {
           "fn": "schoolApi.removeStudentsFromClass",
@@ -27546,7 +28060,7 @@
             "classId",
             "students.map((student) => student.id)"
           ],
-          "line": 171
+          "line": 180
         },
         {
           "fn": "schoolApi.updateClass",
@@ -27554,23 +28068,27 @@
             "classDetail.id",
             "{ name: classForm.name.trim(), description: classForm.description.trim(), imageUrl: uploadedImageUrl ?? (typedImageUrl || undefined), colorIndex: classForm.colorIndex, colorHex: cl"
           ],
-          "line": 279
+          "line": 288
         },
         {
           "fn": "schoolApi.deleteClass",
           "args": [
             "classDetail.id"
           ],
-          "line": 330
+          "line": 339
         }
       ],
       "headings": []
     },
     {
       "file": "edutrack_fe/components/classes/classroom-detail-tabs.tsx",
-      "lines": 765,
-      "sha256": "b94f6ec008859382b27509d28d235e2b2970e9d3aa6c15e9bf2c7d20667d6ddf",
+      "lines": 791,
+      "sha256": "5acdad235fa7fd356f383d1e096b2a3b13b90bba914291dfa9878c33d42b65ed",
       "imports": [
+        {
+          "from": "next/dynamic",
+          "bindings": "dynamic"
+        },
         {
           "from": "lucide-react",
           "bindings": "{ BarChart3, BookOpenCheck, CalendarDays, ClipboardCheck, Coins, EllipsisVertical, LoaderCircle, Pencil, Plus, Search, Trash2, Users, }"
@@ -27588,32 +28106,12 @@
           "bindings": "type { Classroom, ClassroomDetail, Student }"
         },
         {
-          "from": "./class-schedule-tab",
-          "bindings": "{ ClassScheduleTab }"
-        },
-        {
-          "from": "./class-attendance-tab",
-          "bindings": "{ ClassAttendanceTab }"
-        },
-        {
-          "from": "./exam/class-exam-tab",
-          "bindings": "{ ClassExamTab }"
-        },
-        {
-          "from": "./class-tuition-tab",
-          "bindings": "{ ClassTuitionTab }"
-        },
-        {
           "from": "./classroom-utils",
           "bindings": "{ formatMoney, getClassColorHex, getClassColorTheme, getGenderLabel, getStudentAvatar, normalizeVisibleText, }"
         },
         {
           "from": "./classroom-ui",
           "bindings": "{ EmptyState, InlineLoading, PrimaryAction, SecondaryAction, StudentAvatar, TextInput, }"
-        },
-        {
-          "from": "./student-detail-modal",
-          "bindings": "{ StudentDetailModal }"
         },
         {
           "from": "./classroom-manager.module.css",
@@ -27623,7 +28121,7 @@
       "exports": [
         {
           "name": "ClassroomDetailTabs",
-          "line": 55
+          "line": 80
         }
       ],
       "classes": [],
@@ -27631,33 +28129,33 @@
         {
           "name": "ClassroomDetailTabs",
           "signature": "ClassroomDetailTabs({ classroom, isLoading, initialActiveTab, initialIssueMode, initialIssueStudent, onAddStudent, onArchiveClass, onClassUpdated, onEditClass, onInitialIssueHandled, onRemoveStudent, onRemoveStudents, onDeleteStudent, onScheduleChanged, removingStudentId, removingStudentIds = [], deletingStudentId, }: { classroom: ClassroomDetail | null; isLoading: boolean; initialActiveTab?: DetailTab; initialIssueMode?: \"class\" | \"multi_class\"; initialIssueStudent?: Student | null; onAddStudent: () => void; onArchiveClass?: () => void; onClassUpdated?: (classroom: Classroom) => void; onEditClass?: () => void; onInitialIssueHandled?: () => void; onRemoveStudent: (student: Student) => void; onRemoveStudents: (students: Student[]) => void; onDeleteStudent: (student: Student) => void; onScheduleChanged?: () => Promise<void> | void; removingStudentId: string; removingStudentIds?: string[]; deletingStudentId: string; })",
-          "line": 55
+          "line": 80
         },
         {
           "name": "StudentActionMenu",
           "signature": "StudentActionMenu({ student, isRemoving, isDeleting, disabled, onRemove, onDelete, }: { student: Student; isRemoving: boolean; isDeleting: boolean; disabled: boolean; onRemove: () => void; onDelete: () => void; })",
-          "line": 318
+          "line": 342
         },
         {
           "name": "StudentsTab",
           "signature": "StudentsTab({ filteredStudents, onAddStudent, onRemoveStudent, onRemoveStudents, onDeleteStudent, onSelectStudent, removingStudentId, removingStudentIds, deletingStudentId, searchValue, setSearchValue, totalStudents, }: { filteredStudents: Student[]; onAddStudent: () => void; onRemoveStudent: (student: Student) => void; onRemoveStudents: (students: Student[]) => void; onDeleteStudent: (student: Student) => void; onSelectStudent: (student: Student) => void; removingStudentId: string; removingStudentIds: string[]; deletingStudentId: string; searchValue: string; setSearchValue: (value: string) => void; totalStudents: number; })",
-          "line": 468
+          "line": 496
         },
         {
           "name": "StudentIdentity",
           "signature": "StudentIdentity({ student }: { student: Student })",
-          "line": 711
+          "line": 737
         },
         {
           "name": "FutureTab",
           "signature": "FutureTab({ tab }: { tab: DetailTab })",
-          "line": 727
+          "line": 753
         }
       ],
       "types": [
         {
           "name": "DetailTab",
-          "line": 41,
+          "line": 66,
           "definition": "type DetailTab = \"students\" | \"schedule\" | \"tuition\" | \"scores\" | \"attendance\";"
         }
       ],
@@ -29848,8 +30346,8 @@
     },
     {
       "file": "edutrack_fe/components/dashboard/dashboard-overview.tsx",
-      "lines": 937,
-      "sha256": "6cf276c9806ef6eb7f5feecc3a5e97401d74bb59294f46cc216d479bf3a07daf",
+      "lines": 939,
+      "sha256": "1421a13ab2a95a04013c9b1a58a39e1f7bad86ccae365309879fbd34e30c03b2",
       "imports": [
         {
           "from": "next/link",
@@ -29912,92 +30410,92 @@
         {
           "name": "StatsGrid",
           "signature": "StatsGrid({ overview }: { overview: DashboardOverviewData })",
-          "line": 180
+          "line": 182
         },
         {
           "name": "TodayLessonsPanel",
           "signature": "TodayLessonsPanel({ compact = false, lessons, today, }: { compact?: boolean; lessons: DashboardTodayLesson[]; today: string; })",
-          "line": 258
+          "line": 260
         },
         {
           "name": "TodayLessonItem",
           "signature": "TodayLessonItem({ compact = false, lesson, }: { compact?: boolean; lesson: DashboardTodayLesson; })",
-          "line": 314
+          "line": 316
         },
         {
           "name": "RevenuePanel",
           "signature": "RevenuePanel({ revenue, }: { revenue: DashboardOverviewData[\"revenue\"]; })",
-          "line": 424
+          "line": 426
         },
         {
           "name": "RevenueMetric",
           "signature": "RevenueMetric({ description, icon, label, tone, value, }: { description: string; icon: React.ReactNode; label: string; tone: \"amber\" | \"brand\" | \"emerald\" | \"violet\"; value: string; })",
-          "line": 498
+          "line": 500
         },
         {
           "name": "PendingPaymentsPanel",
           "signature": "PendingPaymentsPanel({ openingReceiptId, onViewPdf, payments, }: { openingReceiptId: string; onViewPdf: (receiptId: string) => void; payments: DashboardPendingPayment[]; })",
-          "line": 560
+          "line": 562
         },
         {
           "name": "PendingPaymentItem",
           "signature": "PendingPaymentItem({ isOpeningPdf, onViewPdf, payment, }: { isOpeningPdf: boolean; onViewPdf: (receiptId: string) => void; payment: DashboardPendingPayment; })",
-          "line": 613
+          "line": 615
         },
         {
           "name": "PanelHeader",
           "signature": "PanelHeader({ actionHref, actionLabel, compact = false, description, icon, title, }: { actionHref: string; actionLabel: string; compact?: boolean; description: string; icon: React.ReactNode; title: string; })",
-          "line": 713
+          "line": 715
         },
         {
           "name": "StatusBadge",
           "signature": "StatusBadge({ label, tone }: { label: string; tone: StatTone })",
-          "line": 758
+          "line": 760
         },
         {
           "name": "EmptyState",
           "signature": "EmptyState({ icon, text, title, }: { icon: React.ReactNode; text: string; title: string; })",
-          "line": 777
+          "line": 779
         },
         {
           "name": "ErrorPanel",
           "signature": "ErrorPanel({ message, onRetry, }: { message: string; onRetry: () => void; })",
-          "line": 803
+          "line": 805
         },
         {
           "name": "DashboardSkeleton",
           "signature": "DashboardSkeleton()",
-          "line": 833
+          "line": 835
         },
         {
           "name": "getLessonStatusTone",
           "signature": "getLessonStatusTone(label: string): StatTone",
-          "line": 853
+          "line": 855
         },
         {
           "name": "getPaymentLabel",
           "signature": "getPaymentLabel(status: PaymentStatus)",
-          "line": 869
+          "line": 871
         },
         {
           "name": "getPaymentTone",
           "signature": "getPaymentTone(status: PaymentStatus): StatTone",
-          "line": 885
+          "line": 887
         },
         {
           "name": "formatDate",
           "signature": "formatDate(value?: string | null)",
-          "line": 901
+          "line": 903
         },
         {
           "name": "formatCurrentMonthLabel",
           "signature": "formatCurrentMonthLabel()",
-          "line": 920
+          "line": 922
         },
         {
           "name": "getInitial",
           "signature": "getInitial(value: string)",
-          "line": 934
+          "line": 936
         }
       ],
       "types": [
@@ -30025,9 +30523,10 @@
         {
           "fn": "schoolApi.getReceiptDownload",
           "args": [
-            "receiptId"
+            "receiptId",
+            "signal"
           ],
-          "line": 125
+          "line": 126
         }
       ],
       "headings": []
@@ -31148,8 +31647,8 @@
     },
     {
       "file": "edutrack_fe/components/layout/dashboard-shell.tsx",
-      "lines": 813,
-      "sha256": "309fb226fc1492089ca8f00c8996e96f85fc6c3af04ed78d5b905d08082d06a4",
+      "lines": 853,
+      "sha256": "133963fffb672a6069e5c7b7121c4689eac45a45dba0f1aa467e21d253f7e19b",
       "imports": [
         {
           "from": "next/image",
@@ -31158,6 +31657,10 @@
         {
           "from": "next/link",
           "bindings": "Link"
+        },
+        {
+          "from": "next/dynamic",
+          "bindings": "dynamic"
         },
         {
           "from": "next/navigation",
@@ -31181,7 +31684,7 @@
         },
         {
           "from": "@/lib/auth/access-token",
-          "bindings": "{ getAccessTokenSubject }"
+          "bindings": "{ getAccessTokenSubject, shouldRefreshAccessToken, }"
         },
         {
           "from": "@/lib/auth/token-storage",
@@ -31192,8 +31695,8 @@
           "bindings": "type { User }"
         },
         {
-          "from": "@/components/schedule/ai-schedule-chat",
-          "bindings": "{ AiScheduleChat, AiScheduleChatButton }"
+          "from": "@/components/schedule/ai-schedule-chat-button",
+          "bindings": "{ AiScheduleChatButton }"
         },
         {
           "from": "@/hooks/use-push",
@@ -31203,15 +31706,15 @@
       "exports": [
         {
           "name": "useDashboardUser",
-          "line": 131
+          "line": 152
         },
         {
           "name": "useDashboardSession",
-          "line": 141
+          "line": 162
         },
         {
           "name": "DashboardShell",
-          "line": 151
+          "line": 172
         }
       ],
       "classes": [],
@@ -31219,63 +31722,63 @@
         {
           "name": "useDashboardUser",
           "signature": "useDashboardUser()",
-          "line": 131
+          "line": 152
         },
         {
           "name": "useDashboardSession",
           "signature": "useDashboardSession()",
-          "line": 141
+          "line": 162
         },
         {
           "name": "DashboardShell",
           "signature": "DashboardShell({ children }: { children: ReactNode })",
-          "line": 151
+          "line": 172
         },
         {
           "name": "MobileBottomNavigation",
           "signature": "MobileBottomNavigation({ activeHref, isMoreOpen, onCloseMore, onToggleMore, scrollDirection, }: { activeHref: string; isMoreOpen: boolean; onCloseMore: () => void; onToggleMore: () => void; scrollDirection: string; })",
-          "line": 444
+          "line": 484
         },
         {
           "name": "isUnauthorized",
           "signature": "isUnauthorized(error: unknown)",
-          "line": 561
+          "line": 601
         },
         {
           "name": "Sidebar",
           "signature": "Sidebar({ activeHref, isOpen, onClose, }: { activeHref: string; isOpen: boolean; onClose: () => void; })",
-          "line": 567
+          "line": 607
         },
         {
           "name": "SidebarGroup",
           "signature": "SidebarGroup({ activeHref, className = \"\", items, label: groupLabel, onClose, }: { activeHref: string; className?: string; items: NavigationItem[]; label: string; onClose: () => void; })",
-          "line": 633
+          "line": 673
         },
         {
           "name": "useScrollDirection",
           "signature": "useScrollDirection()",
-          "line": 684
+          "line": 724
         },
         {
           "name": "Header",
           "signature": "Header({ activeNavigation, onOpenSidebar, user, userInitial, scrollDirection, }: { activeNavigation: NavigationItem; onOpenSidebar: () => void; user: User; userInitial: string; scrollDirection: string; })",
-          "line": 714
+          "line": 754
         },
         {
           "name": "formatHeaderDate",
           "signature": "formatHeaderDate()",
-          "line": 803
+          "line": 843
         }
       ],
       "types": [
         {
           "name": "NavigationItem",
-          "line": 44,
+          "line": 65,
           "definition": "type NavigationItem = {\r\n  label: string;\r\n  description: string;\r\n  href: string;\r\n  icon: LucideIcon;\r\n  group: \"main\" | \"account\";\r\n  match: (pathname: string) => boolean;\r\n};"
         },
         {
           "name": "DashboardUserContextValue",
-          "line": 120,
+          "line": 141,
           "definition": "type DashboardUserContextValue = {\r\n  updateUser: (user: User) => void;\r\n  user: User;\r\n  logout: () => void;\r\n  push: ReturnType<typeof usePushNotifications>;\r\n};"
         }
       ],
@@ -31289,17 +31792,17 @@
           "args": [
             "token"
           ],
-          "line": 267
+          "line": 303
         },
         {
           "fn": "authApi.refresh",
           "args": [],
-          "line": 279
+          "line": 315
         },
         {
           "fn": "authApi.logout",
           "args": [],
-          "line": 330
+          "line": 370
         }
       ],
       "headings": []
@@ -32231,6 +32734,71 @@
       "headings": []
     },
     {
+      "file": "edutrack_fe/components/schedule/ai-schedule-chat-button.tsx",
+      "lines": 98,
+      "sha256": "425126dac64a828e4b324afa0c9ac74fdb0578bd84be10ce67117cff952138ee",
+      "imports": [
+        {
+          "from": "lucide-react",
+          "bindings": "{ Sparkles }"
+        },
+        {
+          "from": "react",
+          "bindings": "{ useEffect, useRef, type PointerEvent, type MouseEvent as ReactMouseEvent, }"
+        },
+        {
+          "from": "./ai-schedule-chat-position",
+          "bindings": "{ fabPosition }"
+        },
+        {
+          "from": "./ai-schedule-chat.module.css",
+          "bindings": "styles"
+        }
+      ],
+      "exports": [
+        {
+          "name": "AiScheduleChatButton",
+          "line": 13
+        }
+      ],
+      "classes": [],
+      "functions": [
+        {
+          "name": "AiScheduleChatButton",
+          "signature": "AiScheduleChatButton({ onClick }: { onClick: () => void })",
+          "line": 13
+        }
+      ],
+      "types": [],
+      "objects": [],
+      "tests": [],
+      "routes": [],
+      "indexes": [],
+      "calls": [],
+      "headings": []
+    },
+    {
+      "file": "edutrack_fe/components/schedule/ai-schedule-chat-position.ts",
+      "lines": 2,
+      "sha256": "6a32cba081e43c7dc2a96aaa6175aaefc13b4120588a20ae6984de72b582343b",
+      "imports": [],
+      "exports": [
+        {
+          "name": "fabPosition",
+          "line": 1
+        }
+      ],
+      "classes": [],
+      "functions": [],
+      "types": [],
+      "objects": [],
+      "tests": [],
+      "routes": [],
+      "indexes": [],
+      "calls": [],
+      "headings": []
+    },
+    {
       "file": "edutrack_fe/components/schedule/ai-schedule-chat.module.css",
       "lines": 611,
       "sha256": "b2cb8b0c7b6529fb52ed998e83be996a3a829400b7e25e5b1ac93b0f15618d98",
@@ -32248,8 +32816,8 @@
     },
     {
       "file": "edutrack_fe/components/schedule/ai-schedule-chat.tsx",
-      "lines": 647,
-      "sha256": "e3518488f874749891e5cda3ec81de85a44a6eea4c32ddbffcff0ddeabf12c08",
+      "lines": 556,
+      "sha256": "6d870a0ffd5c9d1eb81c1b7080aac102b169b811789340f552e34e3284243755",
       "imports": [
         {
           "from": "lucide-react",
@@ -32257,7 +32825,7 @@
         },
         {
           "from": "react",
-          "bindings": "{ useCallback, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent as ReactMouseEvent, type PointerEvent, }"
+          "bindings": "{ useCallback, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, }"
         },
         {
           "from": "@/lib/api/school",
@@ -32270,60 +32838,55 @@
         {
           "from": "./ai-schedule-chat.module.css",
           "bindings": "styles"
+        },
+        {
+          "from": "./ai-schedule-chat-position",
+          "bindings": "{ fabPosition }"
         }
       ],
       "exports": [
         {
-          "name": "AiScheduleChatButton",
-          "line": 72
-        },
-        {
           "name": "AiScheduleChat",
-          "line": 160
+          "line": 69
         }
       ],
       "classes": [],
       "functions": [
         {
-          "name": "AiScheduleChatButton",
-          "signature": "AiScheduleChatButton({ onClick, }: { onClick: () => void; })",
-          "line": 72
-        },
-        {
           "name": "AiScheduleChat",
           "signature": "AiScheduleChat({ onClose }: { onClose: () => void })",
-          "line": 160
+          "line": 69
         }
       ],
       "types": [
         {
           "name": "ChatState",
-          "line": 29,
-          "definition": "type ChatState =\n  | { phase: \"init\" }\n  | { phase: \"loading\" }\n  | { phase: \"ready\"; sessionId: string; greeting: string }\n  | { phase: \"error\"; message: string };"
+          "line": 28,
+          "definition": "type ChatState =\r\n  | { phase: \"init\" }\r\n  | { phase: \"loading\" }\r\n  | { phase: \"ready\"; sessionId: string; greeting: string }\r\n  | { phase: \"error\"; message: string };"
         },
         {
           "name": "SpeechRecognitionResultLike",
-          "line": 35,
-          "definition": "type SpeechRecognitionResultLike = {\n  isFinal: boolean;\n  0: { transcript: string };\n};"
+          "line": 34,
+          "definition": "type SpeechRecognitionResultLike = {\r\n  isFinal: boolean;\r\n  0: { transcript: string };\r\n};"
         },
         {
           "name": "SpeechRecognitionEventLike",
-          "line": 40,
-          "definition": "type SpeechRecognitionEventLike = {\n  resultIndex: number;\n  results: ArrayLike<SpeechRecognitionResultLike>;\n};"
+          "line": 39,
+          "definition": "type SpeechRecognitionEventLike = {\r\n  resultIndex: number;\r\n  results: ArrayLike<SpeechRecognitionResultLike>;\r\n};"
         },
         {
           "name": "SpeechRecognitionErrorLike",
-          "line": 45,
-          "definition": "type SpeechRecognitionErrorLike = {\n  error: string;\n};"
+          "line": 44,
+          "definition": "type SpeechRecognitionErrorLike = {\r\n  error: string;\r\n};"
         },
         {
           "name": "SpeechRecognitionInstance",
-          "line": 49,
-          "definition": "type SpeechRecognitionInstance = {\n  continuous: boolean;\n  interimResults: boolean;\n  lang: string;\n  onend: (() => void) | null;\n  onerror: ((event: SpeechRecognitionErrorLike) => void) | null;\n  onresult: ((event: SpeechRecognitionEventLike) => void) | null;\n  onstart: (() => void) | null;\n  start: () => void;\n  stop: () => void;\n};"
+          "line": 48,
+          "definition": "type SpeechRecognitionInstance = {\r\n  continuous: boolean;\r\n  interimResults: boolean;\r\n  lang: string;\r\n  onend: (() => void) | null;\r\n  onerror: ((event: SpeechRecognitionErrorLike) => void) | null;\r\n  onresult: ((event: SpeechRecognitionEventLike) => void) | null;\r\n  onstart: (() => void) | null;\r\n  start: () => void;\r\n  stop: () => void;\r\n};"
         },
         {
           "name": "SpeechRecognitionConstructor",
-          "line": 61,
+          "line": 60,
           "definition": "type SpeechRecognitionConstructor = new () => SpeechRecognitionInstance;"
         }
       ],
@@ -32335,19 +32898,19 @@
         {
           "fn": "schoolApi.createAiScheduleSession",
           "args": [],
-          "line": 225
+          "line": 134
         },
         {
           "fn": "schoolApi.getAiScheduleSession",
           "args": [
             "sessionId"
           ],
-          "line": 254
+          "line": 163
         },
         {
           "fn": "schoolApi.listAiScheduleSessions",
           "args": [],
-          "line": 297
+          "line": 206
         },
         {
           "fn": "schoolApi.sendAiScheduleMessage",
@@ -32355,7 +32918,7 @@
             "chatState.sessionId",
             "userMessage"
           ],
-          "line": 325
+          "line": 234
         }
       ],
       "headings": []
@@ -33147,12 +33710,16 @@
     },
     {
       "file": "edutrack_fe/components/students/student-directory.tsx",
-      "lines": 1182,
-      "sha256": "736daf14bcfadd668f88735e05fcd667e6c7db20deed7f04bf24f281b422dd02",
+      "lines": 1208,
+      "sha256": "d19cdc5382a0aa10356891f7d401c082479bfa48685883fc03063bfeef8b7a1e",
       "imports": [
         {
           "from": "next/navigation",
           "bindings": "{ useRouter }"
+        },
+        {
+          "from": "next/dynamic",
+          "bindings": "dynamic"
         },
         {
           "from": "lucide-react",
@@ -33160,7 +33727,7 @@
         },
         {
           "from": "react",
-          "bindings": "{ useEffect, useMemo, useState }"
+          "bindings": "{ useCallback, useMemo, useState }"
         },
         {
           "from": "react",
@@ -33191,20 +33758,16 @@
           "bindings": "{ ConfirmDialog, EmptyState, InlineLoading, Modal, PrimaryAction, SecondaryAction, TextInput, }"
         },
         {
-          "from": "@/components/classes/student-detail-modal",
-          "bindings": "{ StudentDetailModal }"
-        },
-        {
-          "from": "@/components/classes/student-form-fields",
-          "bindings": "{ StudentFormFields }"
-        },
-        {
           "from": "@/components/classes/use-deferred-student-avatar-upload",
           "bindings": "{ useDeferredStudentAvatarUpload }"
         },
         {
           "from": "@/components/classes/classroom-manager.module.css",
           "bindings": "styles"
+        },
+        {
+          "from": "./use-student-directory-data",
+          "bindings": "{ useStudentDirectoryData }"
         },
         {
           "from": "@/components/students/student-directory-parts",
@@ -33214,7 +33777,7 @@
       "exports": [
         {
           "name": "StudentDirectory",
-          "line": 90
+          "line": 106
         }
       ],
       "classes": [],
@@ -33222,12 +33785,12 @@
         {
           "name": "StudentDirectory",
           "signature": "StudentDirectory()",
-          "line": 90
+          "line": 106
         },
         {
           "name": "CompactMobileSelect",
           "signature": "CompactMobileSelect({ ariaLabel, isOpen, onChange, onOpenChange, options, value, }: { ariaLabel: string; isOpen: boolean; onChange: (value: string) => void; onOpenChange: (isOpen: boolean) => void; options: Array<{ label: string; value: string }>; value: string; })",
-          "line": 1099
+          "line": 1120
         }
       ],
       "types": [],
@@ -33237,37 +33800,23 @@
       "indexes": [],
       "calls": [
         {
-          "fn": "schoolApi.listStudents",
-          "args": [
-            "{ gradeLevel: gradeFilter, limit: \"200\", search, sortBy, sortOrder, status: statusFilter === \"all\" ? undefined : statusFilter, }"
-          ],
-          "line": 162
-        },
-        {
-          "fn": "schoolApi.listStudents",
-          "args": [
-            "{ gradeLevel: gradeFilter, limit: \"200\", search, sortBy, sortOrder, status: statusFilter === \"all\" ? undefined : statusFilter, }"
-          ],
-          "line": 192
-        },
-        {
           "fn": "schoolApi.downloadStudentImportTemplate",
           "args": [],
-          "line": 218
+          "line": 213
         },
         {
           "fn": "schoolApi.importStudents",
           "args": [
             "importFile"
           ],
-          "line": 271
+          "line": 266
         },
         {
           "fn": "schoolApi.createStudent",
           "args": [
             "payload"
           ],
-          "line": 393
+          "line": 388
         },
         {
           "fn": "schoolApi.updateStudent",
@@ -33275,7 +33824,7 @@
             "editingStudent.id",
             "payload"
           ],
-          "line": 443
+          "line": 438
         },
         {
           "fn": "schoolApi.deleteStudent",
@@ -33283,7 +33832,7 @@
             "deletingStudent.id",
             "deleteMode"
           ],
-          "line": 470
+          "line": 465
         },
         {
           "fn": "schoolApi.deleteStudents",
@@ -33291,14 +33840,68 @@
             "selectedVisibleStudents.map((student) => student.id)",
             "bulkDeleteMode"
           ],
-          "line": 497
+          "line": 492
         },
         {
           "fn": "schoolApi.getStudentBillingOverview",
           "args": [
             "student.id"
           ],
-          "line": 526
+          "line": 521
+        }
+      ],
+      "headings": []
+    },
+    {
+      "file": "edutrack_fe/components/students/use-student-directory-data.ts",
+      "lines": 153,
+      "sha256": "ffd550726939f3b9a1a4d8b4d427db8ec36166e163548914a22653b11a859bf7",
+      "imports": [
+        {
+          "from": "react",
+          "bindings": "{ useCallback, useEffect, useRef, useState }"
+        },
+        {
+          "from": "@/lib/api/school",
+          "bindings": "{ schoolApi }"
+        },
+        {
+          "from": "@/types/school",
+          "bindings": "type { Student, StudentListFilters }"
+        }
+      ],
+      "exports": [
+        {
+          "name": "useStudentDirectoryData",
+          "line": 17
+        }
+      ],
+      "classes": [],
+      "functions": [
+        {
+          "name": "useStudentDirectoryData",
+          "signature": "useStudentDirectoryData({ gradeLevel, search, sortBy, sortOrder, status }: StudentListFilters, onError: (error: unknown) => void, onReset: () => void)",
+          "line": 17
+        }
+      ],
+      "types": [
+        {
+          "name": "DirectoryState",
+          "line": 9,
+          "definition": "type DirectoryState = {\n  queryKey: string;\n  students: Student[];\n  hasMore: boolean;\n  isLoading: boolean;\n  isLoadingMore: boolean;\n};"
+        }
+      ],
+      "objects": [],
+      "tests": [],
+      "routes": [],
+      "indexes": [],
+      "calls": [
+        {
+          "fn": "schoolApi.listStudents",
+          "args": [
+            "{ gradeLevel, search, sortBy, sortOrder, status, // One extra row determines whether another page exists without a count query. limit: String(PAGE_SIZE + 1), offset: String(offset)"
+          ],
+          "line": 47
         }
       ],
       "headings": []
@@ -34432,8 +35035,8 @@
     },
     {
       "file": "edutrack_fe/lib/api/school.ts",
-      "lines": 756,
-      "sha256": "acc30aecc44d459e96267d8bda67cbfd932dff526c8774af43ec526b87bd6a9d",
+      "lines": 770,
+      "sha256": "d7dc71842b7e55c3fdf3c01c14923f7d470d8961bffe3b4a077bcc8c205801d6",
       "imports": [
         {
           "from": "@/lib/auth/token-storage",
@@ -34775,56 +35378,56 @@
             {
               "name": "getReceiptDownload",
               "line": 661,
-              "signature": "getReceiptDownload(receiptId: string): Promise<ReceiptDownloadResponse>"
+              "signature": "getReceiptDownload(receiptId: string, signal?: AbortSignal): Promise<ReceiptDownloadResponse>"
             },
             {
               "name": "getReceiptDetail",
-              "line": 670,
+              "line": 684,
               "signature": "getReceiptDetail(receiptId: string)"
             },
             {
               "name": "downloadReceipts",
-              "line": 677,
+              "line": 691,
               "signature": "downloadReceipts(payload: ReceiptBulkDownloadPayload): Promise<ReceiptDownloadResponse>"
             },
             {
               "name": "retryReceiptPdf",
-              "line": 685,
+              "line": 699,
               "signature": "retryReceiptPdf(receiptId: string)"
             },
             {
               "name": "updateReceiptPayment",
-              "line": 692,
+              "line": 706,
               "signature": "updateReceiptPayment(receiptId: string, payload: UpdateReceiptPaymentPayload)"
             },
             {
               "name": "cancelReceipt",
-              "line": 703,
+              "line": 717,
               "signature": "cancelReceipt(receiptId: string)"
             },
             {
               "name": "uploadReceiptPaymentProof",
-              "line": 710,
+              "line": 724,
               "signature": "uploadReceiptPaymentProof(receiptId: string, file: File)"
             },
             {
               "name": "createAiScheduleSession",
-              "line": 726,
+              "line": 740,
               "signature": "createAiScheduleSession()"
             },
             {
               "name": "sendAiScheduleMessage",
-              "line": 733,
+              "line": 747,
               "signature": "sendAiScheduleMessage(sessionId: string, message: string)"
             },
             {
               "name": "listAiScheduleSessions",
-              "line": 741,
+              "line": 755,
               "signature": "listAiScheduleSessions()"
             },
             {
               "name": "getAiScheduleSession",
-              "line": 747,
+              "line": 761,
               "signature": "getAiScheduleSession(sessionId: string)"
             }
           ]
@@ -35312,7 +35915,7 @@
             "`/receipts/${receiptId}`",
             "{ cache: \"no-store\", token: getToken(), }"
           ],
-          "line": 671
+          "line": 685
         },
         {
           "fn": "apiRequest",
@@ -35320,7 +35923,7 @@
             "`/receipts/${receiptId}/render-pdf`",
             "{ method: \"POST\", token: getToken(), }"
           ],
-          "line": 686
+          "line": 700
         },
         {
           "fn": "apiRequest",
@@ -35328,7 +35931,7 @@
             "`/receipts/${receiptId}/payment`",
             "{ method: \"PATCH\", token: getToken(), body: JSON.stringify(payload), }"
           ],
-          "line": 696
+          "line": 710
         },
         {
           "fn": "apiRequest",
@@ -35336,7 +35939,7 @@
             "`/receipts/${receiptId}`",
             "{ method: \"DELETE\", token: getToken(), }"
           ],
-          "line": 704
+          "line": 718
         },
         {
           "fn": "apiRequest",
@@ -35344,7 +35947,7 @@
             "`/receipts/${receiptId}/payment-proof`",
             "{ method: \"POST\", token: getToken(), body: formData, }"
           ],
-          "line": 714
+          "line": 728
         },
         {
           "fn": "apiRequest",
@@ -35352,7 +35955,7 @@
             "\"/ai/schedule-suggest\"",
             "{ method: \"POST\", token: getToken(), }"
           ],
-          "line": 727
+          "line": 741
         },
         {
           "fn": "apiRequest",
@@ -35360,7 +35963,7 @@
             "\"/ai/schedule-suggest/chat\"",
             "{ method: \"POST\", token: getToken(), body: JSON.stringify({ sessionId, message }), }"
           ],
-          "line": 734
+          "line": 748
         },
         {
           "fn": "apiRequest",
@@ -35368,7 +35971,7 @@
             "\"/ai/schedule-suggest/sessions\"",
             "{ token: getToken(), }"
           ],
-          "line": 742
+          "line": 756
         },
         {
           "fn": "apiRequest",
@@ -35376,7 +35979,7 @@
             "`/ai/schedule-suggest/sessions/${sessionId}`",
             "{ token: getToken(), }"
           ],
-          "line": 748
+          "line": 762
         }
       ],
       "headings": []
@@ -35592,8 +36195,8 @@
     },
     {
       "file": "edutrack_fe/lib/files/open-pdf-in-new-tab.ts",
-      "lines": 33,
-      "sha256": "72315b7646bd2a3782a97b3f4e1b5d495aff660d48b9991b1f2142b7035b1b53",
+      "lines": 104,
+      "sha256": "839a3da0d6d64716c193714267ade69dafca6d2ad79ead61ee31528236e4ba89",
       "imports": [],
       "exports": [
         {
@@ -35605,8 +36208,13 @@
       "functions": [
         {
           "name": "openPdfInNewTab",
-          "signature": "openPdfInNewTab(loadPdf: () => Promise<PdfBlobResponse>)",
+          "signature": "openPdfInNewTab(loadPdf: (signal: AbortSignal) => Promise<PdfBlobResponse>)",
           "line": 5
+        },
+        {
+          "name": "showPdfStatus",
+          "signature": "showPdfStatus(viewer: Window, title: string, message: string, retry?: () => void)",
+          "line": 80
         }
       ],
       "types": [
@@ -36281,6 +36889,42 @@
       "headings": []
     },
     {
+      "file": "edutrack_fe/tests/page-loading.spec.ts",
+      "lines": 137,
+      "sha256": "94ce901f6ea78bc1d2b46f41640674651c49d13fc43d1c13bf1db2996e4406d0",
+      "imports": [
+        {
+          "from": "@playwright/test",
+          "bindings": "{ expect, test, type Page, type Route }"
+        }
+      ],
+      "exports": [],
+      "classes": [],
+      "functions": [
+        {
+          "name": "setup",
+          "signature": "setup(page: Page)",
+          "line": 20
+        }
+      ],
+      "types": [],
+      "objects": [],
+      "tests": [
+        {
+          "label": "the directory loads 50 students at a time, retries pages and continues past 200",
+          "line": 66
+        },
+        {
+          "label": "a late previous page cannot overwrite a new directory search",
+          "line": 103
+        }
+      ],
+      "routes": [],
+      "indexes": [],
+      "calls": [],
+      "headings": []
+    },
+    {
       "file": "edutrack_fe/tests/push-notifications.spec.ts",
       "lines": 258,
       "sha256": "35068e977ba295d3ee1d38a641483e1651e30656932f6fa25e026c4349e3bf37",
@@ -36453,6 +37097,56 @@
       "headings": []
     },
     {
+      "file": "edutrack_fe/tests/receipt-pdf-viewer.spec.ts",
+      "lines": 170,
+      "sha256": "4817eda0d371133c65adb13e9e8bfc5b8923f86dda9c2c8ca33d5fd590ceab91",
+      "imports": [
+        {
+          "from": "@playwright/test",
+          "bindings": "{ expect, test, type Page, type Route }"
+        }
+      ],
+      "exports": [],
+      "classes": [],
+      "functions": [
+        {
+          "name": "makePdf",
+          "signature": "makePdf()",
+          "line": 13
+        },
+        {
+          "name": "setup",
+          "signature": "setup(page: Page, onPdf: (route: Route) => void | Promise<void>)",
+          "line": 39
+        },
+        {
+          "name": "openPdf",
+          "signature": "openPdf(page: Page)",
+          "line": 100
+        }
+      ],
+      "types": [],
+      "objects": [],
+      "tests": [
+        {
+          "label": "an issued PDF shows loading content immediately instead of a blank tab",
+          "line": 108
+        },
+        {
+          "label": "an invalid PDF shows an error and can retry in the same tab",
+          "line": 124
+        },
+        {
+          "label": "a stalled PDF is cancellable, shows a timeout error and can retry",
+          "line": 146
+        }
+      ],
+      "routes": [],
+      "indexes": [],
+      "calls": [],
+      "headings": []
+    },
+    {
       "file": "edutrack_fe/tests/receipt-template-selection.spec.ts",
       "lines": 261,
       "sha256": "0177b921525b52f6187a0b56eb5d2bd0a67c3c67eb1566ab6aa002660099f94f",
@@ -36549,8 +37243,8 @@
     },
     {
       "file": "edutrack_fe/tests/session-persistence.spec.ts",
-      "lines": 559,
-      "sha256": "21fe1e3cd2b7df468de8d3c0fd72e0de32628c76d0fba22e50805da0690f30b3",
+      "lines": 651,
+      "sha256": "76dc0502eded7e8aac3a706af8fcacef73e7e6fcadb4b901c913734d4f92e182",
       "imports": [
         {
           "from": "@playwright/test",
@@ -36575,48 +37269,60 @@
       "objects": [],
       "tests": [
         {
-          "label": "a stalled refresh times out and can be retried without losing the stored token",
+          "label": "a valid matching cached session opens without waiting for auth requests",
           "line": 69
         },
         {
+          "label": "an expired cached session opens the shell while one shared refresh unlocks data",
+          "line": 96
+        },
+        {
+          "label": "a cached profile for another token identity is not shown while validating",
+          "line": 137
+        },
+        {
+          "label": "a stalled refresh times out and can be retried without losing the stored token",
+          "line": 161
+        },
+        {
           "label": "a stalled profile request falls back to the stored user without signing out",
-          "line": 108
+          "line": 200
         },
         {
           "label": "a held refresh lock times out without bypassing it and can recover",
-          "line": 133
+          "line": 225
         },
         {
           "label": "a late refresh body cannot overwrite the recovered session",
-          "line": 183
+          "line": 275
         },
         {
           "label": "an expired refresh session clears old credentials and returns to login",
-          "line": 263
+          "line": 355
         },
         {
           "label": "reopening the installed app restores the stored session from the root URL",
-          "line": 293
+          "line": 385
         },
         {
           "label": "an expired access token uses one same-origin refresh and persists the rotated token",
-          "line": 341
+          "line": 433
         },
         {
           "label": "a temporary backend failure does not erase a locally stored session",
-          "line": 395
+          "line": 487
         },
         {
           "label": "a device without a session is sent to login",
-          "line": 431
+          "line": 523
         },
         {
           "label": "the login route shows the form immediately without an access token",
-          "line": 447
+          "line": 539
         },
         {
           "label": "the dashboard route still restores a valid refresh-cookie session",
-          "line": 505
+          "line": 597
         }
       ],
       "routes": [],
@@ -36991,8 +37697,8 @@
     },
     {
       "file": "edutrack_fe/types/school.ts",
-      "lines": 823,
-      "sha256": "7271571c958359654c5f5b69ff69c16debb1ed7877c5114e06cf421b0338228a",
+      "lines": 824,
+      "sha256": "b3f94a2f8a9d41a695691f23fd5047dcb414a75b88d83d63b465f0169f5547cb",
       "imports": [],
       "exports": [
         {
@@ -37081,291 +37787,291 @@
         },
         {
           "name": "StudentImportResult",
-          "line": 136
+          "line": 137
         },
         {
           "name": "Classroom",
-          "line": 147
+          "line": 148
         },
         {
           "name": "ClassroomDetail",
-          "line": 163
+          "line": 164
         },
         {
           "name": "ClassPriceHistoryEntry",
-          "line": 167
+          "line": 168
         },
         {
           "name": "CreateClassPayload",
-          "line": 174
+          "line": 175
         },
         {
           "name": "UpdateClassPayload",
-          "line": 185
+          "line": 186
         },
         {
           "name": "SaveFixedSchedulePayload",
-          "line": 189
+          "line": 190
         },
         {
           "name": "CreateTemporarySchedulePayload",
-          "line": 194
+          "line": 195
         },
         {
           "name": "UpdateTemporarySchedulePayload",
-          "line": 207
+          "line": 208
         },
         {
           "name": "ClassSessionScheduleType",
-          "line": 212
+          "line": 213
         },
         {
           "name": "SaveClassSessionContentPayload",
-          "line": 219
+          "line": 220
         },
         {
           "name": "ClassSessionContent",
-          "line": 228
+          "line": 229
         },
         {
           "name": "TeacherScheduleEventType",
-          "line": 240
+          "line": 241
         },
         {
           "name": "TeacherScheduleClass",
-          "line": 248
+          "line": 249
         },
         {
           "name": "TeacherScheduleDay",
-          "line": 256
+          "line": 257
         },
         {
           "name": "TeacherScheduleEvent",
-          "line": 261
+          "line": 262
         },
         {
           "name": "TeacherWeekSchedule",
-          "line": 282
+          "line": 283
         },
         {
           "name": "DashboardTodayLesson",
-          "line": 290
+          "line": 291
         },
         {
           "name": "DashboardRevenueStats",
-          "line": 296
+          "line": 297
         },
         {
           "name": "DashboardMonthlyRevenue",
-          "line": 305
+          "line": 306
         },
         {
           "name": "DashboardPendingPayment",
-          "line": 311
+          "line": 312
         },
         {
           "name": "DashboardOverviewData",
-          "line": 334
+          "line": 335
         },
         {
           "name": "ScheduleConflict",
-          "line": 355
+          "line": 356
         },
         {
           "name": "ScheduleConflictResult",
-          "line": 360
+          "line": 361
         },
         {
           "name": "ScheduleAvailabilityPayload",
-          "line": 364
+          "line": 365
         },
         {
           "name": "ScheduleTimeSlot",
-          "line": 370
-        },
-        {
-          "name": "ScheduleAvailability",
           "line": 371
         },
         {
+          "name": "ScheduleAvailability",
+          "line": 372
+        },
+        {
           "name": "EnrollmentResponse",
-          "line": 373
+          "line": 374
         },
         {
           "name": "EnrollmentBulkResponse",
-          "line": 383
+          "line": 384
         },
         {
           "name": "RemoveStudentsBulkResponse",
-          "line": 395
+          "line": 396
         },
         {
           "name": "AttendanceStatus",
-          "line": 407
+          "line": 408
         },
         {
           "name": "AttendanceRecord",
-          "line": 409
+          "line": 410
         },
         {
           "name": "AttendanceResponse",
-          "line": 420
+          "line": 421
         },
         {
           "name": "TakeAttendanceRecordPayload",
-          "line": 435
+          "line": 436
         },
         {
           "name": "TakeAttendancePayload",
-          "line": 441
+          "line": 442
         },
         {
           "name": "TakeAttendanceBatchPayload",
-          "line": 449
+          "line": 450
         },
         {
           "name": "FlatAttendanceRecord",
-          "line": 453
+          "line": 454
         },
         {
           "name": "AttendanceSheetResponse",
-          "line": 462
+          "line": 463
         },
         {
           "name": "Exam",
-          "line": 467
+          "line": 468
         },
         {
           "name": "ExamScore",
-          "line": 477
+          "line": 478
         },
         {
           "name": "ExamSheetResponse",
-          "line": 486
+          "line": 487
         },
         {
           "name": "CreateExamPayload",
-          "line": 492
+          "line": 493
         },
         {
           "name": "UpdateExamPayload",
-          "line": 501
+          "line": 502
         },
         {
           "name": "TakeExamScoreEntry",
-          "line": 503
+          "line": 504
         },
         {
           "name": "TakeExamScoresBatchPayload",
-          "line": 511
+          "line": 512
         },
         {
           "name": "PaymentStatus",
-          "line": 515
+          "line": 516
         },
         {
           "name": "ReceiptPdfStatus",
-          "line": 521
-        },
-        {
-          "name": "ReceiptScope",
           "line": 522
         },
         {
+          "name": "ReceiptScope",
+          "line": 523
+        },
+        {
           "name": "ReceiptTeacherSnapshot",
-          "line": 524
+          "line": 525
         },
         {
           "name": "ReceiptClassSnapshot",
-          "line": 539
+          "line": 540
         },
         {
           "name": "ReceiptStudentSnapshot",
-          "line": 547
+          "line": 548
         },
         {
           "name": "ReceiptSessionSnapshot",
-          "line": 555
+          "line": 556
         },
         {
           "name": "ReceiptExamSnapshot",
-          "line": 582
+          "line": 583
         },
         {
           "name": "ReceiptDetail",
-          "line": 597
+          "line": 598
         },
         {
           "name": "ReceiptListItem",
-          "line": 640
+          "line": 641
         },
         {
           "name": "BillingOverviewStudent",
-          "line": 664
+          "line": 665
         },
         {
           "name": "BillingOverview",
-          "line": 674
+          "line": 675
         },
         {
           "name": "StudentBillingOverviewClass",
-          "line": 688
+          "line": 689
         },
         {
           "name": "StudentBillingOverview",
-          "line": 704
+          "line": 705
         },
         {
           "name": "BillingClassSummary",
-          "line": 715
+          "line": 716
         },
         {
           "name": "BillingCandidates",
-          "line": 723
+          "line": 724
         },
         {
           "name": "IssueReceiptPayload",
-          "line": 740
+          "line": 741
         },
         {
           "name": "ReceiptPreviewResponse",
-          "line": 764
+          "line": 765
         },
         {
           "name": "FileDownloadResponse",
-          "line": 770
+          "line": 771
         },
         {
           "name": "ReceiptDownloadResponse",
-          "line": 776
+          "line": 777
         },
         {
           "name": "ReceiptBulkDownloadPayload",
-          "line": 778
+          "line": 779
         },
         {
           "name": "UpdateReceiptPaymentPayload",
-          "line": 782
+          "line": 783
         },
         {
           "name": "AiChatMessage",
-          "line": 793
+          "line": 794
         },
         {
           "name": "AiScheduleSessionResponse",
-          "line": 799
+          "line": 800
         },
         {
           "name": "AiChatResponse",
-          "line": 805
+          "line": 806
         },
         {
           "name": "AiSessionListItem",
-          "line": 809
+          "line": 810
         },
         {
           "name": "AiSessionDetail",
-          "line": 817
+          "line": 818
         }
       ],
       "classes": [],
@@ -37474,366 +38180,366 @@
         {
           "name": "StudentListFilters",
           "line": 127,
-          "definition": "export type StudentListFilters = {\n  search?: string;\n  status?: StudentStatus;\n  gradeLevel?: string;\n  sortBy?: StudentSortField;\n  sortOrder?: StudentSortOrder;\n  limit?: string;\n};"
+          "definition": "export type StudentListFilters = {\n  search?: string;\n  status?: StudentStatus;\n  gradeLevel?: string;\n  sortBy?: StudentSortField;\n  sortOrder?: StudentSortOrder;\n  limit?: string;\n  offset?: string;\n};"
         },
         {
           "name": "StudentImportResult",
-          "line": 136,
+          "line": 137,
           "definition": "export type StudentImportResult = {\n  totalRows: number;\n  successCount: number;\n  failedCount: number;\n  createdStudents: Student[];\n  errors: Array<{\n    row: number;\n    message: string;\n  }>;\n};"
         },
         {
           "name": "Classroom",
-          "line": 147,
+          "line": 148,
           "definition": "export type Classroom = {\n  id: string;\n  teacherId: string;\n  name: string;\n  description?: string;\n  imageUrl: string;\n  colorIndex: number;\n  colorHex?: string;\n  regularPrice: number;\n  makeupPrice: number;\n  priceEffectiveFrom?: string | null;\n  status: ClassStatus;\n  studentCount: number;\n  latestFixedSchedule: LatestFixedSchedule | null;\n};"
         },
         {
           "name": "ClassroomDetail",
-          "line": 163,
+          "line": 164,
           "definition": "export type ClassroomDetail = Classroom & {\n  students: Student[];\n};"
         },
         {
           "name": "ClassPriceHistoryEntry",
-          "line": 167,
+          "line": 168,
           "definition": "export type ClassPriceHistoryEntry = {\n  id: string | null;\n  regularPrice: number;\n  makeupPrice: number;\n  effectiveFrom: string | null;\n};"
         },
         {
           "name": "CreateClassPayload",
-          "line": 174,
+          "line": 175,
           "definition": "export type CreateClassPayload = {\n  name: string;\n  description?: string;\n  imageUrl?: string;\n  colorIndex?: number;\n  colorHex?: string;\n  regularPrice: number;\n  makeupPrice: number;\n  priceEffectiveFrom?: string;\n};"
         },
         {
           "name": "UpdateClassPayload",
-          "line": 185,
+          "line": 186,
           "definition": "export type UpdateClassPayload = Partial<CreateClassPayload> & {\n  status?: ClassStatus;\n};"
         },
         {
           "name": "SaveFixedSchedulePayload",
-          "line": 189,
+          "line": 190,
           "definition": "export type SaveFixedSchedulePayload = {\n  effectiveFrom: string;\n  schedules: ClassScheduleSlot[];\n};"
         },
         {
           "name": "CreateTemporarySchedulePayload",
-          "line": 194,
+          "line": 195,
           "definition": "export type CreateTemporarySchedulePayload = {\n  action: ScheduleOverrideAction;\n  originalDate?: string;\n  originalStartTime?: string;\n  originalEndTime?: string;\n  newDate?: string;\n  startTime?: string;\n  endTime?: string;\n  reason?: string;\n  topic?: string;\n  content?: string;\n};"
         },
         {
           "name": "UpdateTemporarySchedulePayload",
-          "line": 207,
+          "line": 208,
           "definition": "export type UpdateTemporarySchedulePayload = Omit<\n  CreateTemporarySchedulePayload,\n  \"topic\" | \"content\"\n>;"
         },
         {
           "name": "ClassSessionScheduleType",
-          "line": 212,
+          "line": 213,
           "definition": "export type ClassSessionScheduleType =\n  | \"fixed\"\n  | \"temporary\"\n  | \"extra\"\n  | \"one_on_one\"\n  | \"manual\";"
         },
         {
           "name": "SaveClassSessionContentPayload",
-          "line": 219,
+          "line": 220,
           "definition": "export type SaveClassSessionContentPayload = {\n  date: string;\n  startTime: string;\n  endTime: string;\n  scheduleType?: ClassSessionScheduleType;\n  topic?: string;\n  content?: string;\n};"
         },
         {
           "name": "ClassSessionContent",
-          "line": 228,
+          "line": 229,
           "definition": "export type ClassSessionContent = {\n  id: string;\n  classId: string;\n  date: string;\n  startTime: string;\n  endTime: string;\n  scheduleType: ClassSessionScheduleType;\n  status: \"scheduled\" | \"completed\" | \"cancelled\";\n  topic?: string;\n  content?: string;\n};"
         },
         {
           "name": "TeacherScheduleEventType",
-          "line": 240,
+          "line": 241,
           "definition": "export type TeacherScheduleEventType =\n  | \"fixed\"\n  | \"extra\"\n  | \"one_on_one\"\n  | \"reschedule\"\n  | \"cancel\"\n  | \"manual\";"
         },
         {
           "name": "TeacherScheduleClass",
-          "line": 248,
+          "line": 249,
           "definition": "export type TeacherScheduleClass = {\n  id: string;\n  name: string;\n  imageUrl: string;\n  colorIndex: number;\n  colorHex?: string;\n};"
         },
         {
           "name": "TeacherScheduleDay",
-          "line": 256,
+          "line": 257,
           "definition": "export type TeacherScheduleDay = {\n  date: string;\n  dayOfWeek: number;\n};"
         },
         {
           "name": "TeacherScheduleEvent",
-          "line": 261,
+          "line": 262,
           "definition": "export type TeacherScheduleEvent = {\n  id: string;\n  classId: string;\n  className: string;\n  classImageUrl: string;\n  colorIndex: number;\n  colorHex?: string;\n  date: string;\n  dayOfWeek: number;\n  startTime?: string;\n  endTime?: string;\n  type: TeacherScheduleEventType;\n  reason?: string;\n  originalDate?: string;\n  originalStartTime?: string;\n  originalEndTime?: string;\n  topic?: string;\n  content?: string;\n  lessonContent?: string;\n};"
         },
         {
           "name": "TeacherWeekSchedule",
-          "line": 282,
+          "line": 283,
           "definition": "export type TeacherWeekSchedule = {\n  weekStart: string;\n  weekEnd: string;\n  days: TeacherScheduleDay[];\n  classes: TeacherScheduleClass[];\n  events: TeacherScheduleEvent[];\n};"
         },
         {
           "name": "DashboardTodayLesson",
-          "line": 290,
+          "line": 291,
           "definition": "export type DashboardTodayLesson = TeacherScheduleEvent & {\n  displayTitle: string;\n  statusLabel: string;\n  typeLabel: string;\n};"
         },
         {
           "name": "DashboardRevenueStats",
-          "line": 296,
+          "line": 297,
           "definition": "export type DashboardRevenueStats = {\n  issuedAmount: number;\n  paidAmount: number;\n  outstandingAmount: number;\n  paidReceiptCount: number;\n  pendingReceiptCount: number;\n  receiptCount: number;\n};"
         },
         {
           "name": "DashboardMonthlyRevenue",
-          "line": 305,
+          "line": 306,
           "definition": "export type DashboardMonthlyRevenue = {\n  month: number;\n  issuedAmount: number;\n  collectedAmount: number;\n};"
         },
         {
           "name": "DashboardPendingPayment",
-          "line": 311,
+          "line": 312,
           "definition": "export type DashboardPendingPayment = {\n  id: string;\n  classId?: string;\n  className: string;\n  colorHex?: string;\n  dueDate?: string | null;\n  issuedAt?: string;\n  lessonCount: number;\n  paidAmount: number;\n  parentName: string;\n  parentPhone: string;\n  paymentStatus: PaymentStatus;\n  pdfStatus?: ReceiptPdfStatus;\n  periodEnd?: string;\n  periodStart?: string;\n  receiptNumber?: string;\n  remainingAmount: number;\n  studentCode?: string;\n  studentId?: string;\n  studentName: string;\n  totalAmount: number;\n};"
         },
         {
           "name": "DashboardOverviewData",
-          "line": 334,
+          "line": 335,
           "definition": "export type DashboardOverviewData = {\n  generatedAt: string;\n  today: string;\n  stats: {\n    activeClassCount: number;\n    activeStudentCount: number;\n    todaySessionCount: number;\n    unreadNotificationCount: number;\n    pendingPaymentCount: number;\n  };\n  revenue: {\n    year: number;\n    monthly: DashboardMonthlyRevenue[];\n    currentMonth: DashboardRevenueStats;\n    collectedThisMonth: number;\n    overall: DashboardRevenueStats;\n  };\n  todayLessons: DashboardTodayLesson[];\n  pendingPayments: DashboardPendingPayment[];\n};"
         },
         {
           "name": "ScheduleConflict",
-          "line": 355,
+          "line": 356,
           "definition": "export type ScheduleConflict = {\n  classId: string; className: string; scheduleId: string;\n  date: string; startTime: string; endTime: string;\n  type: \"fixed\" | \"temporary\"; message: string;\n};"
         },
         {
           "name": "ScheduleConflictResult",
-          "line": 360,
+          "line": 361,
           "definition": "export type ScheduleConflictResult = {\n  blockingConflicts: ScheduleConflict[];\n  warnings: ScheduleConflict[];\n};"
         },
         {
           "name": "ScheduleAvailabilityPayload",
-          "line": 364,
+          "line": 365,
           "definition": "export type ScheduleAvailabilityPayload = {\n  classId: string; mode: \"fixed\" | \"temporary\"; date: string;\n  dayOfWeek?: number; duration: number; startTime: string; endTime: string;\n  ignoreOverrideId?: string; originalDate?: string;\n  originalStartTime?: string; originalEndTime?: string;\n};"
         },
         {
           "name": "ScheduleTimeSlot",
-          "line": 370,
+          "line": 371,
           "definition": "export type ScheduleTimeSlot = { startTime: string; endTime: string };"
         },
         {
           "name": "ScheduleAvailability",
-          "line": 371,
+          "line": 372,
           "definition": "export type ScheduleAvailability = { slots: ScheduleTimeSlot[]; warnings: ScheduleConflict[] };"
         },
         {
           "name": "EnrollmentResponse",
-          "line": 373,
+          "line": 374,
           "definition": "export type EnrollmentResponse = {\n  id: string;\n  classId: string;\n  studentId: string;\n  status: EnrollmentStatus;\n  joinedAt: string;\n  leftAt?: string | null;\n  student: Student;\n};"
         },
         {
           "name": "EnrollmentBulkResponse",
-          "line": 383,
+          "line": 384,
           "definition": "export type EnrollmentBulkResponse = {\n  totalCount: number;\n  successCount: number;\n  failedCount: number;\n  enrollments: EnrollmentResponse[];\n  errors: Array<{\n    studentId: string;\n    studentName?: string;\n    message: string;\n  }>;\n};"
         },
         {
           "name": "RemoveStudentsBulkResponse",
-          "line": 395,
+          "line": 396,
           "definition": "export type RemoveStudentsBulkResponse = {\n  totalCount: number;\n  successCount: number;\n  failedCount: number;\n  removedStudents: Student[];\n  errors: Array<{\n    studentId: string;\n    studentName?: string;\n    message: string;\n  }>;\n};"
         },
         {
           "name": "AttendanceStatus",
-          "line": 407,
+          "line": 408,
           "definition": "export type AttendanceStatus = \"present\" | \"absent\" | \"excused\" | \"late\";"
         },
         {
           "name": "AttendanceRecord",
-          "line": 409,
+          "line": 410,
           "definition": "export type AttendanceRecord = {\n  id: string;\n  studentId: string;\n  studentName: string;\n  studentCode: string;\n  studentAvatar?: string;\n  status: AttendanceStatus;\n  note?: string;\n  isBilled?: boolean;\n};"
         },
         {
           "name": "AttendanceResponse",
-          "line": 420,
+          "line": 421,
           "definition": "export type AttendanceResponse = {\n  sessionId: string | null;\n  classId: string;\n  date: string;\n  startTime: string;\n  endTime: string;\n  records: AttendanceRecord[];\n  summary: {\n    total: number;\n    present: number;\n    absent: number;\n    excused: number;\n  };\n};"
         },
         {
           "name": "TakeAttendanceRecordPayload",
-          "line": 435,
+          "line": 436,
           "definition": "export interface TakeAttendanceRecordPayload {\n  studentId: string;\n  status?: AttendanceStatus | null;\n  note?: string;\n}"
         },
         {
           "name": "TakeAttendancePayload",
-          "line": 441,
+          "line": 442,
           "definition": "export type TakeAttendancePayload = {\n  date: string;\n  startTime: string;\n  endTime: string;\n  scheduleEventType?: Exclude<TeacherScheduleEventType, \"cancel\"> | \"manual\";\n  records: TakeAttendanceRecordPayload[];\n};"
         },
         {
           "name": "TakeAttendanceBatchPayload",
-          "line": 449,
+          "line": 450,
           "definition": "export type TakeAttendanceBatchPayload = {\n  sessions: TakeAttendancePayload[];\n};"
         },
         {
           "name": "FlatAttendanceRecord",
-          "line": 453,
+          "line": 454,
           "definition": "export type FlatAttendanceRecord = {\n  id: string;\n  sessionId: string;\n  studentId: string;\n  status: AttendanceStatus;\n  note: string;\n  isBilled?: boolean;\n};"
         },
         {
           "name": "AttendanceSheetResponse",
-          "line": 462,
+          "line": 463,
           "definition": "export type AttendanceSheetResponse = {\n  sessions: TeacherScheduleEvent[];\n  records: FlatAttendanceRecord[];\n};"
         },
         {
           "name": "Exam",
-          "line": 467,
+          "line": 468,
           "definition": "export type Exam = {\n  id: string;\n  title: string;\n  testDate: string;\n  maxScore: number;\n  description?: string;\n  fileUrl?: string;\n  fileName?: string;\n};"
         },
         {
           "name": "ExamScore",
-          "line": 477,
+          "line": 478,
           "definition": "export type ExamScore = {\n  id: string;\n  examId: string;\n  studentId: string;\n  score: number;\n  note?: string;\n  evidenceImages?: string[];\n};"
         },
         {
           "name": "ExamSheetResponse",
-          "line": 486,
+          "line": 487,
           "definition": "export type ExamSheetResponse = {\n  students: Student[];\n  exams: Exam[];\n  scores: ExamScore[];\n};"
         },
         {
           "name": "CreateExamPayload",
-          "line": 492,
+          "line": 493,
           "definition": "export type CreateExamPayload = {\n  title: string;\n  testDate: string;\n  maxScore: number;\n  description?: string;\n  fileUrl?: string;\n  fileName?: string;\n};"
         },
         {
           "name": "UpdateExamPayload",
-          "line": 501,
+          "line": 502,
           "definition": "export type UpdateExamPayload = Partial<CreateExamPayload>;"
         },
         {
           "name": "TakeExamScoreEntry",
-          "line": 503,
+          "line": 504,
           "definition": "export type TakeExamScoreEntry = {\n  examId: string;\n  studentId: string;\n  score: number | null;\n  note?: string;\n  evidenceImages?: string[];\n};"
         },
         {
           "name": "TakeExamScoresBatchPayload",
-          "line": 511,
+          "line": 512,
           "definition": "export type TakeExamScoresBatchPayload = {\n  scores: TakeExamScoreEntry[];\n};"
         },
         {
           "name": "PaymentStatus",
-          "line": 515,
+          "line": 516,
           "definition": "export type PaymentStatus =\n  | \"unpaid\"\n  | \"partially_paid\"\n  | \"paid\"\n  | \"cancelled\";"
         },
         {
           "name": "ReceiptPdfStatus",
-          "line": 521,
+          "line": 522,
           "definition": "export type ReceiptPdfStatus = \"pending\" | \"generated\" | \"failed\";"
         },
         {
           "name": "ReceiptScope",
-          "line": 522,
+          "line": 523,
           "definition": "export type ReceiptScope = \"class\" | \"multi_class\";"
         },
         {
           "name": "ReceiptTeacherSnapshot",
-          "line": 524,
+          "line": 525,
           "definition": "export type ReceiptTeacherSnapshot = {\n  fullName: string;\n  email: string;\n  phone?: string;\n  address?: string;\n  avatarUrl?: string;\n  bankAccountName?: string;\n  bankAccountNumber?: string;\n  bankName?: string;\n  bankCode?: string;\n  bankBin?: string;\n  bankLogoUrl?: string;\n  hasPaymentQr: boolean;\n};"
         },
         {
           "name": "ReceiptClassSnapshot",
-          "line": 539,
+          "line": 540,
           "definition": "export type ReceiptClassSnapshot = {\n  classId?: string;\n  className: string;\n  colorHex?: string;\n  regularPrice: number;\n  makeupPrice: number;\n};"
         },
         {
           "name": "ReceiptStudentSnapshot",
-          "line": 547,
+          "line": 548,
           "definition": "export type ReceiptStudentSnapshot = {\n  studentCode?: string;\n  fullName: string;\n  phone?: string;\n  parentName?: string;\n  parentPhone?: string;\n};"
         },
         {
           "name": "ReceiptSessionSnapshot",
-          "line": 555,
+          "line": 556,
           "definition": "export type ReceiptSessionSnapshot = {\n  tuitionEntryId: string;\n  attendanceId?: string;\n  sequence: number;\n  sessionId?: string;\n  classId?: string;\n  attendedClassId?: string;\n  billingClassId?: string;\n  makeupForClassId?: string;\n  date: string;\n  startTime?: string;\n  endTime?: string;\n  className: string;\n  attendedClassName?: string;\n  billingClassName?: string;\n  makeupForClassName?: string;\n  classColorHex?: string;\n  topic?: string;\n  content?: string;\n  attendanceStatus: AttendanceStatus;\n  scheduleType?: ClassSessionScheduleType;\n  tuitionType: string;\n  unitPrice: number;\n  amount: number;\n  note?: string;\n};"
         },
         {
           "name": "ReceiptExamSnapshot",
-          "line": 582,
+          "line": 583,
           "definition": "export type ReceiptExamSnapshot = {\n  examId?: string;\n  examScoreId?: string;\n  classId?: string;\n  className: string;\n  title: string;\n  date: string;\n  score: number;\n  maxScore: number;\n  description?: string;\n  note?: string;\n  evidenceImages?: string[];\n  teacherRemark?: string;\n};"
         },
         {
           "name": "ReceiptDetail",
-          "line": 597,
+          "line": 598,
           "definition": "export type ReceiptDetail = {\n  template?: { id: string; name: string; version: number; revision: string };\n  id: string;\n  teacherId: string;\n  classId: string;\n  classIds?: string[];\n  primaryClassId?: string;\n  scopeType?: ReceiptScope;\n  studentId: string;\n  billingCycleId?: string | null;\n  receiptNumber: string;\n  issuedAt: string;\n  periodStart: string;\n  periodEnd: string;\n  dueDate?: string | null;\n  reason: \"cycle_completed\" | \"manual_early\";\n  teacherSnapshot: ReceiptTeacherSnapshot;\n  classSnapshot: ReceiptClassSnapshot;\n  classSnapshots?: ReceiptClassSnapshot[];\n  studentSnapshot: ReceiptStudentSnapshot;\n  sessions: ReceiptSessionSnapshot[];\n  exams: ReceiptExamSnapshot[];\n  lessonCount: number;\n  subtotal: number;\n  discountAmount: number;\n  adjustmentAmount: number;\n  totalAmount: number;\n  paymentStatus: PaymentStatus;\n  paidAmount: number;\n  paidAt?: string | null;\n  note?: string;\n  teacherComment?: string;\n  strengthsComment?: string;\n  improvementsComment?: string;\n  generalComment?: string;\n  paymentNote?: string;\n  paymentProofUrl?: string;\n  pdfStatus: ReceiptPdfStatus;\n  pdfUrl?: string | null;\n  pdfGeneratedAt?: string | null;\n  pdfFailedReason?: string | null;\n};"
         },
         {
           "name": "ReceiptListItem",
-          "line": 640,
+          "line": 641,
           "definition": "export type ReceiptListItem = {\n  id: string;\n  classId: string;\n  classIds?: string[];\n  primaryClassId?: string;\n  scopeType?: ReceiptScope;\n  studentId: string;\n  receiptNumber: string;\n  issuedAt: string;\n  periodStart: string;\n  periodEnd: string;\n  studentName: string;\n  className: string;\n  classSnapshots?: ReceiptClassSnapshot[];\n  lessonCount: number;\n  totalAmount: number;\n  paymentStatus: PaymentStatus;\n  paidAmount?: number;\n  paidAt?: string | null;\n  paymentNote?: string;\n  pdfStatus: ReceiptPdfStatus;\n  pdfUrl?: string | null;\n};"
         },
         {
           "name": "BillingOverviewStudent",
-          "line": 664,
+          "line": 665,
           "definition": "export type BillingOverviewStudent = {\n  student: Student;\n  unbilledLessonCount: number;\n  unbilledAmount: number;\n  firstUnbilledSessionDate?: string;\n  lastUnbilledSessionDate?: string;\n  reachedSuggestedCycle: boolean;\n  latestReceipt?: ReceiptListItem | null;\n};"
         },
         {
           "name": "BillingOverview",
-          "line": 674,
+          "line": 675,
           "definition": "export type BillingOverview = {\n  classId: string;\n  className: string;\n  regularPrice: number;\n  makeupPrice: number;\n  totals: {\n    students: number;\n    unbilledLessonCount: number;\n    unbilledAmount: number;\n    readyToIssueCount: number;\n  };\n  students: BillingOverviewStudent[];\n};"
         },
         {
           "name": "StudentBillingOverviewClass",
-          "line": 688,
+          "line": 689,
           "definition": "export type StudentBillingOverviewClass = {\n  class: {\n    id: string;\n    name: string;\n    colorHex?: string;\n    regularPrice: number;\n    makeupPrice: number;\n  };\n  unbilledLessonCount: number;\n  unbilledAmount: number;\n  firstUnbilledSessionDate?: string;\n  lastUnbilledSessionDate?: string;\n  reachedSuggestedCycle: boolean;\n  latestReceipt?: ReceiptListItem | null;\n};"
         },
         {
           "name": "StudentBillingOverview",
-          "line": 704,
+          "line": 705,
           "definition": "export type StudentBillingOverview = {\n  student: Student;\n  classes: StudentBillingOverviewClass[];\n  totals: {\n    classes: number;\n    unbilledLessonCount: number;\n    unbilledAmount: number;\n    readyToIssueCount: number;\n  };\n};"
         },
         {
           "name": "BillingClassSummary",
-          "line": 715,
+          "line": 716,
           "definition": "export type BillingClassSummary = {\n  id: string;\n  name: string;\n  colorHex?: string;\n  regularPrice: number;\n  makeupPrice: number;\n};"
         },
         {
           "name": "BillingCandidates",
-          "line": 723,
+          "line": 724,
           "definition": "export type BillingCandidates = {\n  class: BillingClassSummary;\n  classes?: BillingClassSummary[];\n  scopeType?: ReceiptScope;\n  student: Student;\n  periodStart: string;\n  periodEnd: string;\n  suggestedTuitionEntryIds: string[];\n  tuitionEntries: ReceiptSessionSnapshot[];\n  exams: ReceiptExamSnapshot[];\n  summary: {\n    unbilledLessonCount: number;\n    unbilledAmount: number;\n    examCount: number;\n  };\n};"
         },
         {
           "name": "IssueReceiptPayload",
-          "line": 740,
+          "line": 741,
           "definition": "export type IssueReceiptPayload = {\n  templateId?: string;\n  templateRevision?: string;\n  scopeType?: ReceiptScope;\n  classIds?: string[];\n  fromDate?: string;\n  toDate?: string;\n  dueDate?: string;\n  tuitionEntryIds?: string[];\n  targetSessionCount?: number;\n  discountAmount?: number;\n  adjustmentAmount?: number;\n  note?: string;\n  teacherComment?: string;\n  strengthsComment?: string;\n  improvementsComment?: string;\n  generalComment?: string;\n  paymentNote?: string;\n  examRemarks?: Array<{\n    examScoreId: string;\n    teacherRemark: string;\n  }>;\n};"
         },
         {
           "name": "ReceiptPreviewResponse",
-          "line": 764,
+          "line": 765,
           "definition": "export type ReceiptPreviewResponse = {\n  template: { id: string; name: string; version: number; revision: string };\n  receipt: ReceiptDetail;\n  html: string;\n};"
         },
         {
           "name": "FileDownloadResponse",
-          "line": 770,
+          "line": 771,
           "definition": "export type FileDownloadResponse = {\n  blob: Blob;\n  contentType?: string;\n  fileName: string;\n};"
         },
         {
           "name": "ReceiptDownloadResponse",
-          "line": 776,
+          "line": 777,
           "definition": "export type ReceiptDownloadResponse = FileDownloadResponse;"
         },
         {
           "name": "ReceiptBulkDownloadPayload",
-          "line": 778,
+          "line": 779,
           "definition": "export type ReceiptBulkDownloadPayload = {\n  receiptIds: string[];\n};"
         },
         {
           "name": "UpdateReceiptPaymentPayload",
-          "line": 782,
+          "line": 783,
           "definition": "export type UpdateReceiptPaymentPayload = {\n  paymentStatus: Exclude<PaymentStatus, \"cancelled\">;\n  paidAmount?: number;\n  paidAt?: string;\n  paymentNote?: string;\n  paymentProofUrl?: string;\n  paymentProofPublicId?: string;\n};"
         },
         {
           "name": "AiChatMessage",
-          "line": 793,
+          "line": 794,
           "definition": "export type AiChatMessage = {\n  role: \"user\" | \"ai\";\n  text: string;\n  timestamp: string;\n};"
         },
         {
           "name": "AiScheduleSessionResponse",
-          "line": 799,
+          "line": 800,
           "definition": "export type AiScheduleSessionResponse = {\n  sessionId: string;\n  scheduleContext: string;\n  greeting: string;\n};"
         },
         {
           "name": "AiChatResponse",
-          "line": 805,
+          "line": 806,
           "definition": "export type AiChatResponse = {\n  reply: string;\n};"
         },
         {
           "name": "AiSessionListItem",
-          "line": 809,
+          "line": 810,
           "definition": "export type AiSessionListItem = {\n  sessionId: string;\n  messageCount: number;\n  lastActivityAt: string;\n  createdAt: string;\n  preview: string;\n};"
         },
         {
           "name": "AiSessionDetail",
-          "line": 817,
+          "line": 818,
           "definition": "export type AiSessionDetail = {\n  sessionId: string;\n  messages: AiChatMessage[];\n  scheduleContext: string;\n  createdAt: string;\n};"
         }
       ],

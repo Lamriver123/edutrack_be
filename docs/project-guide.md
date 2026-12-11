@@ -265,7 +265,7 @@ Chi tiết lớp dùng query để mở flow liên quan. Flow gộp hóa đơn t
 
 Base64 của saved credentials có thể giải mã; đây **không phải hash/encryption**. Chi tiết cần xử lý ở mục 20.
 
-DashboardShell gọi me bằng token hoặc refresh khi thiếu; có thể dùng cached user khi API lỗi tạm thời. Chỉ lỗi auth xác định mới đưa về login. Token decode ở browser phục vụ expiry/identity routing, không thay thế xác minh chữ ký JWT của BE.
+DashboardShell dùng ngay cached user đã verified khi `sub` trong access JWT khớp đúng `user.id`; token còn hạn thì không gọi lại `/auth/me` khi mở app. Khi token hết hạn, shell có thể hiện hồ sơ khớp danh tính trong lúc dùng một refresh promise chung; các request dữ liệu protected vẫn phải chờ token mới. Nếu thiếu cache hoặc không xác định được danh tính JWT, shell xác minh qua `/auth/me` (token còn hạn/legacy) hoặc refresh khi thiếu/hết hạn; response refresh đã có user nên không gọi thêm me. Cache khác danh tính token không được hiển thị. Có thể dùng cache phù hợp khi API lỗi tạm thời; chỉ lỗi auth xác định mới đưa về login. Luồng khôi phục vẫn giữ deadline 30 giây, không coi cache là quyền truy cập API. (Tối ưu 11/12/2026). Token decode ở browser phục vụ expiry/identity routing, không thay thế xác minh chữ ký JWT của BE.
 
 Khi deadline khôi phục phiên hết, shell thoát loading: có cached user thì giữ giao diện phiên cục bộ theo cơ chế fallback hiện tại; không có cached user thì hiện màn hình lỗi có nút **Thử kết nối lại**. Refresh bị từ chối 401/403 vẫn chuyển về login và xóa phiên cũ. Không coi cached profile là bằng chứng xác thực cho API: backend vẫn kiểm token trên mọi request protected.
 
@@ -441,7 +441,7 @@ Không có MAIL_API_URL → Nodemailer SMTP, lazy transport, cần host/user/pas
 - Create dùng teacherId từ JWT; studentCode do người dùng nhập hoặc service sinh, unique theo teacher.
 - Có avatar mặc định theo gender khi không cung cấp avatar.
 - SearchText normalized hỗ trợ tìm tên/mã/phone/phụ huynh/grade không dấu; escape input regex.
-- List hỗ trợ search/status/grade/sort/order/limit. FE directory có giới hạn lấy danh sách; không giả định danh bạ luôn load hết nếu vượt limit.
+- List hỗ trợ search/status/grade/sort/order/limit/offset. `limit` mặc định 20, tối đa 200 như cũ; `offset` mặc định 0, số nguyên 0–100000. Mọi cách sort thêm `_id` làm tie breaker, query luôn giữ teacher ownership. Response vẫn là array để tương thích student picker và các client cũ.
 - Update các field optional cần phân biệt giữ nguyên và clear; service rebuild searchText với dữ liệu thay đổi.
 - DTO là hợp đồng đầu vào; toStudentResponse là projection đầu ra; FE `types/school.ts` cần cập nhật cùng khi thêm field.
 
@@ -485,7 +485,9 @@ Permanent delete hồ sơ toàn danh bạ **không có cùng guard lịch sử n
 
 ### 7.5 Frontend lớp/học sinh
 
-`classrooms-page.tsx` tải/filter realtime và modal tạo lớp. `classroom-detail-page.tsx` nạp detail và quản lý 5 tab qua `classroom-detail-tabs.tsx`. StudentDetailModal dùng ở cả danh bạ và lớp, có thông tin, học phí/hóa đơn và flow gộp.
+`classrooms-page.tsx` tải/filter realtime và modal tạo lớp. `classroom-detail-page.tsx` nạp detail và quản lý 5 tab qua `classroom-detail-tabs.tsx`. Các tab lịch/học phí/điểm số/điểm danh và modal học sinh/sửa lớp dùng `next/dynamic`: chỉ tải code khi cần mở, có trạng thái chờ; việc gọi API vẫn theo từng domain/tab, không có một API trả toàn bộ menu. StudentDetailModal dùng ở cả danh bạ và lớp, có thông tin, học phí/hóa đơn và flow gộp.
+
+Danh bạ dùng `students/use-student-directory-data.ts`: hiển thị 50 hồ sơ/lượt, request `limit=51` để dò còn trang sau, offset lần lượt 0/50/100/... Nút **Xem thêm học sinh** nối dữ liệu và loại ID trùng; không giới hạn ngầm toàn danh bạ ở 200 như trước. Search/filter/sort đổi thì bắt đầu lại trang đầu và bỏ kết quả request cũ; lỗi tải thêm giữ danh sách/selection hiện có và cho thử lại. Debounce 250ms, không thêm query count tổng. Modal hồ sơ/tạo/sửa học sinh cũng tải code khi mở. (11/12/2026).
 
 Các hook `use-deferred-student-avatar-upload.ts`, `use-deferred-class-image-upload.ts` giữ preview và pending file cho bước lưu. `classroom-utils.ts` chứa mapping status/colors/date labels và gợi ý 3 màu tránh trùng màu lớp đang dùng.
 
@@ -773,7 +775,9 @@ Render thành công → upload PDF Cloudinary → generated + URL/publicId/date.
 
 FE và NoticeProvider poll khoảng 4 giây; thông báo theo dõi có timeout khoảng 5 phút. Pending sau backend restart có thể cần retry vì background promise không được khôi phục thành job.
 
-Download là endpoint protected stream PDF. Bulk download kiểm tra ownership từng receipt, tạo ZIP/filename; không bỏ guard vì FE đã filter IDs.
+Download là endpoint protected stream PDF. Từ 11/12/2026, tải/xem PDF và bulk ưu tiên file Cloudinary đã xuất, thay vì khởi chạy Chromium để render mỗi lần. Chỉ chấp nhận HTTPS `res.cloudinary.com/<cloud>/(raw|image)/upload/`, chặn credentials/port tùy ý/redirect, giới hạn fetch 10 giây và 20MB (cả Content-Length lẫn streamed body), kiểm chữ ký `%PDF-`. Cache nội bộ 5 phút, tối đa 16 file/32MB, gộp request đồng thời; key gồm teacher + receipt + thời điểm PDF/issue + URL để đổi file khi retry. Kiểm ownership qua DB trước khi dùng cache; bulk vẫn kiểm quyền từng receipt. Khi file đã lưu thiếu/lỗi/không hợp lệ thì render snapshot hiện có qua renderer cũ; không tạo hay sửa receipt. Cache chỉ trong process, không tồn tại qua restart và không chia sẻ giữa nhiều instance.
+
+`open-pdf-in-new-tab.ts` mở tab có nội dung tải ngay khi bấm, kiểm chữ ký trước khi điều hướng blob PDF, hiển thị lỗi kèm **Thử tải lại PDF** trong cùng tab thay cho trang trắng. Request có AbortSignal, giới hạn 45 giây, hủy khi đóng tab và bỏ qua phản hồi đến muộn. Hai nơi mở PDF (học phí và dashboard) truyền signal xuống protected download API. File Cloudinary không khả dụng vẫn cần render fallback nên lượt đó có thể còn chậm; PDF production chưa được xác minh trong lượt sửa này.
 
 ### 11.8 Thanh toán và hủy
 
@@ -956,13 +960,15 @@ User giữ tối đa khoảng 5 recentMediaUrls, dedupe newest. Lịch sử là 
 
 - Đếm active classes/students.
 - Lấy lịch hôm nay từ SchedulesService, bỏ canceled.
-- Receipt không cancelled: tổng đã xuất/đã thu/còn phải thu; issued tháng và collected theo paidAt.
+- Receipt không cancelled: tổng đã xuất/đã thu/còn phải thu; issued tháng và collected theo paidAt. Từ 11/12/2026, `dashboard-revenue.ts` tổng hợp bằng MongoDB aggregation scoped teacher, trả một summary với tối đa 12 bucket issued và 12 bucket collected, thay cho nạp mọi receipt lịch sử vào Nest rồi lọc/tính lặp. Giữ công thức làm tròn VND, paid/partial, tháng/năm theo múi giờ Việt Nam và response API cũ; danh sách pending vẫn tối đa 8 receipt đã chọn field.
 - Thống kê 12 tháng và danh sách khoảng 8 hóa đơn pending theo due/issued.
 - Count notification chưa đọc từ model.
 
 Hóa đơn partial/paid ảnh hưởng paidAmount; thời điểm thu dùng paidAt hiện tại. Đây không phải lịch sử giao dịch bất biến. Khi reconcile doanh thu, kiểm tra filter cancelled, date boundary Việt Nam và field thời gian thực sự dùng.
 
 FE dùng DashboardOverview/YearlyRevenueChart; class màu/status dùng types/helpers chung. Đổi response cần cập nhật types/school.ts và schoolApi.
+
+Nút nổi AI tách thành `ai-schedule-chat-button.tsx`; vị trí kéo thả dùng module nhỏ chung `ai-schedule-chat-position.ts`. DashboardShell chỉ import code panel AI bằng `next/dynamic` khi bấm mở, có trạng thái chờ.
 
 ### 14.2 AI lịch
 
@@ -1524,6 +1530,15 @@ Không coi các kết quả này là mới chạy lại sau mọi chỉnh sửa.
 - Đã tái hiện **3 ca lỗi trước sửa** bằng Playwright: refresh không trả response, `/auth/me` bị treo với cached user và Web Lock bị tab khác giữ. Sau khi tua đồng hồ 31 giây, source cũ vẫn kẹt ở màn hình tải; source mới thoát chờ và có thể thử lại.
 - **11 Playwright session tests pass** trong `session-persistence.spec.ts`, gồm 5 ca mới: ba ca trên, response body refresh đến muộn không ghi đè token sau khi retry (mobile 390px), và refresh hết hạn chuyển về login/xóa phiên cũ. Giữ các regression mở lại PWA, refresh cùng origin/rotate một lần, lỗi 503 không xóa phiên, thiết bị chưa đăng nhập và login không tự refresh. Kiểm thử dùng API mocks và browser Web Locks thật, không đọc dữ liệu hay gọi auth production. Đã xem ảnh màn hình thử kết nối lại trên mobile.
 - **7 Node session tests pass**; FE TypeScript, lint hai file thay đổi và production build pass. Cảnh báo `metadataBase` có sẵn. Backend auth/service worker không đổi; cần triển khai frontend để áp dụng bản sửa trên Vercel/PWA. Guide và chỉ mục/snapshot đã cập nhật, `project-index.cjs --check` rỗng.
+
+### 18.19 Xác minh tối ưu tải app và xem PDF ngày 11/12/2026
+
+- **14 Playwright session tests pass**: thêm ca phiên JWT/cache khớp còn hạn không gọi auth API trước khi mở dữ liệu; JWT hết hạn vẫn hiện shell và chỉ refresh một lần, chưa gọi data API trước khi có token mới, không gọi me thêm sau refresh; cache khác danh tính không được hiển thị. Giữ các regression timeout 30 giây, Web Lock, phản hồi đến muộn, cookie rotation, lỗi mạng và logout khi hết phiên.
+- **2 Playwright directory tests pass** với 235 hồ sơ: lần đầu gửi `limit=51`/`offset=0`, hiển thị 50, tải thêm theo offset 50/100/150/200 và xem đủ 235, không dừng ở 200. Lỗi trang kế tiếp giữ dữ liệu/selection và retry đúng offset; request trang cũ hoàn thành sau search mới không ghi đè kết quả. Trong fixture này, số hồ sơ trả ở lần đầu giảm từ 200 xuống 51 (có 1 dòng lookahead).
+- **11 BE unit tests pass** cho dashboard query và students pagination (2 + 9). **3 MongoDB integration tests pass** cho doanh thu: đối chiếu công thức JS cũ trên dữ liệu paid/partial/cancelled/teacher khác, ngày biên tháng/năm Việt Nam, thiếu/nonfinite/round tiền; fixture 1.500 receipt chỉ trả một kết quả tổng hợp với tối đa 12 bucket mỗi loại, JSON nhỏ hơn 1/50 array nguồn. DB UUID `edutrack_dashboard_test_*` tại localhost:27017 được dọn sau suite. Suite chỉ kiểm aggregation, tắt `autoIndex` vì partial index `$ne` có sẵn trong receipt schema không được MongoDB local hỗ trợ; không sửa hoặc xác minh index production. Chạy bằng `node node_modules/jest/bin/jest.js --runInBand --config test/jest-schedule-integration.json --testMatch '**/dashboard-revenue.integration-spec.ts'`.
+- **19 BE PDF tests + 3 Playwright PDF tests pass**: dùng artifact đã lưu mà không gọi renderer; ownership trước cache, cache/dedup/giới hạn/URL lỗi và snapshot fallback; popup có nội dung tải, file không hợp lệ có lỗi/retry, timeout có hủy và retry trong cùng tab. Cloudinary được mock bằng Response; chưa mở receipt production. Renderer fallback và native PDF viewer của trình duyệt vẫn giữ các giới hạn đã ghi ở mục 11.7.
+- **6 Playwright regression tests pass** cho điểm danh desktop/mobile/billing lock và chọn/phát hành mẫu hóa đơn một lớp/gộp; **7 Node session tests pass**. Browser QA trợ lý AI trên mobile: không gọi API AI trước khi bấm, panel tải được/lời chào hiển thị/đóng được sau khi tách code.
+- Tổng cộng **65 kiểm thử** nêu trên pass. Build production BE/FE và lint file thay đổi pass; FE còn cảnh báo `metadataBase` có sẵn. Không commit/deploy hay đọc dữ liệu production trong lượt này; cần triển khai **cả BE và FE** để dùng offset pagination, aggregation và PDF download mới. Guide/index/snapshot đã cập nhật, `project-index.cjs --check` rỗng.
 
 ## 19. Công thức thay đổi và các bất biến
 

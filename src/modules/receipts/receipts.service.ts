@@ -50,6 +50,10 @@ import { UpdateReceiptPaymentDto } from './dto/update-receipt-payment.dto';
 import { ReceiptPdfService } from './receipt-pdf.service';
 import { ReceiptTemplateService } from './receipt-template.service';
 import { ReceiptDesignService } from './receipt-design.service';
+import {
+  downloadStoredReceiptPdf,
+  ReceiptPdfDownloadCache,
+} from './receipt-pdf-download';
 import { ReceiptTemplateSnapshot } from '../school-management/schemas/receipt-template-snapshot.schema';
 
 const DEFAULT_TARGET_SESSION_COUNT = 10;
@@ -116,6 +120,8 @@ type ReceiptAttendanceRef = {
 
 @Injectable()
 export class ReceiptsService {
+  private readonly pdfDownloads = new ReceiptPdfDownloadCache();
+
   constructor(
     @InjectConnection() private readonly connection: Connection,
     @InjectModel(User.name)
@@ -746,7 +752,7 @@ export class ReceiptsService {
       teacherIdStr,
       receiptIdStr,
     );
-    const pdf = await this.renderReceiptPdfBuffer(receipt);
+    const pdf = await this.getDownloadableReceiptPdf(receipt);
 
     return {
       buffer: pdf,
@@ -796,7 +802,7 @@ export class ReceiptsService {
         continue;
       }
 
-      const pdf = await this.renderReceiptPdfBuffer(receipt);
+      const pdf = await this.getDownloadableReceiptPdf(receipt);
 
       if (!pdf.subarray(0, 5).equals(Buffer.from('%PDF-'))) {
         throw new BadRequestException(
@@ -1302,6 +1308,25 @@ export class ReceiptsService {
         )
         .exec();
     }
+  }
+
+  private getDownloadableReceiptPdf(receipt: ReceiptDocument) {
+    const version =
+      receipt.pdfGeneratedAt?.toISOString() ??
+      receipt.issuedAt?.toISOString() ??
+      '';
+    const key = `${receipt.teacherId.toString()}:${receipt._id.toString()}:${version}:${receipt.pdfUrl ?? ''}`;
+    return this.pdfDownloads.get(key, async () => {
+      if (receipt.pdfStatus === ReceiptPdfStatus.Generated && receipt.pdfUrl) {
+        try {
+          return await downloadStoredReceiptPdf(receipt.pdfUrl);
+        } catch {
+          // Keep old/missing Cloudinary files usable by rendering the existing
+          // receipt snapshot, never by issuing a replacement receipt.
+        }
+      }
+      return this.renderReceiptPdfBuffer(receipt);
+    });
   }
 
   private async renderReceiptPdfBuffer(receipt: ReceiptDocument) {

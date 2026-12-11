@@ -306,6 +306,7 @@ export class StudentsService {
     const students = await this.studentModel
       .find(filter)
       .sort(this.buildSort(query))
+      .skip(query.offset ?? 0)
       .limit(query.limit ?? 20)
       .exec();
 
@@ -767,14 +768,14 @@ export class StudentsService {
 
     switch (query.sortBy) {
       case 'createdAt':
-        return { createdAt: direction, fullName: 1 };
+        return { createdAt: direction, fullName: 1, _id: 1 };
       case 'gradeLevel':
-        return { gradeLevel: direction, fullName: 1, createdAt: -1 };
+        return { gradeLevel: direction, fullName: 1, createdAt: -1, _id: 1 };
       case 'updatedAt':
-        return { updatedAt: direction, fullName: 1 };
+        return { updatedAt: direction, fullName: 1, _id: 1 };
       case 'fullName':
       default:
-        return { fullName: direction, createdAt: -1 };
+        return { fullName: direction, createdAt: -1, _id: 1 };
     }
   }
 
