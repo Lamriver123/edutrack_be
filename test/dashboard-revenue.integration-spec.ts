@@ -10,6 +10,9 @@ import {
   buildDashboardRevenuePipeline,
   DashboardRevenueAggregate,
   toDashboardRevenueSummary,
+  buildDashboardChartPipeline,
+  DashboardChartAggregate,
+  toDashboardChart,
 } from '../src/modules/dashboard/dashboard-revenue';
 
 const databaseName = `edutrack_dashboard_test_${process.pid}_${randomUUID().replaceAll('-', '')}`;
@@ -233,6 +236,90 @@ describe('Dashboard revenue aggregation with isolated real MongoDB', () => {
     expect(JSON.stringify(rows).length).toBeLessThan(
       JSON.stringify(receipts).length / 50,
     );
+  });
+
+  it('filters historic years, includes collection-only years and groups all years with Vietnam boundaries', async () => {
+    const teacherId = new Types.ObjectId();
+    let sequence = 0;
+    const row = (values: Partial<TestReceipt>): TestReceipt => ({
+      _id: new Types.ObjectId(),
+      teacherId,
+      receiptNumber: `CHART-${++sequence}`,
+      paymentStatus: PaymentStatus.Unpaid,
+      ...values,
+    });
+    await connection.collection('receipts').insertMany([
+      row({
+        totalAmount: 100,
+        issuedAt: new Date('2024-12-31T16:59:59.999Z'),
+      }),
+      row({
+        totalAmount: 200,
+        paidAmount: 0,
+        paymentStatus: PaymentStatus.Paid,
+        issuedAt: new Date('2024-12-31T17:00:00Z'),
+        paidAt: new Date('2025-12-31T17:00:00Z'),
+      }),
+      row({
+        totalAmount: 300,
+        paidAmount: 120,
+        paymentStatus: PaymentStatus.PartiallyPaid,
+        issuedAt: new Date('2025-06-05T00:00:00Z'),
+        paidAt: new Date('2025-06-20T00:00:00Z'),
+      }),
+      row({
+        totalAmount: 900,
+        paymentStatus: PaymentStatus.Cancelled,
+        issuedAt: new Date('2035-01-01'),
+      }),
+      row({
+        teacherId: new Types.ObjectId(),
+        totalAmount: 10000,
+        issuedAt: new Date('2036-01-01'),
+      }),
+      row({ totalAmount: 800 }),
+    ]);
+    const chart = async (year: number | null) => {
+      const result = await connection
+        .model<ReceiptDocument>(Receipt.name)
+        .aggregate<DashboardChartAggregate>(
+          buildDashboardChartPipeline(teacherId, year),
+        )
+        .exec();
+      return toDashboardChart(result[0], year);
+    };
+    expect(await chart(null)).toEqual({
+      year: null,
+      points: [
+        { period: 2024, issuedAmount: 100, collectedAmount: 0 },
+        { period: 2025, issuedAmount: 500, collectedAmount: 120 },
+        { period: 2026, issuedAmount: 0, collectedAmount: 200 },
+      ],
+    });
+    const historic = await chart(2025);
+    expect(historic.points).toHaveLength(12);
+    expect(historic.points[0]).toEqual({
+      period: 1,
+      issuedAmount: 200,
+      collectedAmount: 0,
+    });
+    expect(historic.points[5]).toEqual({
+      period: 6,
+      issuedAmount: 300,
+      collectedAmount: 120,
+    });
+    expect((await chart(2026)).points[0].collectedAmount).toBe(200);
+    expect(
+      (await chart(2030)).points.every(
+        (point) => point.issuedAmount === 0 && point.collectedAmount === 0,
+      ),
+    ).toBe(true);
+    const overview = await aggregate(teacherId);
+    expect(overview[0].availableYears).toEqual([
+      { _id: 2026 },
+      { _id: 2025 },
+      { _id: 2024 },
+    ]);
   });
 
   it('returns zero amounts and all twelve empty months for a teacher without receipts', async () => {

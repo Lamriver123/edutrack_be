@@ -23,9 +23,13 @@ import {
 } from '../schedules/schedules.service';
 import {
   buildDashboardRevenuePipeline,
+  buildDashboardChartPipeline,
+  DashboardChartAggregate,
   DashboardRevenueAggregate,
   toDashboardRevenueSummary,
+  toDashboardChart,
 } from './dashboard-revenue';
+import { QueryDashboardRevenueDto } from './dto/query-dashboard-revenue.dto';
 
 const VIETNAM_TIMEZONE_OFFSET_MS = 7 * 60 * 60 * 1000;
 const DEFAULT_PENDING_LIMIT = 8;
@@ -160,12 +164,40 @@ export class DashboardService {
         unreadNotificationCount,
         pendingPaymentCount: revenue.overall.pendingReceiptCount,
       },
-      revenue,
+      revenue: {
+        ...revenue,
+        availableYears: [
+          ...new Set([
+            vietnamNow.year,
+            ...(revenueSummary[0]?.availableYears ?? []).map((row) => row._id),
+          ]),
+        ].sort((a, b) => b - a),
+      },
       todayLessons,
       pendingPayments: pendingReceipts.map((receipt) =>
         this.toPendingPaymentItem(receipt),
       ),
     };
+  }
+
+  async getRevenue(teacherIdStr: string, query: QueryDashboardRevenueDto = {}) {
+    const teacherId = this.toObjectId(teacherIdStr, 'teacherId');
+    const year =
+      query.year === 'all'
+        ? null
+        : Number(query.year ?? this.getVietnamNowContext().year);
+    if (
+      year !== null &&
+      (!Number.isInteger(year) || year < 1000 || year > 9999)
+    ) {
+      throw new BadRequestException('Năm không hợp lệ.');
+    }
+    const rows = await this.receiptModel
+      .aggregate<DashboardChartAggregate>(
+        buildDashboardChartPipeline(teacherId, year),
+      )
+      .exec();
+    return toDashboardChart(rows[0], year);
   }
 
   private toTodayLesson(
