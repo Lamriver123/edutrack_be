@@ -243,13 +243,18 @@ Chi tiết lớp dùng query để mở flow liên quan. Flow gộp hóa đơn t
 3. Refresh được gộp qua một promise trong tab; Web Locks `edutrack-auth-refresh` phối hợp các tab khi browser hỗ trợ.
 4. So `sub` của token/user với danh tính kỳ vọng; tránh response refresh của tài khoản khác cập nhật state đang cũ.
 5. Protected response 401 có thể refresh và retry **một lần**.
-6. Refresh 401 làm expire session; lỗi mạng tạm thời không được đồng nhất với logout.
+6. Refresh bị từ chối bằng JSON 401/403 làm expire session; lỗi mạng hoặc trang xác minh bảo mật không được đồng nhất với logout.
 7. FormData để browser tự đặt multipart boundary; JSON dùng Content-Type phù hợp; `credentials: include`.
 8. Blob client đọc Content-Disposition, gồm UTF-8 filename. File PDF/ZIP được tải dưới quyền user, không chỉ mở URL public lấy từ state.
 
 **Chống treo khi mở lại phiên cũ, 30/11/2026:** `/auth/me` có giới hạn chờ **30 giây**, gồm refresh trước request và đọc response body. Refresh có deadline 30 giây riêng cho toàn bộ luồng chờ Web Lock → gửi POST → đọc JSON; callback giữ khóa cũng được hủy theo deadline để giải phóng khóa dù request/body không chịu hủy. Timeout trả `ApiError` 408 với code `AUTH_SESSION_TIMEOUT`, hủy request và lượt chờ khóa bằng AbortController, xóa shared refresh promise trong `finally` để lần thử tiếp theo chạy được. Không steal/bỏ qua khóa đang do tab khác giữ và không xóa phiên vì timeout. Kiểm tra signal sau các bước bất đồng bộ, trước ghi token hoặc expire session, để phản hồi đến muộn không ghi đè phiên vừa khôi phục. Refresh dùng `cache: no-store`; auth tiếp tục đi qua proxy cùng origin.
 
-`ApiError` mang HTTP status, code và details. Mảng validation messages được ghép thành thông báo. Khi thêm code lỗi machine-readable, cập nhật BE response và FE nhánh xử lý cùng nhau.
+**Thông báo lỗi dễ hiểu, 20/12/2026:** [lib/api/errors.ts](../../edutrack_fe/lib/api/errors.ts) là nơi định nghĩa `ApiError`, đọc phản hồi và chuẩn hóa thông báo cho JSON, refresh, file PDF và ảnh QR. `client.ts` tiếp tục export `ApiError` để giữ tương thích các nơi kiểm tra status/code. HTML, JSON lỗi thô, stack trace và mã lỗi kỹ thuật không được dùng làm nội dung thông báo; `status`, `code`, `details` vẫn giữ cho xử lý nghiệp vụ và chẩn đoán. Thông báo nghiệp vụ tiếng Việt rõ nghĩa được giữ lại; validation tiếng Anh hoặc lỗi không có thông điệp phù hợp được thay bằng hướng dẫn tiếng Việt theo HTTP status. Mất kết nối, timeout, giới hạn thao tác, file quá lớn/không hỗ trợ và máy chủ chưa sẵn sàng có thông điệp riêng.
+
+- Trang xác minh được nhận diện qua `cf-mitigated: challenge` hoặc dấu hiệu HTML Cloudflare. UI báo **Kết nối đang được kiểm tra bảo mật. Vui lòng chờ một lát rồi thử lại.**, không hiển thị mã HTML và không xóa phiên chỉ vì challenge 403. JSON 401/403 hợp lệ vẫn giữ cơ chế từ chối/refresh phiên.
+- JSON request nhận HTML hoặc JSON hỏng dù HTTP 200 cũng báo lỗi dữ liệu không hợp lệ; response 204/205 rỗng vẫn được chấp nhận. Blob request loại response HTML/challenge trước khi mở file; file hợp lệ không bị đọc body ở bước kiểm tra.
+- Helpers hiển thị lỗi ở lớp/lịch, toast lỗi và popup PDF dùng chung bộ chuẩn hóa; dashboard lần đầu tải lỗi chỉ hiện một khung có biểu tượng, thông điệp và nút **Thử lại**, không lặp lại cùng lỗi trong welcome panel. Khi đã có dữ liệu, lỗi tải lại vẫn hiện trong welcome panel và giữ dữ liệu cũ.
+- Đây là xử lý phản hồi/hiển thị ở frontend; không thay đổi cấu hình bảo vệ Cloudflare/Render hay khắc phục nguyên nhân hạ tầng bị challenge. Khi thêm code lỗi machine-readable, cập nhật BE response và FE nhánh xử lý cùng nhau.
 
 ### 4.5 Storage và shell
 
@@ -1539,6 +1544,13 @@ Không coi các kết quả này là mới chạy lại sau mọi chỉnh sửa.
 - **19 BE PDF tests + 3 Playwright PDF tests pass**: dùng artifact đã lưu mà không gọi renderer; ownership trước cache, cache/dedup/giới hạn/URL lỗi và snapshot fallback; popup có nội dung tải, file không hợp lệ có lỗi/retry, timeout có hủy và retry trong cùng tab. Cloudinary được mock bằng Response; chưa mở receipt production. Renderer fallback và native PDF viewer của trình duyệt vẫn giữ các giới hạn đã ghi ở mục 11.7.
 - **6 Playwright regression tests pass** cho điểm danh desktop/mobile/billing lock và chọn/phát hành mẫu hóa đơn một lớp/gộp; **7 Node session tests pass**. Browser QA trợ lý AI trên mobile: không gọi API AI trước khi bấm, panel tải được/lời chào hiển thị/đóng được sau khi tách code.
 - Tổng cộng **65 kiểm thử** nêu trên pass. Build production BE/FE và lint file thay đổi pass; FE còn cảnh báo `metadataBase` có sẵn. Không commit/deploy hay đọc dữ liệu production trong lượt này; cần triển khai **cả BE và FE** để dùng offset pagination, aggregation và PDF download mới. Guide/index/snapshot đã cập nhật, `project-index.cjs --check` rỗng.
+
+### 18.20 Xác minh thông báo lỗi API ngày 20/12/2026
+
+- **12 Node tests mới pass** (`npm run test:api-errors`): trang Cloudflare 403/503/200, challenge header/HTML trong JSON lỗi, HTML gateway và mã/stack kỹ thuật, giữ thông điệp nghiệp vụ/code/details, validation/HTTP statuses, JSON hỏng và response 204, lỗi xác thực JSON khác HTML, blob không bị đọc sớm, lỗi mạng và hủy request. **7 Node session tests pass**.
+- **26 Playwright tests pass**: 4 ca thông báo mới ở `api-error-messages.spec.ts`, 14 ca khôi phục phiên, 5 ca dashboard/thanh toán và 3 ca PDF. Mobile 390px và desktop 1440px chỉ có một khung lỗi tổng quan với nút thử lại, không hiện HTML, không tràn ngang; thử lại tải được dữ liệu. Challenge khi refresh giữ token cũ và thử lại khôi phục được phiên. Đăng nhập dịch lỗi mạng và giữ thông điệp sai mật khẩu. Đã xem ảnh hai kích thước; toàn bộ API được mock.
+- Fixture kiểm tra response refresh đến muộn dùng `ReadableStream` treo thực sự thay vì thay riêng `response.json()`, để kiểm tra đọc body và hủy không phụ thuộc cách parse. Ca PDF bị trả HTML xác minh thông báo mới từ API client và retry trong cùng tab.
+- FE TypeScript, lint toàn bộ file thay đổi và production build pass; build còn cảnh báo `metadataBase` có sẵn. Guide/index/snapshot đã cập nhật, `project-index.cjs --check` rỗng. Cần triển khai frontend để dùng hành vi mới; không thay đổi backend runtime hay cấu hình Cloudflare/Render.
 
 ## 19. Công thức thay đổi và các bất biến
 
