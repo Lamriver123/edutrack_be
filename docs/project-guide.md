@@ -604,6 +604,14 @@ Frontend cả calendar giáo viên và tab lịch lớp dùng các helper/picker
 
 **Bố cục header lịch lớp, 09/10/2026:** `class-schedule-tab.module.css` dùng flex wrap cho `scheduleHero` và dành flex basis 260px cho khối tiêu đề. Cụm nút có giới hạn chiều rộng theo container và tự xuống hàng khi thiếu chỗ. Bỏ grid desktop `minmax(0, 1fr) auto`, vì cột auto của toolbar có thể ép tiêu đề/ngày thành nhiều dòng dù viewport lớn. Giữ bố cục chọn tuần/nút thao tác dành cho mobile hiện có.
 
+### 8.9 Xem lịch sử thời khóa biểu
+
+Trong chi tiết lớp → tab **Thời khóa biểu**, nút **Lịch sử** mở `components/classes/schedule-history-modal.tsx`. Modal đọc mới `GET /classes/:classId/schedules` mỗi lần mở/tải lại, dùng quyền sở hữu đã có ở backend; không tạo endpoint hoặc ghi dữ liệu mới.
+
+- **Lịch cố định** hiển thị mọi version, khoảng ngày áp dụng (kể cả ngày kết thúc), thứ/giờ học và trạng thái đang áp dụng/chưa áp dụng/đã kết thúc/tạm hoãn. Sắp theo ngày hiệu lực giảm dần, không theo số version, vì giáo viên có thể nhập lịch lùi ngày. Ngày/giờ hiển thị theo Việt Nam.
+- **Lịch tạm thời** hiển thị các override còn lưu, gồm học thêm/kèm 1:1/dời/hủy, ngày và giờ gốc/đích, lý do. Thu hồi hiện xóa override nên modal này không phải audit log cho override đã xóa.
+- Có trạng thái tải, lỗi/thử lại, rỗng và tải lại dữ liệu mới; response đến sau khi đóng modal không cập nhật state. Mở/xem lịch sử không thay đổi phiên bản, điểm danh, học phí hay hóa đơn.
+
 ## 9. Điểm danh, giá theo ngày và học phí phát sinh
 
 Nguồn: ClassesService attendance methods, [attendance-tuition.ts](../src/modules/classes/attendance-tuition.ts), price/attendance/session/tuition schemas.
@@ -678,6 +686,10 @@ Sheets hiện chỉ chứa active enrolled students. Attendance của học sinh
 ### 9.6 UI attendance
 
 `class-attendance-tab.tsx` quản lý data/draft/dirty/batch save, grouping session, feedback và billed cells. `attendance-table.tsx`, legend/action bar tách presentation, CSS module xử lý bảng cuộn/mobile.
+
+Bảng chỉ dựng cột theo `sessions` thật trả từ API, bỏ các cột đệm trống từng được thêm để đủ 7 cột. Ô chưa điểm danh dùng nút **+**, có nhãn học sinh/ngày/giờ cho bàn phím và trình đọc màn hình; billing lock và yêu cầu mở khóa buổi đã lưu vẫn giữ nguyên. Offset cột tên học sinh trên mobile bằng đúng cột STT 40px để tránh chồng cột khi cuộn.
+
+Lưu ý chẩn đoán: buổi chưa có Attendance vẫn có thể xuất hiện nếu được sinh từ khoảng hiệu lực của một ScheduleVersion cũ nhập lùi ngày. Không tự kết luận đó là buổi ảo và xóa lịch sử; đối chiếu ngày hiệu lực trong **Lịch sử**. Record chưa billed không bị billing lock chỉ vì ngày học đã qua.
 
 Giữ phân biệt null và undefined/không gửi: null là clear; không nằm trong dirty payload thì không chạm vào record đó.
 
@@ -972,6 +984,8 @@ User giữ tối đa khoảng 5 recentMediaUrls, dedupe newest. Lịch sử là 
 Hóa đơn partial/paid ảnh hưởng paidAmount; thời điểm thu dùng paidAt hiện tại. Đây không phải lịch sử giao dịch bất biến. Khi reconcile doanh thu, kiểm tra filter cancelled, date boundary Việt Nam và field thời gian thực sự dùng.
 
 FE dùng DashboardOverview/YearlyRevenueChart; class màu/status dùng types/helpers chung. Đổi response cần cập nhật types/school.ts và schoolApi.
+
+Bộ chọn năm của biểu đồ dùng `SelectPicker` chung thay native select: menu có lựa chọn hiện tại, hỗ trợ bàn phím/Escape và định vị theo viewport. Shell và các grid lồng trong dashboard dùng cột `minmax(0, 1fr)`/`min-w-0` để nội dung biểu đồ không ép toàn trang tràn ngang ở desktop. Không che overflow toàn trang để giấu lỗi bố cục; phần biểu đồ nhiều năm vẫn có vùng cuộn riêng như trước.
 
 Nút nổi AI tách thành `ai-schedule-chat-button.tsx`; vị trí kéo thả dùng module nhỏ chung `ai-schedule-chat-position.ts`. DashboardShell chỉ import code panel AI bằng `next/dynamic` khi bấm mở, có trạng thái chờ.
 
@@ -1551,6 +1565,13 @@ Không coi các kết quả này là mới chạy lại sau mọi chỉnh sửa.
 - **26 Playwright tests pass**: 4 ca thông báo mới ở `api-error-messages.spec.ts`, 14 ca khôi phục phiên, 5 ca dashboard/thanh toán và 3 ca PDF. Mobile 390px và desktop 1440px chỉ có một khung lỗi tổng quan với nút thử lại, không hiện HTML, không tràn ngang; thử lại tải được dữ liệu. Challenge khi refresh giữ token cũ và thử lại khôi phục được phiên. Đăng nhập dịch lỗi mạng và giữ thông điệp sai mật khẩu. Đã xem ảnh hai kích thước; toàn bộ API được mock.
 - Fixture kiểm tra response refresh đến muộn dùng `ReadableStream` treo thực sự thay vì thay riêng `response.json()`, để kiểm tra đọc body và hủy không phụ thuộc cách parse. Ca PDF bị trả HTML xác minh thông báo mới từ API client và retry trong cùng tab.
 - FE TypeScript, lint toàn bộ file thay đổi và production build pass; build còn cảnh báo `metadataBase` có sẵn. Guide/index/snapshot đã cập nhật, `project-index.cjs --check` rỗng. Cần triển khai frontend để dùng hành vi mới; không thay đổi backend runtime hay cấu hình Cloudflare/Render.
+
+### 18.21 Xác minh lịch sử thời khóa biểu, bộ chọn năm và ô điểm danh
+
+- **25 Playwright tests pass**: 4 ca lịch sử/ô cũ, 8 dashboard/biểu đồ/thanh toán, 3 điểm danh, 6 khôi phục lịch và 4 nội dung lịch tạm. Kiểm tra lịch sử sắp theo ngày hiệu lực khi số phiên bản không cùng thứ tự thời gian, ngày UTC+07/ranh giới ngày kết thúc, lịch tương lai/đang áp dụng/đã kết thúc, dời/hủy buổi, tải lỗi/thử lại và dữ liệu rỗng. Mở/tải lại lịch sử không phát sinh request ghi.
+- Bảng điểm danh kiểm tra 8 buổi cũ chưa có record: nút trống có thể thao tác bằng bàn phím, hủy draft không ghi API; ô billed vẫn khóa. Luồng lưu/xóa/tải lại/thu hồi buổi chưa billed và các guard đã có vẫn pass.
+- Đã xem ảnh lịch sử ở **390px/1440px**, menu năm và dashboard ở **390px/1280px/1594px**. Bố cục không tràn ngang; menu tự chọn hướng mở, đóng bằng Escape và trả focus về nút. Các kiểm thử dùng API mocks. Đọc API production để chẩn đoán xác nhận 8 cột đầu được sinh từ một version cũ có khoảng hiệu lực trong tháng 7–8; không sửa dữ liệu lịch, điểm danh hoặc hóa đơn production.
+- FE lint file thay đổi, TypeScript và production build pass; còn cảnh báo `metadataBase` có sẵn. Đã sinh lại Next route types sau khi artifact dev bị hỏng, không sửa source generated bằng tay. Guide/index/snapshot đã cập nhật, `project-index.cjs --check` rỗng. Chỉ cần triển khai frontend; API lịch hiện có đã trả đầy đủ các version cần hiển thị.
 
 ## 19. Công thức thay đổi và các bất biến
 

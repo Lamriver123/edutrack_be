@@ -1,8 +1,8 @@
 {
-  "surveyedAt": "2026-12-20",
+  "surveyedAt": "2026-12-21",
   "commits": {
-    "backend": "0711a9be551d2cf80a26c0c9101ddbd2de917265",
-    "frontend": "3171e90a62ba0cca322278f882379b7d13640d11"
+    "backend": "13f96a66d3529483eb985c79a2fe07c5bf6cd200",
+    "frontend": "5b8ffe40a2fe4de7eacc5b7960751d400daf3fda"
   },
   "files": [
     {
@@ -26929,8 +26929,8 @@
     },
     {
       "file": "edutrack_fe/components/classes/attendance/attendance-table.tsx",
-      "lines": 229,
-      "sha256": "428596498249f6f4ea3942cafedabd345bdea25e16f137b5d8a6fc28ccad0bb8",
+      "lines": 228,
+      "sha256": "e104a00de2e3bd04f2a0f4efaf76adb129b3f19ecb7d5cc608fd65e468522722",
       "imports": [
         {
           "from": "lucide-react",
@@ -26961,6 +26961,11 @@
           "name": "AttendanceTable",
           "signature": "AttendanceTable({ sessions, activeStudents, localRecords, savedSessions, billedCells, editingSessions, overviewStats, onToggleStatus, onUnlockSession, scrollContainerRef, }: AttendanceTableProps)",
           "line": 23
+        },
+        {
+          "name": "displayDateForLabel",
+          "signature": "displayDateForLabel(date: string)",
+          "line": 225
         }
       ],
       "types": [
@@ -26980,7 +26985,7 @@
     {
       "file": "edutrack_fe/components/classes/class-attendance-tab.module.css",
       "lines": 215,
-      "sha256": "cc195cca2951185090aeb58d1d6107767f18594a8e8f00ec018980f13d05bbd2",
+      "sha256": "16eba8a39f1da088aef53df04d0fea8d7ff55f279a781dfd04309b3681ab495b",
       "imports": [],
       "exports": [],
       "classes": [],
@@ -27618,12 +27623,12 @@
     },
     {
       "file": "edutrack_fe/components/classes/class-schedule-tab.tsx",
-      "lines": 1598,
-      "sha256": "be81e96156edee949efae6c81933ac7aaccbf2b8cba47924f0e056aae0591733",
+      "lines": 1616,
+      "sha256": "552fffbf16e993b6eed313676d0878a8d703eca8c32387d369df54907a549fd6",
       "imports": [
         {
           "from": "lucide-react",
-          "bindings": "{ BookOpenCheck, CalendarCheck, CalendarDays, CalendarPlus, ChevronLeft, ChevronRight, Clock, Layers, LoaderCircle, Plus, RefreshCw, Save, Trash2, Undo2, }"
+          "bindings": "{ BookOpenCheck, CalendarCheck, CalendarDays, CalendarPlus, ChevronLeft, ChevronRight, Clock, History, Layers, LoaderCircle, Plus, RefreshCw, Save, Trash2, Undo2, }"
         },
         {
           "from": "react",
@@ -27632,6 +27637,10 @@
         {
           "from": "react",
           "bindings": "type { FormEvent }"
+        },
+        {
+          "from": "./schedule-history-modal",
+          "bindings": "{ ScheduleHistoryModal }"
         },
         {
           "from": "@/lib/api/school",
@@ -27681,7 +27690,7 @@
       "exports": [
         {
           "name": "ClassScheduleTab",
-          "line": 99
+          "line": 101
         }
       ],
       "classes": [],
@@ -27689,7 +27698,7 @@
         {
           "name": "ClassScheduleTab",
           "signature": "ClassScheduleTab({ classroom, onScheduleChanged, }: { classroom: ClassroomDetail; onScheduleChanged?: () => Promise<void> | void; })",
-          "line": 99
+          "line": 101
         }
       ],
       "types": [],
@@ -27703,14 +27712,14 @@
           "args": [
             "classroom.id"
           ],
-          "line": 153
+          "line": 156
         },
         {
           "fn": "schoolApi.getTeacherWeekSchedule",
           "args": [
             "selectedWeekStart"
           ],
-          "line": 154
+          "line": 157
         },
         {
           "fn": "schoolApi.checkFixedSchedule",
@@ -27718,7 +27727,7 @@
             "classroom.id",
             "fixedForm"
           ],
-          "line": 336
+          "line": 339
         },
         {
           "fn": "schoolApi.resumeFixedSchedule",
@@ -27726,7 +27735,7 @@
             "classroom.id",
             "{ resumeFrom: fixedForm.effectiveFrom, schedules: fixedForm.schedules, }"
           ],
-          "line": 356
+          "line": 359
         },
         {
           "fn": "schoolApi.saveFixedSchedule",
@@ -27734,7 +27743,7 @@
             "classroom.id",
             "fixedForm"
           ],
-          "line": 360
+          "line": 363
         },
         {
           "fn": "schoolApi.checkTemporarySchedule",
@@ -27743,7 +27752,7 @@
             "payload",
             "editingTemporarySchedule?.id"
           ],
-          "line": 398
+          "line": 401
         },
         {
           "fn": "schoolApi.updateTemporarySchedule",
@@ -27752,7 +27761,7 @@
             "editingTemporarySchedule.id",
             "payload"
           ],
-          "line": 422
+          "line": 425
         },
         {
           "fn": "schoolApi.createTemporarySchedule",
@@ -27760,7 +27769,7 @@
             "classroom.id",
             "payload"
           ],
-          "line": 429
+          "line": 432
         },
         {
           "fn": "schoolApi.revokeTemporarySchedule",
@@ -27768,7 +27777,7 @@
             "classroom.id",
             "scheduleId"
           ],
-          "line": 457
+          "line": 460
         },
         {
           "fn": "schoolApi.saveClassSessionContent",
@@ -27776,7 +27785,7 @@
             "classroom.id",
             "{ content: lessonForm.content.trim() || undefined, date: selectedEvent.date, endTime: selectedEvent.endTime, scheduleType: mapEventTypeToScheduleType(selectedEvent.type), startTime"
           ],
-          "line": 506
+          "line": 509
         },
         {
           "fn": "schoolApi.checkTemporarySchedule",
@@ -27785,7 +27794,7 @@
             "payload",
             "editingTemporarySchedule?.id"
           ],
-          "line": 542
+          "line": 545
         },
         {
           "fn": "schoolApi.updateTemporarySchedule",
@@ -27794,7 +27803,7 @@
             "editingTemporarySchedule.id",
             "payload"
           ],
-          "line": 571
+          "line": 574
         },
         {
           "fn": "schoolApi.createTemporarySchedule",
@@ -27802,7 +27811,7 @@
             "classroom.id",
             "payload"
           ],
-          "line": 578
+          "line": 581
         },
         {
           "fn": "schoolApi.previewSuspendFixedSchedule",
@@ -27810,7 +27819,7 @@
             "classroom.id",
             "{ suspendFrom }"
           ],
-          "line": 622
+          "line": 625
         },
         {
           "fn": "schoolApi.suspendFixedSchedule",
@@ -27818,7 +27827,7 @@
             "classroom.id",
             "{ suspendFrom, }"
           ],
-          "line": 637
+          "line": 640
         },
         {
           "fn": "schoolApi.checkFixedSchedule",
@@ -27826,7 +27835,7 @@
             "classroom.id",
             "{ effectiveFrom: resumeFrom, schedules: overview.latestFixedSchedule!.schedules }"
           ],
-          "line": 666
+          "line": 669
         },
         {
           "fn": "schoolApi.resumeFixedSchedule",
@@ -27834,7 +27843,7 @@
             "classroom.id",
             "{ resumeFrom, }"
           ],
-          "line": 679
+          "line": 682
         }
       ],
       "headings": []
@@ -29500,6 +29509,67 @@
       "headings": []
     },
     {
+      "file": "edutrack_fe/components/classes/schedule-history-modal.tsx",
+      "lines": 251,
+      "sha256": "4881f678ddaf80c22585af318aa868236ccc9b93d348d3b5737e92bed11b6345",
+      "imports": [
+        {
+          "from": "lucide-react",
+          "bindings": "{ CalendarDays, Clock3, History, RefreshCw }"
+        },
+        {
+          "from": "react",
+          "bindings": "{ useEffect, useState }"
+        },
+        {
+          "from": "@/lib/api/school",
+          "bindings": "{ schoolApi }"
+        },
+        {
+          "from": "@/types/school",
+          "bindings": "type { ClassScheduleOverview, LatestFixedSchedule, }"
+        },
+        {
+          "from": "./class-schedule-parts",
+          "bindings": "{ formatDate, getActionLabel }"
+        },
+        {
+          "from": "./classroom-utils",
+          "bindings": "{ getErrorMessage, toVietnamDateInputValue }"
+        },
+        {
+          "from": "./classroom-ui",
+          "bindings": "{ EmptyState, InlineLoading, Modal, SecondaryAction, }"
+        }
+      ],
+      "exports": [
+        {
+          "name": "ScheduleHistoryModal",
+          "line": 48
+        }
+      ],
+      "classes": [],
+      "functions": [
+        {
+          "name": "versionStatus",
+          "signature": "versionStatus(version: LatestFixedSchedule, overview: ClassScheduleOverview)",
+          "line": 30
+        },
+        {
+          "name": "ScheduleHistoryModal",
+          "signature": "ScheduleHistoryModal({ classId, className, onClose, }: { classId: string; className: string; onClose: () => void; })",
+          "line": 48
+        }
+      ],
+      "types": [],
+      "objects": [],
+      "tests": [],
+      "routes": [],
+      "indexes": [],
+      "calls": [],
+      "headings": []
+    },
+    {
       "file": "edutrack_fe/components/classes/student-detail-modal.tsx",
       "lines": 541,
       "sha256": "ade84a31702a1e337332f341a47a44fff1410cc0548305b84e96eba1feea03c3",
@@ -30498,7 +30568,7 @@
     {
       "file": "edutrack_fe/components/dashboard/dashboard-overview.tsx",
       "lines": 991,
-      "sha256": "a4becccc416efb5104013f1ae64ba6dcd27f6520f399e357dc2dffce6ef44cc7",
+      "sha256": "aff118c30ece80c3046fcf876ebf2b0a383c6d6bb66fcfdcd4ee23483dd12761",
       "imports": [
         {
           "from": "next/link",
@@ -30769,8 +30839,8 @@
     },
     {
       "file": "edutrack_fe/components/dashboard/yearly-revenue-chart.tsx",
-      "lines": 419,
-      "sha256": "31b8f92679ac8a61151db8e861d4cdac6d1935c31becca15be1961cfe7ae15d6",
+      "lines": 417,
+      "sha256": "ca95a2a7a32ddcec7a5df66c689c904445bbc6a766a0157c715800b9f5416ef8",
       "imports": [
         {
           "from": "react",
@@ -30785,6 +30855,10 @@
           "bindings": "{ schoolApi }"
         },
         {
+          "from": "@/components/ui/select-picker",
+          "bindings": "{ SelectPicker }"
+        },
+        {
           "from": "@/types/school",
           "bindings": "type { DashboardOverviewData, DashboardRevenueChartData, }"
         }
@@ -30792,7 +30866,7 @@
       "exports": [
         {
           "name": "YearlyRevenueChart",
-          "line": 14
+          "line": 15
         }
       ],
       "classes": [],
@@ -30800,27 +30874,27 @@
         {
           "name": "YearlyRevenueChart",
           "signature": "YearlyRevenueChart({ revenue, }: { revenue: DashboardOverviewData[\"revenue\"]; })",
-          "line": 14
+          "line": 15
         },
         {
           "name": "getChartAxisMax",
           "signature": "getChartAxisMax(value: number)",
-          "line": 387
+          "line": 385
         },
         {
           "name": "formatAxisMoney",
           "signature": "formatAxisMoney(value: number)",
-          "line": 396
+          "line": 394
         },
         {
           "name": "formatCompactMoney",
           "signature": "formatCompactMoney(value: number)",
-          "line": 410
+          "line": 408
         },
         {
           "name": "trimDecimal",
           "signature": "trimDecimal(value: number)",
-          "line": 414
+          "line": 412
         }
       ],
       "types": [],
@@ -30835,7 +30909,7 @@
             "selectedYear",
             "controller.signal"
           ],
-          "line": 66
+          "line": 67
         }
       ],
       "headings": []
@@ -31819,7 +31893,7 @@
     {
       "file": "edutrack_fe/components/layout/dashboard-shell.tsx",
       "lines": 851,
-      "sha256": "4f16923c377569a950d4f3570039c00031ddc4ed3c4edf4b7c10a7c56af74f58",
+      "sha256": "022806ce2e62fd7cb651c3335cdb851a3e758148fb9f6ad33f8a47ed09281ef8",
       "imports": [
         {
           "from": "next/image",
@@ -37054,7 +37128,7 @@
     {
       "file": "edutrack_fe/tests/attendance-reset.spec.ts",
       "lines": 254,
-      "sha256": "cafde86ee90855565f2124c44cdfd9b7bfbc636c3b2b817dfc02c748cbdf6a61",
+      "sha256": "01c1862a823967ec4e9b2b80701744ce1ea4e61b215ae3996fef556b8f866ac5",
       "imports": [
         {
           "from": "@playwright/test",
@@ -37153,8 +37227,8 @@
     },
     {
       "file": "edutrack_fe/tests/dashboard-actions.spec.ts",
-      "lines": 320,
-      "sha256": "e06ca1eca5c9835ee326ff49cb55faaf22837355a8238c2f0d26f9ce3871a59f",
+      "lines": 348,
+      "sha256": "c4476faa1da5b07e022b5936ff640a9e505c99b6f68773b422d5daa5c531ea6a",
       "imports": [
         {
           "from": "@playwright/test",
@@ -37175,15 +37249,15 @@
       "tests": [
         {
           "label": "charts filter by historic year or all years, retry failures, and reuse the overview for the current year",
-          "line": 161
+          "line": 166
         },
         {
           "label": "late chart results do not replace the newly selected year",
-          "line": 200
+          "line": 208
         },
         {
           "label": "a failed payment keeps the invoice pending and allows retrying",
-          "line": 295
+          "line": 323
         }
       ],
       "routes": [],
@@ -37596,6 +37670,42 @@
         {
           "label": "blocks issuance on template load errors, retries and fits mobile",
           "line": 231
+        }
+      ],
+      "routes": [],
+      "indexes": [],
+      "calls": [],
+      "headings": []
+    },
+    {
+      "file": "edutrack_fe/tests/schedule-history.spec.ts",
+      "lines": 116,
+      "sha256": "a866283ccf06f6cd4db09e3f41fd99a10008ca7de388999779ca19c390b922ed",
+      "imports": [
+        {
+          "from": "@playwright/test",
+          "bindings": "{ expect, test, type Page }"
+        }
+      ],
+      "exports": [],
+      "classes": [],
+      "functions": [
+        {
+          "name": "setup",
+          "signature": "setup(page: Page)",
+          "line": 16
+        }
+      ],
+      "types": [],
+      "objects": [],
+      "tests": [
+        {
+          "label": "history can retry failures and reload fresh empty data",
+          "line": 83
+        },
+        {
+          "label": "old unsaved attendance is editable with a real button while billed history stays locked",
+          "line": 102
         }
       ],
       "routes": [],

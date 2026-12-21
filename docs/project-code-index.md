@@ -2,9 +2,9 @@
 
 Sinh từ mã nguồn bằng node scripts/project-index.cjs trong backend. Đọc [project-guide.md](project-guide.md) trước, rồi tìm đúng đường dẫn hoặc symbol trong file này. Chỉ mục ghi cấu trúc tĩnh; kiểu trả về suy luận và nghiệp vụ cần đọc hướng dẫn hoặc method đích.
 
-Mốc sinh chỉ mục: 2026-12-20 (Việt Nam). Backend: 0711a9be551d2cf80a26c0c9101ddbd2de917265. Frontend: 3171e90a62ba0cca322278f882379b7d13640d11.
+Mốc sinh chỉ mục: 2026-12-21 (Việt Nam). Backend: 13f96a66d3529483eb985c79a2fe07c5bf6cd200. Frontend: 5b8ffe40a2fe4de7eacc5b7960751d400daf3fda.
 
-Phạm vi: 404 file mã/cấu hình/style/tài nguyên văn bản, 79296 dòng. Loại trừ dependency, build/cache, log, credential JSON, .env runtime và dữ liệu backup; .env.example chỉ chứa mẫu cấu hình. Không đọc/ghi DB hoặc gọi dịch vụ ngoài.
+Phạm vi: 406 file mã/cấu hình/style/tài nguyên văn bản, 79706 dòng. Loại trừ dependency, build/cache, log, credential JSON, .env runtime và dữ liệu backup; .env.example chỉ chứa mẫu cấu hình. Không đọc/ghi DB hoặc gọi dịch vụ ngoài.
 
 ## Cách tra cứu
 
@@ -285,12 +285,12 @@ Phạm vi: 404 file mã/cấu hình/style/tài nguyên văn bản, 79296 dòng. 
 | [edutrack_fe/components/auth/verify-otp-form.tsx](../../edutrack_fe/components/auth/verify-otp-form.tsx) | 251 | getRemainingSeconds, formatCountdown, VerifyOtpForm |
 | [edutrack_fe/components/classes/attendance/attendance-action-bar.tsx](../../edutrack_fe/components/classes/attendance/attendance-action-bar.tsx) | 53 | AttendanceActionBar |
 | [edutrack_fe/components/classes/attendance/attendance-legend.tsx](../../edutrack_fe/components/classes/attendance/attendance-legend.tsx) | 32 | AttendanceLegend |
-| [edutrack_fe/components/classes/attendance/attendance-table.tsx](../../edutrack_fe/components/classes/attendance/attendance-table.tsx) | 229 | AttendanceTable |
+| [edutrack_fe/components/classes/attendance/attendance-table.tsx](../../edutrack_fe/components/classes/attendance/attendance-table.tsx) | 228 | AttendanceTable, displayDateForLabel |
 | [edutrack_fe/components/classes/class-attendance-tab.module.css](../../edutrack_fe/components/classes/class-attendance-tab.module.css) | 215 |  |
 | [edutrack_fe/components/classes/class-attendance-tab.tsx](../../edutrack_fe/components/classes/class-attendance-tab.tsx) | 377 | ClassAttendanceTab, getApiErrorMessage |
 | [edutrack_fe/components/classes/class-schedule-parts.tsx](../../edutrack_fe/components/classes/class-schedule-parts.tsx) | 1508 | SummaryItem, CurrentFixedSchedule, WeekCalendar, DayHeader, PeriodHeader, CalendarCell, ScheduleEventCard, TemporarySchedulePanel, LessonAdjustmentControls, CalendarSkeleton, SelectField, DateField, TimeField, buildFixedFormFromSchedule, buildTemporaryFormFromSchedule, buildTemporaryFormFromEvent, validateFixedSchedule, buildTemporaryPayload, formatTemporarySchedule, getActionLabel, getTemporaryIcon, getEventStyle, getEventIcon, getEventLabel, formatTimeRange, getLessonContent, getCalendarCellKey, compareEventsByStartTime, getTimeOrderValue, getSessionPeriod, getSessionPeriodIcon, mapEventTypeToScheduleType, isStandaloneTemporaryAction, getTemporaryScheduleIdFromEvent, isTemporaryScheduleInWeek, buildWeekDays, formatDate, toDateInputValue, normalizeTimeInput, normalizeTimeOnBlur, getCurrentWeekStartKey, getWeekStartKey, addDaysToDateKey, isToday, parseVietnamDateKey, getVietnamDayOfWeek, toVietnamDateKey, addDays, getDayLabel, FixedScheduleForm, TemporaryScheduleForm, LessonContentForm, ScheduleConfirmAction, SelectOption, SessionPeriodValue, SchedulePeriod, emptySlot, initialFixedForm, initialTemporaryForm, initialLessonForm, dayOptions, actionOptions, calendarPeriods, unknownPeriod |
 | [edutrack_fe/components/classes/class-schedule-tab.module.css](../../edutrack_fe/components/classes/class-schedule-tab.module.css) | 1296 |  |
-| [edutrack_fe/components/classes/class-schedule-tab.tsx](../../edutrack_fe/components/classes/class-schedule-tab.tsx) | 1598 | ClassScheduleTab |
+| [edutrack_fe/components/classes/class-schedule-tab.tsx](../../edutrack_fe/components/classes/class-schedule-tab.tsx) | 1616 | ClassScheduleTab |
 | [edutrack_fe/components/classes/class-tuition-tab.tsx](../../edutrack_fe/components/classes/class-tuition-tab.tsx) | 1140 | downloadBlobFile, ClassTuitionTab, ReceiptPreviewDialog, PriceSettingsPanel, PriceDateField |
 | [edutrack_fe/components/classes/classroom-detail-page.tsx](../../edutrack_fe/components/classes/classroom-detail-page.tsx) | 546 | ClassroomDetailPage, buildClassFormFromClass, buildClassColorUsages |
 | [edutrack_fe/components/classes/classroom-detail-tabs.tsx](../../edutrack_fe/components/classes/classroom-detail-tabs.tsx) | 791 | ClassroomDetailTabs, StudentActionMenu, StudentsTab, StudentIdentity, FutureTab |
@@ -307,6 +307,7 @@ Phạm vi: 404 file mã/cấu hình/style/tài nguyên văn bản, 79296 dòng. 
 | [edutrack_fe/components/classes/exam/exam-mobile-list.tsx](../../edutrack_fe/components/classes/exam/exam-mobile-list.tsx) | 186 | ExamMobileList |
 | [edutrack_fe/components/classes/exam/exam-sheet.module.css](../../edutrack_fe/components/classes/exam/exam-sheet.module.css) | 310 |  |
 | [edutrack_fe/components/classes/receipt-template-picker.tsx](../../edutrack_fe/components/classes/receipt-template-picker.tsx) | 122 | ReceiptTemplatePicker |
+| [edutrack_fe/components/classes/schedule-history-modal.tsx](../../edutrack_fe/components/classes/schedule-history-modal.tsx) | 251 | versionStatus, ScheduleHistoryModal |
 | [edutrack_fe/components/classes/student-detail-modal.tsx](../../edutrack_fe/components/classes/student-detail-modal.tsx) | 541 | StudentDetailModal, StudentReceiptContent, DetailTabButton, MiniMetric, PaymentStatusPill, getPaymentLabel, getStudentReceiptFilterOptions, filterStudentReceipts, getReceiptClassSnapshots, SectionTitle, formatDate |
 | [edutrack_fe/components/classes/student-form-fields.tsx](../../edutrack_fe/components/classes/student-form-fields.tsx) | 355 | StudentFormFields, StudentFormSelect |
 | [edutrack_fe/components/classes/student-picker-modal.tsx](../../edutrack_fe/components/classes/student-picker-modal.tsx) | 445 | StudentPickerModal, StudentOption |
@@ -321,7 +322,7 @@ Phạm vi: 404 file mã/cấu hình/style/tài nguyên văn bản, 79296 dòng. 
 | [edutrack_fe/components/dashboard/dashboard-overview.tsx](../../edutrack_fe/components/dashboard/dashboard-overview.tsx) | 991 | DashboardOverview, StatsGrid, TodayLessonsPanel, TodayLessonItem, RevenuePanel, RevenueMetric, PendingPaymentsPanel, PendingPaymentItem, PanelHeader, StatusBadge, EmptyState, ErrorPanel, DashboardSkeleton, getLessonStatusTone, getPaymentLabel, getPaymentTone, formatDate, formatCurrentMonthLabel, getInitial |
 | [edutrack_fe/components/dashboard/dashboard-welcome-panel.tsx](../../edutrack_fe/components/dashboard/dashboard-welcome-panel.tsx) | 159 | WelcomePanel |
 | [edutrack_fe/components/dashboard/feature-placeholder.tsx](../../edutrack_fe/components/dashboard/feature-placeholder.tsx) | 50 | FeaturePlaceholder |
-| [edutrack_fe/components/dashboard/yearly-revenue-chart.tsx](../../edutrack_fe/components/dashboard/yearly-revenue-chart.tsx) | 419 | YearlyRevenueChart, getChartAxisMax, formatAxisMoney, formatCompactMoney, trimDecimal |
+| [edutrack_fe/components/dashboard/yearly-revenue-chart.tsx](../../edutrack_fe/components/dashboard/yearly-revenue-chart.tsx) | 417 | YearlyRevenueChart, getChartAxisMax, formatAxisMoney, formatCompactMoney, trimDecimal |
 | [edutrack_fe/components/invoice-designer/component-sidebar.tsx](../../edutrack_fe/components/invoice-designer/component-sidebar.tsx) | 91 | ComponentSidebar |
 | [edutrack_fe/components/invoice-designer/configs/blocks.config.ts](../../edutrack_fe/components/invoice-designer/configs/blocks.config.ts) | 106 | registerBlocks, BASIC_BLOCKS |
 | [edutrack_fe/components/invoice-designer/configs/grapesjs.config.ts](../../edutrack_fe/components/invoice-designer/configs/grapesjs.config.ts) | 259 | getInvoicePage, documentScroll, stableResizeOptions, configureInvoiceEditor, invoiceEditorConfig, A4_WIDTH, A4_HEIGHT, PAGE_CSS |
@@ -404,13 +405,14 @@ Phạm vi: 404 file mã/cấu hình/style/tài nguyên văn bản, 79296 dòng. 
 | [edutrack_fe/tests/api-errors.test.mjs](../../edutrack_fe/tests/api-errors.test.mjs) | 188 |  |
 | [edutrack_fe/tests/attendance-reset.spec.ts](../../edutrack_fe/tests/attendance-reset.spec.ts) | 254 | setup |
 | [edutrack_fe/tests/class-color-suggestions.test.mjs](../../edutrack_fe/tests/class-color-suggestions.test.mjs) | 74 | getHslLightness |
-| [edutrack_fe/tests/dashboard-actions.spec.ts](../../edutrack_fe/tests/dashboard-actions.spec.ts) | 320 | setup |
+| [edutrack_fe/tests/dashboard-actions.spec.ts](../../edutrack_fe/tests/dashboard-actions.spec.ts) | 348 | setup |
 | [edutrack_fe/tests/invoice-designer.spec.ts](../../edutrack_fe/tests/invoice-designer.spec.ts) | 1083 | renderReceiptReference, mockApi, saveTemplate, openDesigner |
 | [edutrack_fe/tests/page-loading.spec.ts](../../edutrack_fe/tests/page-loading.spec.ts) | 137 | setup |
 | [edutrack_fe/tests/push-notifications.spec.ts](../../edutrack_fe/tests/push-notifications.spec.ts) | 258 | setup |
 | [edutrack_fe/tests/push-worker.test.mjs](../../edutrack_fe/tests/push-worker.test.mjs) | 111 | harness |
 | [edutrack_fe/tests/receipt-pdf-viewer.spec.ts](../../edutrack_fe/tests/receipt-pdf-viewer.spec.ts) | 170 | makePdf, setup, openPdf |
 | [edutrack_fe/tests/receipt-template-selection.spec.ts](../../edutrack_fe/tests/receipt-template-selection.spec.ts) | 261 | setup, chooseTemplate |
+| [edutrack_fe/tests/schedule-history.spec.ts](../../edutrack_fe/tests/schedule-history.spec.ts) | 116 | setup |
 | [edutrack_fe/tests/schedule-resume.spec.ts](../../edutrack_fe/tests/schedule-resume.spec.ts) | 130 | setup, editSlots, confirmEditedResume |
 | [edutrack_fe/tests/session-persistence.spec.ts](../../edutrack_fe/tests/session-persistence.spec.ts) | 657 | seedSession, fulfillDashboard |
 | [edutrack_fe/tests/session-routing.test.mjs](../../edutrack_fe/tests/session-routing.test.mjs) | 60 |  |
@@ -6640,11 +6642,11 @@ Exports: `AttendanceLegend` (1).
 
 ### edutrack_fe/components/classes/attendance/attendance-table.tsx
 
-[edutrack_fe/components/classes/attendance/attendance-table.tsx](../../edutrack_fe/components/classes/attendance/attendance-table.tsx) — 229 dòng.
+[edutrack_fe/components/classes/attendance/attendance-table.tsx](../../edutrack_fe/components/classes/attendance/attendance-table.tsx) — 228 dòng.
 
 Dependencies: `lucide-react`, `@/types/school`, `../class-attendance-tab.module.css`, `../classroom-utils`.
 
-Functions: `AttendanceTable({ sessions, activeStudents, localRecords, savedSessions, billedCells, editingSessions, overviewStats, onToggleStatus, onUnlockSession, scrollContainerRef, }: AttendanceTableProps)` (dòng 23).
+Functions: `AttendanceTable({ sessions, activeStudents, localRecords, savedSessions, billedCells, editingSessions, overviewStats, onToggleStatus, onUnlockSession, scrollContainerRef, }: AttendanceTableProps)` (dòng 23); `displayDateForLabel(date: string)` (dòng 225).
 
 Exports: `AttendanceTable` (23).
 
@@ -6752,33 +6754,33 @@ export type SchedulePeriod = {
 
 ### edutrack_fe/components/classes/class-schedule-tab.tsx
 
-[edutrack_fe/components/classes/class-schedule-tab.tsx](../../edutrack_fe/components/classes/class-schedule-tab.tsx) — 1598 dòng.
+[edutrack_fe/components/classes/class-schedule-tab.tsx](../../edutrack_fe/components/classes/class-schedule-tab.tsx) — 1616 dòng.
 
-Dependencies: `lucide-react`, `react`, `react`, `@/lib/api/school`, `@/types/school`, `./classroom-ui`, `./classroom-utils`, `./classroom-manager.module.css`, `./class-schedule-tab.module.css`, `../schedule/schedule-availability-picker`, `../schedule/schedule-source-picker`, `../schedule/schedule-conflict-feedback`, `@/components/ui/notice-provider`, `./class-schedule-parts`.
+Dependencies: `lucide-react`, `react`, `react`, `./schedule-history-modal`, `@/lib/api/school`, `@/types/school`, `./classroom-ui`, `./classroom-utils`, `./classroom-manager.module.css`, `./class-schedule-tab.module.css`, `../schedule/schedule-availability-picker`, `../schedule/schedule-source-picker`, `../schedule/schedule-conflict-feedback`, `@/components/ui/notice-provider`, `./class-schedule-parts`.
 
-Functions: `ClassScheduleTab({ classroom, onScheduleChanged, }: { classroom: ClassroomDetail; onScheduleChanged?: () => Promise<void> \| void; })` (dòng 99).
+Functions: `ClassScheduleTab({ classroom, onScheduleChanged, }: { classroom: ClassroomDetail; onScheduleChanged?: () => Promise<void> \| void; })` (dòng 101).
 
-Exports: `ClassScheduleTab` (99).
+Exports: `ClassScheduleTab` (101).
 
 API calls (trích tham số tĩnh, tối đa 180 ký tự/tham số):
 
-- Dòng 153: `schoolApi.getClassSchedules(classroom.id)`
-- Dòng 154: `schoolApi.getTeacherWeekSchedule(selectedWeekStart)`
-- Dòng 336: `schoolApi.checkFixedSchedule(classroom.id, fixedForm)`
-- Dòng 356: `schoolApi.resumeFixedSchedule(classroom.id, { resumeFrom: fixedForm.effectiveFrom, schedules: fixedForm.schedules, })`
-- Dòng 360: `schoolApi.saveFixedSchedule(classroom.id, fixedForm)`
-- Dòng 398: `schoolApi.checkTemporarySchedule(classroom.id, payload, editingTemporarySchedule?.id)`
-- Dòng 422: `schoolApi.updateTemporarySchedule(classroom.id, editingTemporarySchedule.id, payload)`
-- Dòng 429: `schoolApi.createTemporarySchedule(classroom.id, payload)`
-- Dòng 457: `schoolApi.revokeTemporarySchedule(classroom.id, scheduleId)`
-- Dòng 506: `schoolApi.saveClassSessionContent(classroom.id, { content: lessonForm.content.trim() \|\| undefined, date: selectedEvent.date, endTime: selectedEvent.endTime, scheduleType: mapEventTypeToScheduleType(selectedEvent.type), startTime)`
-- Dòng 542: `schoolApi.checkTemporarySchedule(classroom.id, payload, editingTemporarySchedule?.id)`
-- Dòng 571: `schoolApi.updateTemporarySchedule(classroom.id, editingTemporarySchedule.id, payload)`
-- Dòng 578: `schoolApi.createTemporarySchedule(classroom.id, payload)`
-- Dòng 622: `schoolApi.previewSuspendFixedSchedule(classroom.id, { suspendFrom })`
-- Dòng 637: `schoolApi.suspendFixedSchedule(classroom.id, { suspendFrom, })`
-- Dòng 666: `schoolApi.checkFixedSchedule(classroom.id, { effectiveFrom: resumeFrom, schedules: overview.latestFixedSchedule!.schedules })`
-- Dòng 679: `schoolApi.resumeFixedSchedule(classroom.id, { resumeFrom, })`
+- Dòng 156: `schoolApi.getClassSchedules(classroom.id)`
+- Dòng 157: `schoolApi.getTeacherWeekSchedule(selectedWeekStart)`
+- Dòng 339: `schoolApi.checkFixedSchedule(classroom.id, fixedForm)`
+- Dòng 359: `schoolApi.resumeFixedSchedule(classroom.id, { resumeFrom: fixedForm.effectiveFrom, schedules: fixedForm.schedules, })`
+- Dòng 363: `schoolApi.saveFixedSchedule(classroom.id, fixedForm)`
+- Dòng 401: `schoolApi.checkTemporarySchedule(classroom.id, payload, editingTemporarySchedule?.id)`
+- Dòng 425: `schoolApi.updateTemporarySchedule(classroom.id, editingTemporarySchedule.id, payload)`
+- Dòng 432: `schoolApi.createTemporarySchedule(classroom.id, payload)`
+- Dòng 460: `schoolApi.revokeTemporarySchedule(classroom.id, scheduleId)`
+- Dòng 509: `schoolApi.saveClassSessionContent(classroom.id, { content: lessonForm.content.trim() \|\| undefined, date: selectedEvent.date, endTime: selectedEvent.endTime, scheduleType: mapEventTypeToScheduleType(selectedEvent.type), startTime)`
+- Dòng 545: `schoolApi.checkTemporarySchedule(classroom.id, payload, editingTemporarySchedule?.id)`
+- Dòng 574: `schoolApi.updateTemporarySchedule(classroom.id, editingTemporarySchedule.id, payload)`
+- Dòng 581: `schoolApi.createTemporarySchedule(classroom.id, payload)`
+- Dòng 625: `schoolApi.previewSuspendFixedSchedule(classroom.id, { suspendFrom })`
+- Dòng 640: `schoolApi.suspendFixedSchedule(classroom.id, { suspendFrom, })`
+- Dòng 669: `schoolApi.checkFixedSchedule(classroom.id, { effectiveFrom: resumeFrom, schedules: overview.latestFixedSchedule!.schedules })`
+- Dòng 682: `schoolApi.resumeFixedSchedule(classroom.id, { resumeFrom, })`
 
 ### edutrack_fe/components/classes/class-tuition-tab.tsx
 
@@ -7118,6 +7120,16 @@ Functions: `ReceiptTemplatePicker({ value, onChange, disabled, }: { value: Invoi
 
 Exports: `ReceiptTemplatePicker` (10).
 
+### edutrack_fe/components/classes/schedule-history-modal.tsx
+
+[edutrack_fe/components/classes/schedule-history-modal.tsx](../../edutrack_fe/components/classes/schedule-history-modal.tsx) — 251 dòng.
+
+Dependencies: `lucide-react`, `react`, `@/lib/api/school`, `@/types/school`, `./class-schedule-parts`, `./classroom-utils`, `./classroom-ui`.
+
+Functions: `versionStatus(version: LatestFixedSchedule, overview: ClassScheduleOverview)` (dòng 30); `ScheduleHistoryModal({ classId, className, onClose, }: { classId: string; className: string; onClose: () => void; })` (dòng 48).
+
+Exports: `ScheduleHistoryModal` (48).
+
 ### edutrack_fe/components/classes/student-detail-modal.tsx
 
 [edutrack_fe/components/classes/student-detail-modal.tsx](../../edutrack_fe/components/classes/student-detail-modal.tsx) — 541 dòng.
@@ -7386,17 +7398,17 @@ type FeaturePlaceholderProps = {
 
 ### edutrack_fe/components/dashboard/yearly-revenue-chart.tsx
 
-[edutrack_fe/components/dashboard/yearly-revenue-chart.tsx](../../edutrack_fe/components/dashboard/yearly-revenue-chart.tsx) — 419 dòng.
+[edutrack_fe/components/dashboard/yearly-revenue-chart.tsx](../../edutrack_fe/components/dashboard/yearly-revenue-chart.tsx) — 417 dòng.
 
-Dependencies: `react`, `@/components/classes/classroom-utils`, `@/lib/api/school`, `@/types/school`.
+Dependencies: `react`, `@/components/classes/classroom-utils`, `@/lib/api/school`, `@/components/ui/select-picker`, `@/types/school`.
 
-Functions: `YearlyRevenueChart({ revenue, }: { revenue: DashboardOverviewData["revenue"]; })` (dòng 14); `getChartAxisMax(value: number)` (dòng 387); `formatAxisMoney(value: number)` (dòng 396); `formatCompactMoney(value: number)` (dòng 410); `trimDecimal(value: number)` (dòng 414).
+Functions: `YearlyRevenueChart({ revenue, }: { revenue: DashboardOverviewData["revenue"]; })` (dòng 15); `getChartAxisMax(value: number)` (dòng 385); `formatAxisMoney(value: number)` (dòng 394); `formatCompactMoney(value: number)` (dòng 408); `trimDecimal(value: number)` (dòng 412).
 
-Exports: `YearlyRevenueChart` (14).
+Exports: `YearlyRevenueChart` (15).
 
 API calls (trích tham số tĩnh, tối đa 180 ký tự/tham số):
 
-- Dòng 66: `schoolApi.getDashboardRevenue(selectedYear, controller.signal)`
+- Dòng 67: `schoolApi.getDashboardRevenue(selectedYear, controller.signal)`
 
 ### edutrack_fe/components/invoice-designer/component-sidebar.tsx
 
@@ -8762,7 +8774,7 @@ Test labels (khai báo, không phải kết quả thực thi):
 
 ### edutrack_fe/tests/dashboard-actions.spec.ts
 
-[edutrack_fe/tests/dashboard-actions.spec.ts](../../edutrack_fe/tests/dashboard-actions.spec.ts) — 320 dòng.
+[edutrack_fe/tests/dashboard-actions.spec.ts](../../edutrack_fe/tests/dashboard-actions.spec.ts) — 348 dòng.
 
 Dependencies: `@playwright/test`.
 
@@ -8770,9 +8782,9 @@ Functions: `setup(page: Page)` (dòng 13).
 
 Test labels (khai báo, không phải kết quả thực thi):
 
-- Dòng 161: charts filter by historic year or all years, retry failures, and reuse the overview for the current year
-- Dòng 200: late chart results do not replace the newly selected year
-- Dòng 295: a failed payment keeps the invoice pending and allows retrying
+- Dòng 166: charts filter by historic year or all years, retry failures, and reuse the overview for the current year
+- Dòng 208: late chart results do not replace the newly selected year
+- Dòng 323: a failed payment keeps the invoice pending and allows retrying
 
 ### edutrack_fe/tests/invoice-designer.spec.ts
 
@@ -8891,6 +8903,19 @@ Functions: `setup(page: Page, merged = false, failure = { active: false })` (dò
 Test labels (khai báo, không phải kết quả thực thi):
 
 - Dòng 231: blocks issuance on template load errors, retries and fits mobile
+
+### edutrack_fe/tests/schedule-history.spec.ts
+
+[edutrack_fe/tests/schedule-history.spec.ts](../../edutrack_fe/tests/schedule-history.spec.ts) — 116 dòng.
+
+Dependencies: `@playwright/test`.
+
+Functions: `setup(page: Page)` (dòng 16).
+
+Test labels (khai báo, không phải kết quả thực thi):
+
+- Dòng 83: history can retry failures and reload fresh empty data
+- Dòng 102: old unsaved attendance is editable with a real button while billed history stays locked
 
 ### edutrack_fe/tests/schedule-resume.spec.ts
 
